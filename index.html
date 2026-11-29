@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-x5vbvIxb5nkNauGqLp2mZWkK+ug9WHhA6dAxZ9IWA3w=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-YZHKlzb5rabnduu7blLdgBxhW5TlCZNy38IfwDmtSSo=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -2366,7 +2366,7 @@ const labelText=()=>{const t=S&&!S.tut?dayTag(S.seed):'';return [...(t?[t]:[]),.
 function start(N,d,seed,fresh){
   if(gardenHasProgress())track('garden_abandon',{...gardenParams(),...playParams(),reason:'switch'});   // left as it is (it can be reopened), but not finished
   N=SIZES[N]?N:8;d=d===1?1:0;seed=int(seed,1,99999,todaySeed());
-  size=N;diff=d;pend={size,diff,toro};syncSeg();tutOff();backToPick=false;gLabel();
+  size=N;diff=d;pend={size,diff,toro};syncSeg();tutQuitTrack('change_garden');tutOff();backToPick=false;gLabel();
   const K=SIZES[N].K;
   stopClock();Sound.hold(false);if(S)S.started=false;setMode(0);   // a new garden starts with 石 chosen
   $('time').style.visibility='hidden';
@@ -2716,7 +2716,7 @@ document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.tar
   const m=/^(intro|faq|tips\/example|rules|tips)\/$/.exec(a.getAttribute('href')||'');if(m)track('read_page_click',{page:m[1]});});
 let visitClears=0;
 // closing (or leaving) the page with a garden in play and unsolved: sent once, by beacon, so it gets out as the page goes
-addEventListener('pagehide',()=>{if(S&&S.started&&gardenHasProgress())track('garden_abandon',{...gardenParams(),...playParams(),reason:'page_close',transport_type:'beacon'});});   // fallback when sessionStorage is closed
+addEventListener('pagehide',()=>{tutQuitTrack('page_close');if(S&&S.started&&gardenHasProgress())track('garden_abandon',{...gardenParams(),...playParams(),reason:'page_close',transport_type:'beacon'});});   // fallback when sessionStorage is closed
 const MOVED=new WeakSet();   // gardens already touched this visit (for garden_first_move)
 function apply(changes){ // [[i,newVal],...]
   const real=changes.filter(([i,v])=>S.cells[i]!==v);if(!real.length)return;
@@ -2727,7 +2727,7 @@ function apply(changes){ // [[i,newVal],...]
   if(!S.tut&&!MOVED.has(S)){MOVED.add(S);track('garden_first_move',gardenParams());}
   afterChange();
 }
-function afterChange(){if(S.tut){tutCheck();return;}const ok=render();save();if(ok&&!S.done){S.done=true;stopClock();save();markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));focusCells([]);if(!S.replay)recordWin();showWin(false);unlockCheck();Sound.play('clear',.15);}
+function afterChange(){if(S.tut){tutCheck();return;}const ok=render();save();if(ok&&!S.done){S.done=true;stopClock();save();markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));focusCells([]);if(!S.replay)recordWin();else clearTrack(false);showWin(false);unlockCheck();Sound.play('clear',.15);}
   else if(!ok&&!S.done)showErrs();}
 // what is wrong (red), in words, under the stones still to place. It goes away by itself once fixed;
 // any other message (a hint, say) replaces it until the next move.
@@ -3672,6 +3672,7 @@ function tutCheck(){
   tutShow();}
 function tutStart(lesson,again){backToPick=false;gLabel();
   if(typeof lesson!=='string')lesson=tut?tut.lesson:'basic';
+  tutQuitTrack('other_lesson');   // a lesson left unfinished for another (or the same one started over)
   track('tutorial_begin',{lesson,again:again?'yes':'no'});
   const back=S&&!S.tut?{N:S.N,d:S.diff,seed:S.seed}:tut&&tut.back;
   const first=!!(tut&&tut.first)||introThenPick;introThenPick=false;
@@ -3760,6 +3761,11 @@ function drillWin(again){S.done=true;if(again!==true){Sound.play('clear',.15);tr
   $('veilCard').classList.add('win');fitCard();
   $('tutAgain').onclick=()=>tutStart(tut.lesson);$('tutEnd').onclick=tutLeave;tutView(()=>drillWin(true));}
 // back to the garden that was open before (the first visit then goes on to 庭の様式)
+// tutorial_quit: a 練習用の庭 left before it was finished, whichever way — the やめる button, 庭を変える (another garden),
+// another lesson, or closing the page. Sent once per lesson; reason says which way
+function tutQuitTrack(reason){if(!tut||tut.quitSent||!S||!S.tut||S.done)return;tut.quitSent=true;
+  let step=0;try{step=(DR()?tut.g:tStep())+1;}catch(e){}
+  track('tutorial_quit',{lesson:tut.lesson,step,moves:S.cells.filter(v=>v===1).length,reason,...(reason==='page_close'?{transport_type:'beacon'}:{})});}
 function tutLeave(){const t=tut;if(!t)return;const b=t.back;
   if(b)start(b.N,b.d,b.seed);else start(6,0,todaySeed());   // after the lesson on a first visit: the 六間・普通 garden's card
   }
@@ -3767,7 +3773,7 @@ function tutOff(){if(!tut)return;tut=null;idleHlOff();document.body.classList.re
 $('tutQuit').onclick=()=>{if(!tut)return;if(S&&S.done){tutLeave();return;}
   $('askTitle').textContent='練習をやめる';phrase($('askText'),'練習をやめますか？');
   $('askNote').textContent='練習の進み具合は記録されません。次に練習するときは、はじめからになります。';
-  $('askYes').textContent='やめる';$('askNo').textContent='練習を続ける';askDo=()=>{let step=0;try{step=(DR()?tut.g:tStep())+1;}catch(e){}track('tutorial_quit',{lesson:tut?tut.lesson:'',step,moves:S?S.cells.filter(v=>v===1).length:0});tutLeave();};
+  $('askYes').textContent='やめる';$('askNo').textContent='練習を続ける';askDo=()=>{tutQuitTrack('quit_button');tutLeave();};
   try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}Sound.play('tap');};
 document.querySelectorAll('[data-tut]').forEach(b=>b.onclick=()=>tutStart('basic'));
 // the 砂紋 in the コツ figures: every other column shows the second half of the wave, so a wave spans two cells
@@ -3907,6 +3913,7 @@ function showWin(again){
     shareOrCopy(text+'\n'+url,()=>{b.textContent='コピーしました';setTimeout(()=>{if(b.isConnected)b.textContent='共有';},2000);});};
   // ○○で続ける: no popup, a new garden of the same size and difficulty
   $('sameBtn').onclick=()=>{if(isDaySeed(S.seed)){const q=savedPick()||curPick();store.set('sekitei:pick',{...q,size:S.N,diff:S.diff,toro:!!S.toro,walk:true});}
+    track('garden_select',{...gardenParams(),mode:'same_style'});
     start(S.N,S.diff,randomSeed(S.N,S.diff),true);};
   $('nextBtn').onclick=()=>openPick(false);   // the same 庭を変える popup as 庭を変える
   // 庭を眺める: the card steps aside; the line under the board says how to bring it back
@@ -3915,9 +3922,12 @@ function showWin(again){
 function recordWin(){
   const k='sekitei:rec';const rec=readRecords();const id=S.N+':'+S.diff+(S.toro?':t':'');const r=rec[id]||{n:0,best:null};
   r.n++;if(!S.hints&&(r.best===null||S.time<r.best))r.best=Math.floor(S.time);rec[id]=r;store.set(k,rec);renderRecords();
+  clearTrack(r.n===1&&Object.values(rec).reduce((a,x)=>a+(x&&x.n||0),0)===1);}
+// garden_clear, for every garden solved — a replay too (it is kept out of 記録, but it is still a garden solved)
+function clearTrack(first){
   // the how-many-th garden solved in this visit (the tab's session: a reload keeps counting, a new tab starts again)
   let nth=1;try{nth=(parseInt(sessionStorage.getItem('sekitei:visitClears'))||0)+1;sessionStorage.setItem('sekitei:visitClears',String(nth));}catch(e){nth=++visitClears;}
-  track('garden_clear',{...gardenParams(),clear_in_visit:nth,...playParams(),replay:S.replay?'yes':'no',first_clear:r.n===1&&Object.values(rec).reduce((a,x)=>a+(x&&x.n||0),0)===1?'yes':'no'});
+  track('garden_clear',{...gardenParams(),clear_in_visit:nth,...playParams(),replay:S.replay?'yes':'no',first_clear:first?'yes':'no'});
 }
 function readRecords(){
   const raw=store.get('sekitei:rec');const out={};
