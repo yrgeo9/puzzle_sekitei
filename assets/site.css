@@ -1164,6 +1164,12 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .brand ruby{ruby-position:over;ruby-align:center}
 .brand rt{font-family:var(--body,inherit);font-weight:500;font-size:max(7px,.2em);letter-spacing:.06em;color:var(--muted);padding-right:1.1em}   /* the padding offsets the title's letter-spacing, so each reading sits over the middle of its letter */
 
+/* はじめての庭: the small gardens of the first lesson */
+.introsum{display:block;margin:8px auto;text-align:left;width:fit-content;font-size:.95em;line-height:1.8}
+.gf-skip{margin-top:6px;align-self:center}
+body.tutmode .boardwrap:has(.board[style*="--cols: 4"]),body.tutmode .boardwrap:has(.board[style*="--cols:4"]){max-width:400px;margin-inline:auto}
+body.tutmode .boardwrap:has(.board[style*="--cols: 5"]),body.tutmode .boardwrap:has(.board[style*="--cols:5"]){max-width:470px;margin-inline:auto}
+
 /* ==== static pages (遊び方・コツ・規約等) ==== */
 :root{color-scheme:light}
 html.doc,html.doc body{height:auto!important;overflow:visible!important;overscroll-behavior:auto!important}
