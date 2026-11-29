@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-YZHKlzb5rabnduu7blLdgBxhW5TlCZNy38IfwDmtSSo=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-Lybm2sFwxUkTesKBtqq7+Cf/5OFPbQZ57I44MMzRJb4=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -892,6 +892,7 @@ html,body{overflow-x:clip}
   transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+html:has(#gate:not([hidden])) .toast{z-index:210}   /* over the first screen too (the ?internal=1 notice shows while it is up) */
 /* 庭を変える as a page inside the site: header and background stay, the garden and side panels make way */
 #pick.intro{position:static;inset:auto;grid-column:1/-1;justify-self:center;width:min(460px,100%);max-width:none;height:auto;max-height:none;margin:0 auto;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;color:var(--ink)}
 #pick.intro::before{display:none}
@@ -3175,11 +3176,21 @@ const LIVE=location.hostname==='puzzle-sekitei.jp';
 // funnel events: each carries visitor_type (new = before the first screen has ever been left on this browser; returning = after)
 const VISITOR=store.get('sekitei:intro')===1?'returning':'new';
 const CLEARED=(()=>{const r=store.get('sekitei:rec');return !!(r&&typeof r==='object'&&Object.values(r).some(x=>x&&x.n>0));})();
+// the owner's own devices: opening the page once with ?internal=1 marks this browser, and from then on everything it sends
+// carries traffic_type=internal, which GA4's 内部トラフィック data filter leaves out of the reports (?internal=0 takes the mark off).
+// The word is taken out of the address at once, so it is not shared or bookmarked
+const INTERNAL=(()=>{let on=store.get('sekitei:internal')===1;
+  try{const u=new URL(location.href),q=u.searchParams.get('internal');
+    if(q==='1'||q==='0'){on=q==='1';
+      if(on)store.set('sekitei:internal',1);else try{localStorage.removeItem('sekitei:internal');}catch(e){}
+      u.searchParams.delete('internal');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+      setTimeout(()=>toast(on?'この端末のアクセスを、統計から除外しました。':'この端末のアクセスを、統計に含めるよう戻しました。',4000),800);}}catch(e){}
+  return on;})();
 function track(name,params){try{if(window.gtag)window.gtag('event',name,Object.assign({visitor_type:VISITOR},params||{}));}catch(e){}}
 const playParams=()=>S?{seconds:Math.floor(S.time||0),stones:S.cells.filter(v=>v===1).length,marks:S.cells.filter(v=>v===2).length,hints:S.hints|0,mistakes:S.mistakes|0,undos:S.undos|0,resets:S.resets|0}:{};
 const gardenParams=()=>S?{garden_style:styleParts(S.N,S.toro,S.diff).join('・'),garden_size:S.N,difficulty:S.diff?'hard':'normal',lantern:S.toro?'yes':'no'}:{};
 if(GA_ID&&LIVE){window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};
-  window.gtag('js',new Date());window.gtag('set','user_properties',{visitor_type:VISITOR,has_cleared:CLEARED?'yes':'no'});window.gtag('config',GA_ID);
+  window.gtag('js',new Date());if(INTERNAL)window.gtag('set',{traffic_type:'internal'});window.gtag('set','user_properties',{visitor_type:VISITOR,has_cleared:CLEARED?'yes':'no'});window.gtag('config',GA_ID);
   const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(g);}
 {const root=document.documentElement;root.classList.toggle('adtest',ADS.test&&!ADS.on);root.classList.toggle('ads',ADS.on);
   let loaded=false;

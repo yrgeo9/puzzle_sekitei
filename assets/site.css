@@ -858,6 +858,7 @@ html,body{overflow-x:clip}
   transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+html:has(#gate:not([hidden])) .toast{z-index:210}   /* over the first screen too (the ?internal=1 notice shows while it is up) */
 /* 庭を変える as a page inside the site: header and background stay, the garden and side panels make way */
 #pick.intro{position:static;inset:auto;grid-column:1/-1;justify-self:center;width:min(460px,100%);max-width:none;height:auto;max-height:none;margin:0 auto;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;color:var(--ink)}
 #pick.intro::before{display:none}
