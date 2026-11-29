@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-a2ocklkD748noGBuG+G670bYsKdx92lHyUJLnMAaLrQ=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-MsFLP78tkEUHrV5JTayHwlBk5Qyt+CiUr4/QblqS5rk=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -768,6 +768,9 @@ header.top.menuopen{z-index:55}
 /* what the practice step is talking about */
 .tuthl,.idlehl{position:relative;z-index:3;border-radius:4px;box-shadow:0 0 0 2px var(--shu),0 0 0 6px color-mix(in srgb,var(--shu) 22%,transparent);animation:tuthl 1.6s ease-in-out infinite}
 .idlehl{border-radius:4px}
+.stuckhl{position:relative;z-index:3;border-radius:4px;animation:stuckhl 3.2s ease-in-out infinite}
+@keyframes stuckhl{0%,100%{box-shadow:0 0 0 1px rgba(232,186,60,.35),0 0 0 0 rgba(246,206,72,0)}50%{box-shadow:0 0 0 2px rgba(232,186,60,.6),0 0 14px 3px rgba(246,206,72,.38)}}
+@media (prefers-reduced-motion:reduce){.stuckhl{animation:none;box-shadow:0 0 0 2px rgba(232,186,60,.6),0 0 10px 2px rgba(246,206,72,.3)}}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px var(--shu),0 0 0 6px color-mix(in srgb,var(--shu) 22%,transparent)}50%{box-shadow:0 0 0 2px var(--shu),0 0 0 10px color-mix(in srgb,var(--shu) 6%,transparent)}}
 .legend .pm-mode{margin:0;justify-self:stretch;justify-content:center;font-size:11px;padding:4px 6px}
 .primer .pm-how{line-height:1.85}
@@ -1203,6 +1206,9 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gf-skip{margin-top:6px;align-self:center}
 body.tutmode .boardwrap:has(.board[style*="--cols: 4"]),body.tutmode .boardwrap:has(.board[style*="--cols:4"]){max-width:400px;margin-inline:auto}
 body.tutmode .boardwrap:has(.board[style*="--cols: 5"]),body.tutmode .boardwrap:has(.board[style*="--cols:5"]){max-width:470px;margin-inline:auto}
+/* the cells a mistake is about: a light red tint (wins over the green and amber lights) */
+.board .cell.errzone:not(.clue){background:color-mix(in srgb,var(--err) 15%,transparent)}
+.board.solved .cell.errzone{background:transparent}
 </style>
 <style>
 :root{color-scheme:light}
@@ -2361,6 +2367,10 @@ const gardenHead=()=>{const t=S&&!S.tut?dayTag(S.seed):'';return `<div class="st
 
 // そぞろ歩き: 1–90000 (the 今日の庭 numbers are left out). Given the size and difficulty (灯籠 as set now), a garden played lately is not drawn
 const randomSeed=(N,d)=>{const roll=()=>Math.floor(Math.random()*(DAY_BASE-1))+1;if(N===undefined)return roll();
+  // a 六間 garden never has a moss「2」: numbers are drawn until one without it comes (普通 about 1 in 18, 難しい 1 in 5,
+  // 灯籠あり 1 in 4 to 1 in 2; a try takes 0.2 ms, or 3 ms for 難しい). Gardens opened by a link or code are as they are
+  if(N===6){const P=new Set(playedList());
+    for(let n=0;n<400;n++){const s=roll();if(P.has(keyOf(N,s,d))||(S&&s===S.seed&&S.N===N))continue;if(!generate(6,1,s,d===1,!!toro).clue.includes(2))return s;}}
   const P=new Set(playedList());let s=roll();for(let n=0;n<50&&(P.has(keyOf(N,s,d))||(S&&s===S.seed&&S.N===N));n++)s=roll();return s;};
 let pend=null;   // choices made in 庭を変える that are not applied yet (size, diff, toro, walk: そぞろ歩き rather than 今日の庭)
 // a garden's style, as written on the scroll: 「六間（石6）・普通」
@@ -2651,7 +2661,7 @@ function build(){$('resetBtn').hidden=!!(S&&S.tut);
     const p=pips();d.append(p,n);cr.appendChild(d);rowPips.push(p);}
   $('no').textContent=S.tut||isDaySeed(S.seed)?'':shownCode(S.seed);
   $('label').innerHTML=labelText().split(' ・ ').map(t=>`<span>${t}</span>`).join('<span class="sep">・</span>');
-  render();renderRecords();
+  render();renderRecords();stuckReset();
   requestAnimationFrame(()=>fitGarden());
 }
 
@@ -2661,8 +2671,9 @@ function render(){
   const rowC=new Array(N).fill(0),colC=new Array(N).fill(0);
   for(let i=0;i<N*N;i++)if(cells[i]===1){const r=(i/N)|0,c=i%N;rowC[r]++;colC[c]++;
     for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(rr<0||cc<0||rr>=N||cc>=N)continue;if(cells[rr*N+cc]===1){bad.add(i);}}}
-  let allOk=bad.size===0;const errs=[];
-  if(bad.size)errs.push(`石どうしが隣り合っています（${[...bad].sort((a,b)=>a-b).slice(0,4).map(cellName).join('・')}${bad.size>4?'など':''}）`);
+  let allOk=bad.size===0;const errs=[];const zone=new Set(bad);   // zone: the cells a shown mistake is about (tinted light red)
+  // each mistake names the rule it breaks first, then where
+  if(bad.size)errs.push(`石のまわりには、石を置けません（${[...bad].sort((a,b)=>a-b).slice(0,4).map(cellName).join('・')}${bad.size>4?'など':''}）`);
   // once every stone the garden needs is down, a clue or line still short can no longer be right either,
   // even with empty cells left round it: show it red (otherwise a wrong garden looks finished but never clears)
   const full=rowC.reduce((a,b)=>a+b,0)>=N*K;
@@ -2673,7 +2684,9 @@ function render(){
       for(const j of seen){if(cells[j]===1)s++;else if(cells[j]===0&&clue[j]<0)e++;}
       // too many stones, or no empty cell left and still too few: red
       const isBad=s>want||(s<want&&(!e||full));
-      if(isBad)errs.push(`${clue[i]>=TORO?'灯籠':'苔'}「${want}」（${cellName(i)}）${clue[i]>=TORO?'が照らすマス':'のまわり'}の石が${s>want?'多すぎます':'足りません'}`);
+      if(isBad)seen.forEach(j=>zone.add(j));
+      if(isBad){const where=clue[i]>=TORO?`灯籠「${want}」が照らすマスには`:`苔「${want}」のまわりには`;
+        errs.push(`${where}、${!want?'石を置けません':s>want?`石は${want}つだけ置きます`:`石を${want}つ置きます`}（${cellName(i)}）`);}
       el.classList.toggle('bad',red&&isBad);el.classList.toggle('done',s===want);if(s!==want)allOk=false;continue;}
     el.classList.toggle('stone',cells[i]===1);el.classList.toggle('mark',cells[i]===2);el.classList.toggle('bad',red&&bad.has(i));
     el.setAttribute('aria-label',`${cellName(i)} ${cells[i]===1?'石':cells[i]===2?'砂紋':'空き'}`);
@@ -2685,10 +2698,11 @@ function render(){
     while(el.children.length<m){const x=document.createElement('i');x.className='pip extra';el.appendChild(x);}while(el.children.length>m)el.lastElementChild.remove();
     if(more){const x=document.createElement('i');x.className='pipmore';x.setAttribute('aria-hidden','true');el.appendChild(x);}
     el.parentElement.classList.toggle('bad',red&&(n>K||(n<K&&(!e||full))));el.classList.toggle('over',red&&n>K);el.classList.toggle('short',red&&n<K&&(!e||full));el.classList.toggle('full',n===K);[...el.children].forEach((p,k)=>p.classList.toggle('on',k<n));};
-  const lineErr=(name,n,e)=>{if(n>K)errs.push(`${name}の石が多すぎます（${K}つまで）`);else if(n<K&&(!e||full))errs.push(`${name}の石が足りません（${K}つ必要）`);};
-  for(let r=0;r<N;r++){pip(rowPips[r],rowC[r],rowE[r]);lineErr(`${rowName(r)}の行`,rowC[r],rowE[r]);if(rowC[r]!==K)allOk=false;}
-  for(let c=0;c<N;c++){pip(colPips[c],colC[c],colE[c]);lineErr(`${colName(c)}の列`,colC[c],colE[c]);if(colC[c]!==K)allOk=false;}
-  S.errs=errs;
+  const lineBad=(n,e)=>n>K||(n<K&&(!e||full));
+  const lineErr=(name,kind,n,e)=>{if(n>K)errs.push(`1つの${kind}には、石は${K}つだけです（${name}）`);else if(n<K&&(!e||full))errs.push(`どの${kind}にも、石を${K}つ置きます（${name}）`);};
+  for(let r=0;r<N;r++){pip(rowPips[r],rowC[r],rowE[r]);lineErr(`${rowName(r)}の行`,'行',rowC[r],rowE[r]);if(lineBad(rowC[r],rowE[r]))for(let c=0;c<N;c++)zone.add(r*N+c);if(rowC[r]!==K)allOk=false;}
+  for(let c=0;c<N;c++){pip(colPips[c],colC[c],colE[c]);lineErr(`${colName(c)}の列`,'列',colC[c],colE[c]);if(lineBad(colC[c],colE[c]))for(let r=0;r<N;r++)zone.add(r*N+c);if(colC[c]!==K)allOk=false;}
+  S.errs=errs;cellEls.forEach((el,i)=>el.classList.toggle('errzone',red&&zone.has(i)));
   rakeStones(cells);
   $('board').classList.toggle('solved',allOk);rakeMarks(cells,allOk);
   // cleared = every stone the garden needs (N×K) is placed without breaking a rule
@@ -2732,13 +2746,18 @@ function apply(changes){ // [[i,newVal],...]
   if(!S.tut&&!MOVED.has(S)){MOVED.add(S);track('garden_first_move',{...gardenParams(),seconds:Math.floor(S.time||0)});}
   afterChange();
 }
-function afterChange(){if(S.tut){tutCheck();return;}const ok=render();save();if(ok&&!S.done){S.done=true;stopClock();save();markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));focusCells([]);if(!S.replay)recordWin();else clearTrack(false);showWin(false);unlockCheck();Sound.play('clear',.15);}
+// stuck: a garden played for STUCK_S seconds of clock time (paused or hidden time does not count) without a move:
+// 洞察 glows softly until the next move or until it is pressed
+const STUCK_S=60;let stuckAt=0;
+function stuckReset(){$('hintBtn').classList.remove('stuckhl');stuckAt=S?S.time:0;}
+setInterval(()=>{if(!S||S.tut||S.done||!S.started||!$('veil').hidden)return;if(S.time-stuckAt>=STUCK_S)$('hintBtn').classList.add('stuckhl');},2000);
+function afterChange(){if(S.tut){tutCheck();return;}stuckReset();const ok=render();save();if(ok&&!S.done){S.done=true;stopClock();save();markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));focusCells([]);if(!S.replay)recordWin();else clearTrack(false);showWin(false);unlockCheck();Sound.play('clear',.15);}
   else if(!ok&&!S.done)showErrs();}
 // what is wrong (red), in words, under the stones still to place. It goes away by itself once fixed;
 // any other message (a hint, say) replaces it until the next move.
 let errShown=false;
 function showErrs(){const E=S.red===false?[]:S.errs||[];
-  if(E.length){const t=E.slice(0,2).map(e=>'\u0001'+e+'。').join('\n')+(E.length>2?`\nほかに${E.length-2}か所あります。`:'');const box=$('hintMsg'),again=errShown&&msgText===tw(t);
+  if(E.length){const t=E.slice(0,2).map(e=>e+'。').join('\n')+(E.length>2?`\nほかに${E.length-2}か所あります。`:'');const box=$('hintMsg'),again=errShown&&msgText===tw(t);
     setMsg(t);errShown=true;box.classList.add('err');
     if(!again){box.classList.remove('errnew');void box.offsetWidth;box.classList.add('errnew');}}   // a new mistake: the line shakes once
   else if(errShown)setMsg('');}
@@ -2956,7 +2975,7 @@ function giveHint(){
 // ask before each hint
 const hintAsk=$('hintAsk');
 function closeAsk(){if(hintAsk.open)hintAsk.close();else hintAsk.removeAttribute('open');}
-$('hintBtn').onclick=()=>{
+$('hintBtn').onclick=()=>{stuckReset();
   if(S&&S.tut){if(S.started&&!S.done){if(!DR()&&LS().steps[tStep()].info){tutSeen();return;}{const g=tutG();if(g&&g.kind==='info'){drillNext();return;}if(g&&g.kind==='do'){tutHintMove();return;}}if(!DR()&&LS().steps[tStep()].free){giveHint();return;}   // 仕上げ: the next move and its reason, as in a real garden
     if(tut.tapNext)tut.tapNext=false;
     else if(tut.tap==null&&(!DR()||tut.hint>=3)){tutHintMove();return;}   // nothing more to say: 洞察 makes the move itself, as in a real garden
@@ -4067,14 +4086,14 @@ else{
   else if(firstVisit)openFirst();else openGate();}   // the first visit opens on two doors
 })();
 
-// ---- the first screen: the drawing is a 六間 garden (the one of 基本を学ぶ) solved one move at a time, over and over ----
+// ---- the first screen: the drawing is a 六間 garden (mosses 0 and 1 only, like every 六間 garden) solved one move at a time, over and over ----
 // It plays only while the first screen is shown; with reduced motion, the solved garden stands still.
 (function gateAnim(){
   const g=document.getElementById('gateBoard');if(!g)return;
   const NS='http://www.w3.org/2000/svg',C=24,X0=88,Y0=18,COLS='654321',ROWS='一二三四五六';
   const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||g).appendChild(e);return e;};
   const pos=n=>[COLS.indexOf(n[0]),ROWS.indexOf(n[1])];
-  const MOSS={'4一':0,'6二':2,'5四':1};
+  const MOSS={'3一':0,'2一':1,'1二':1,'1三':1};
   const lit={},mark={},stone={},tap={};
   for(let r=0;r<6;r++)for(let c=0;c<6;c++){const n=COLS[c]+ROWS[r],x=X0+c*C,y=Y0+r*C;
     el('rect',{class:'gb-cell',x,y,width:C,height:C});
@@ -4091,16 +4110,17 @@ else{
   const defs=g.ownerSVGElement.querySelector('defs');
   defs.insertAdjacentHTML('beforeend','<radialGradient id="gbStone" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#8d8a80"/><stop offset=".64" stop-color="#3c3b37"/><stop offset="1" stop-color="#2e2d2a"/></radialGradient>');
   const ring=n=>{const [c,r]=pos(n),o=[];for(let rr=r-1;rr<=r+1;rr++)for(let cc=c-1;cc<=c+1;cc++)if(rr>=0&&rr<6&&cc>=0&&cc<6&&(rr!==r||cc!==c))o.push(COLS[cc]+ROWS[rr]);return o;};
-  // the moves, as in 例題で学ぶ解き方: what to look at, then the 砂紋 (k) and stones (s) it gives
+  // the moves: what to look at, then the 砂紋 (k) and stones (s) it gives (answer: 1一 6二 4三 2四 5五 3六)
   const W=s=>s.split(' ');
   const STEPS=[
-    {look:['4一',...ring('4一')],put:[['k',W('5一 3一 5二 4二 3二')]]},
-    {look:['6二','6三','5三','6一'],put:[['s',['6一']]]},
-    {look:W('2一 1一 6三 6四 6五 6六'),put:[['k',W('2一 1一 6三 6四 6五 6六')]]},
-    {look:['6二','5三'],put:[['s',['5三']],['k',W('4三 4四 3三 2三 1三 5五 5六')]]},
-    {look:['5四','4五','4六','4二','4三','4四'],put:[['k',['4五']],['s',['4六']],['k',W('3五 3六 2六 1六')]]},
-    {look:W('3一 3二 3三 3四 3五 3六'),put:[['s',['3四']],['k',W('2四 2五 1四')]]},
-    {look:W('6五 5五 4五 3五 2五 1五'),put:[['s',['1五']],['k',['1二']],['s',['2二']]]}];
+    {look:W('3一 4一 2一 4二 3二 2二'),put:[['k',W('4一 4二 3二 2二')]]},
+    {look:W('2一 1一'),put:[['s',W('1一')],['k',W('6一 5一 1四 1五 1六')]]},
+    {look:W('1二 2一 1一 2二 2三 1三'),put:[['k',W('2三')]]},
+    {look:W('1三 2四'),put:[['s',W('2四')],['k',W('3三 6四 5四 4四 3四 3五 2五 2六')]]},
+    {look:W('3一 3二 3三 3四 3五 3六'),put:[['s',W('3六')],['k',W('4五 6六 5六 4六')]]},
+    {look:W('4一 4二 4三 4四 4五 4六'),put:[['s',W('4三')],['k',W('5二 6三 5三')]]},
+    {look:W('6二 5二 4二 3二 2二 1二'),put:[['s',W('6二')],['k',W('6五')]]},
+    {look:W('6五 5五 4五 3五 2五 1五'),put:[['s',W('5五')]]}];
   const sleep=ms=>new Promise(res=>setTimeout(res,ms));
   const gate=document.getElementById('gate');
   const shown=()=>gate&&!gate.hidden&&!document.hidden;

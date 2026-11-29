@@ -734,6 +734,9 @@ header.top.menuopen{z-index:55}
 /* what the practice step is talking about */
 .tuthl,.idlehl{position:relative;z-index:3;border-radius:4px;box-shadow:0 0 0 2px var(--shu),0 0 0 6px color-mix(in srgb,var(--shu) 22%,transparent);animation:tuthl 1.6s ease-in-out infinite}
 .idlehl{border-radius:4px}
+.stuckhl{position:relative;z-index:3;border-radius:4px;animation:stuckhl 3.2s ease-in-out infinite}
+@keyframes stuckhl{0%,100%{box-shadow:0 0 0 1px rgba(232,186,60,.35),0 0 0 0 rgba(246,206,72,0)}50%{box-shadow:0 0 0 2px rgba(232,186,60,.6),0 0 14px 3px rgba(246,206,72,.38)}}
+@media (prefers-reduced-motion:reduce){.stuckhl{animation:none;box-shadow:0 0 0 2px rgba(232,186,60,.6),0 0 10px 2px rgba(246,206,72,.3)}}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px var(--shu),0 0 0 6px color-mix(in srgb,var(--shu) 22%,transparent)}50%{box-shadow:0 0 0 2px var(--shu),0 0 0 10px color-mix(in srgb,var(--shu) 6%,transparent)}}
 .legend .pm-mode{margin:0;justify-self:stretch;justify-content:center;font-size:11px;padding:4px 6px}
 .primer .pm-how{line-height:1.85}
@@ -1169,6 +1172,9 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gf-skip{margin-top:6px;align-self:center}
 body.tutmode .boardwrap:has(.board[style*="--cols: 4"]),body.tutmode .boardwrap:has(.board[style*="--cols:4"]){max-width:400px;margin-inline:auto}
 body.tutmode .boardwrap:has(.board[style*="--cols: 5"]),body.tutmode .boardwrap:has(.board[style*="--cols:5"]){max-width:470px;margin-inline:auto}
+/* the cells a mistake is about: a light red tint (wins over the green and amber lights) */
+.board .cell.errzone:not(.clue){background:color-mix(in srgb,var(--err) 15%,transparent)}
+.board.solved .cell.errzone{background:transparent}
 
 /* ==== static pages (遊び方・コツ・規約等) ==== */
 :root{color-scheme:light}
