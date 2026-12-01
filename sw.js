@@ -1,5 +1,5 @@
 // 石庭 service worker: lets the game open offline after the first visit.
-const CACHE='sekitei-v2.8.0';
+const CACHE='sekitei-v2.9.0';
 const CORE=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple-touch-icon.png','audio/sounds.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 // only this game's older caches are removed (others on the same origin are left alone)
@@ -7,8 +7,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const req=e.request;if(req.method!=='GET')return;
   const url=new URL(req.url);
-  const font=url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com';
-  if(url.origin!==location.origin&&!font)return;
+  if(url.origin!==location.origin)return;
+  const font=url.pathname.includes('/assets/fonts/');
   // page and app files: network first so updates arrive, cache as fallback; fonts: cache first.
   // A page is kept under its path alone, so links with ?g=… (shared gardens) do not pile up in the cache.
   if(font){e.respondWith(caches.open(CACHE).then(c=>c.match(req).then(hit=>hit||fetch(req).then(r=>{if(r.ok||r.type==='opaque')c.put(req,r.clone());return r;}))));return;}
