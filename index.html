@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ZgSf10eDrilzN5NNgUy1027sfnDCsRBzr9VFnwRD57Y=' 'sha256-MsFLP78tkEUHrV5JTayHwlBk5Qyt+CiUr4/QblqS5rk=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-LvPh7aIZ3QDNm5TGThuUVZXIvhcC4phXg8R1gec/tlM=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -662,14 +662,25 @@ aside .intro-rules{margin:0 0 8px}
 /* 決まりごと figures: 砂紋 only on the cells that can take no stone; lit cells keep their light under the waves */
 .mini.plain.lit{background-image:linear-gradient(color-mix(in srgb,var(--moss) 20%,transparent),color-mix(in srgb,var(--moss) 20%,transparent))}
 .mini.plain.lit i.m{background:var(--sand)}   /* the 8 cells round the moss are lit, not the moss itself */
-.cntfig .mini.plain i.k.r{background:color-mix(in srgb,var(--curb) 22%,var(--sand));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='3.5' viewBox='0 0 40 3.5' preserveAspectRatio='none'%3E%3Cpath d='M0 -7.5Q10 -11.1 20 -7.5T40 -7.5M0 -4Q10 -7.6 20 -4T40 -4M0 -0.5Q10 -4.1 20 -0.5T40 -0.5M0 3Q10 -0.6 20 3T40 3M0 6.5Q10 2.9 20 6.5T40 6.5M0 10Q10 6.4 20 10T40 10M0 13.5Q10 9.9 20 13.5T40 13.5' fill='none' stroke='%23ada38f' stroke-width='1'/%3E%3C/svg%3E");background-size:200% 3.5px}
-.mini.plain.lit i.k,.cntfig .mini.plain i.k.r{background-color:color-mix(in srgb,var(--moss) 30%,color-mix(in srgb,var(--curb) 22%,var(--sand)))}
+.mini.plain i.k.r{background:color-mix(in srgb,var(--curb) 22%,var(--sand));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='3.5' viewBox='0 0 40 3.5' preserveAspectRatio='none'%3E%3Cpath d='M0 -7.5Q10 -11.1 20 -7.5T40 -7.5M0 -4Q10 -7.6 20 -4T40 -4M0 -0.5Q10 -4.1 20 -0.5T40 -0.5M0 3Q10 -0.6 20 3T40 3M0 6.5Q10 2.9 20 6.5T40 6.5M0 10Q10 6.4 20 10T40 10M0 13.5Q10 9.9 20 13.5T40 13.5' fill='none' stroke='%23ada38f' stroke-width='1'/%3E%3C/svg%3E");background-size:200% 3.5px}
+.mini.plain.lit i.k,.mini.plain i.k.r{background-color:color-mix(in srgb,var(--moss) 30%,color-mix(in srgb,var(--curb) 22%,var(--sand)))}
 .mini.plain.toro i.k.r{background-color:color-mix(in srgb,rgb(246,206,72) 40%,color-mix(in srgb,var(--curb) 22%,var(--sand)))}
 /* the waves run on from row to row (6 lines a cell, so each cell ends where the next begins) and from column to column
    (a wave spans two cells: the middle column of a 3-cell figure shows its second half) */
 .intro-rules .mini.plain i.k.k{background-size:200% calc(100% / 6)}
 .intro-rules .mini.plain[style*="--c:3"] i.k.k:nth-child(n){background-position:0 0}
 .intro-rules .mini.plain[style*="--c:3"] i.k.k:nth-child(3n+2){background-position:100% 0}
+/* 5×5 決まりごと figures: columns 2 and 4 show the second half of each wave */
+.intro-rules .mini.plain[style*="--c:5"] i.k.k:nth-child(n){background-position:0 0}
+.intro-rules .mini.plain[style*="--c:5"] i.k.k:is(:nth-child(5n+2),:nth-child(5n+4)){background-position:100% 0}
+.intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,16px)}
+.intro-rules .mini[style*="--c:5"] i.m{font-size:11px;line-height:1}
+.intro-rules li:has(.mini[style*="--c:5"]){grid-template-columns:104px minmax(0,1fr)}
+.ipage .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,12px)}
+.ipage .intro-rules .mini[style*="--c:5"] i.m{font-size:9px;line-height:1}
+.ipage .intro-rules li:has(.mini[style*="--c:5"]){grid-template-columns:84px minmax(0,1fr)}
+.ipage .intro-rules .cntfig .mini[style*="--c:5"]{grid-template-columns:repeat(5,12px)}
+.intro-rules .cntfig .mini[style*="--c:5"]{grid-template-columns:repeat(5,16px)}
 /* the word タップ inside a block line stays inline on touch screens */
 span.w-touch.w-touch{display:inline}
 span.w-pc.w-pc{display:none}
@@ -682,6 +693,15 @@ span.w-pc.w-pc{display:none}
 .tiprow .rkfig figcaption{font-size:10px;letter-spacing:.04em}
 .tiprow .rkfig .goalarrow{margin-bottom:16px;font-size:13px}
 @media (max-width:520px){.tiprow{flex-direction:column;align-items:stretch;gap:6px}.tiprow .rkfig{justify-content:center;order:1}}
+/* 遊び方 › 「石庭ぱずる」とは: the 砂紋 note reads like the goal above it — its text first, then its drawing at the same size */
+#rulesTop .tiprow{display:block}
+#rulesTop .tiprow .goaltip{font-size:14px;line-height:1.75;color:var(--ink)}
+#rulesTop .tiprow .rkfig{margin:10px 0 4px;gap:14px;justify-content:flex-start}
+#rulesTop .tiprow .rkfig .mini{grid-template-columns:repeat(var(--c),calc(66px / var(--c)))}
+#rulesTop .tiprow .rkfig figcaption{font-size:11px;letter-spacing:.14em}
+#rulesTop .tiprow .rkfig .goalarrow{font-size:15px;margin-bottom:18px}
+/* 決まりごと: the three boards share one left edge */
+.intro-rules li>.mini,.intro-rules li>.cntfig{justify-self:start}
 .goalnote span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.65}
 /* ---- 練習用の庭 ---- */
 /* the row above the garden: its name on the left; the time and one red button (砂利を均す, or 練習をやめる in a 練習用の庭) together on the right */
@@ -875,15 +895,15 @@ html,body{overflow-x:clip}
 @media (max-width:820px){.momiji{width:46px;height:46px}.momiji.tr{right:-40px;bottom:-34px}.momiji.bl{left:2px;bottom:-40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cntfig{display:grid;grid-template-columns:auto auto;justify-self:center;column-gap:3px;row-gap:2px;font-family:var(--display);font-size:10px;line-height:1;color:var(--muted)}
-.cntfig .cf-c{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.cntfig .cf-c{display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
 .cntfig .cf-c div{display:flex;flex-direction:column;align-items:center;gap:2px}
-.cntfig .cf-r{grid-row:2;grid-column:2;display:grid;grid-template-rows:repeat(3,1fr)}
+.cntfig .cf-r{grid-row:2;grid-column:2;display:grid;grid-template-rows:repeat(5,1fr)}
 .cntfig .cf-r div{display:flex;align-items:center;gap:2px}
-.cntfig .mini{grid-row:2;grid-column:1;grid-template-columns:repeat(3,18px)}
+.cntfig .mini{grid-row:2;grid-column:1;grid-template-columns:repeat(5,14px)}
 .cntfig .pip{width:6px;height:6px}
 .cntfig .mini i.r{background:color-mix(in srgb,var(--moss) 32%,transparent)}   /* the row and column the stone fills */
 .cntfig .pip.hl{border-color:var(--shu);box-shadow:0 0 0 2px color-mix(in srgb,var(--shu) 22%,transparent)}
-.ipage .intro-rules .cntfig .mini{grid-template-columns:repeat(3,13px)}
+.ipage .intro-rules .cntfig .mini{grid-template-columns:repeat(5,11px)}
 .ipage .cntfig{font-size:8.5px}
 .ipage .cntfig .pip{width:5px;height:5px}
 .snd .sndsep{grid-column:1/-1;border-top:1px solid var(--line);margin:2px 0}
@@ -1084,6 +1104,22 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;overflow-x:hidden;overflow-y:auto;box-sizing:border-box;
   padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
 .gate[hidden]{display:none}
+/* header 音: one press turns all sound on or off (the same 消音 as 設定 > すべての音) */
+.topsnd{gap:5px}
+.topsnd svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.topsnd .spk{fill:currentColor}.topsnd .off{display:none}
+.topsnd[aria-pressed="true"]{color:var(--muted)}
+.topsnd[aria-pressed="true"] .on{display:none}.topsnd[aria-pressed="true"] .off{display:inline}
+/* 音の入/切 under the title-screen garden: the same 消音 as 設定 > すべての音 */
+.gate-snd{display:inline-flex;align-items:center;gap:6px;margin:-12px 0 -4px;padding:5px 15px 5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--panel);cursor:pointer;
+  font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--ink);animation:gateMenu .8s ease-out 1.5s both}
+.gate-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gate-snd .spk{fill:currentColor}.gate-snd .off{display:none}
+.gate-snd[aria-pressed="true"]{color:var(--muted)}
+.gate-snd[aria-pressed="true"] .on{display:none}.gate-snd[aria-pressed="true"] .off{display:inline}
+.gate-snd:hover{border-color:var(--curb-dk)}
+.gate-snd:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.gate-snd{animation:none}}
 .gate-in{margin:auto;display:flex;flex-direction:column;align-items:center;gap:26px;width:min(340px,100%);animation:gateIn 2.4s cubic-bezier(.25,.1,.25,1) both}
 @keyframes gateIn{0%{transform:scale(1.04);opacity:0}100%{transform:none;opacity:1}}
 .gate-art{width:100%;height:auto;display:block}
@@ -1252,7 +1288,7 @@ button{touch-action:manipulation}
       <span class="seal" aria-hidden="true">石</span>
       <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
-    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="recTop">記録</button><button class="btn" type="button" data-jump="soundTop">設定</button><button class="btn" type="button" data-jump="termsTop">規約等</button></div><button class="btn em" type="button" id="gardenBtn">庭を変える</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
+    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="recTop">記録</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn em" type="button" id="gardenBtn">庭を変える</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
 <dialog class="intro pick" id="pick" aria-labelledby="pickTitle">
   <button type="button" class="close intro-x" id="pickX" aria-label="閉じる">×</button>
@@ -1336,26 +1372,24 @@ button{touch-action:manipulation}
     <div class="sheet-body" id="sheetBody">
     <section data-tab="rules" id="rulesTop">
       <h2>「石庭ぱずる」とは</h2>
-      <p class="goalnote">庭に石を置いていくパズルゲームです。<br>3つの<b>決まりごと</b>を守りながら、石<i class="ico-stone" aria-hidden="true"></i>をすべて置ききれば完成です。</p>
-      <div class="goalfig" aria-hidden="true"><figure><div class="mini" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
-      <div class="tiprow"><p class="goaltip">間違えて置いても大丈夫です。置いた石や砂紋はもう一度<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると取れ、「一手戻す」でも戻せます。間違えた回数は記録されません。</p>
-      <div class="goalfig rkfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i><i class="s bad"></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>間違えても</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption><span class="w-touch">タップ</span><span class="w-pc">クリック</span>で取れる</figcaption></figure></div></div>
-      <div class="tiprow"><p class="goaltip">石を置けないと分かったマスには「砂紋」を引くと解きやすいです。<br>引かなくても完成できます。</p>
-      <div class="goalfig rkfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を置いたら</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>置けないマスに砂紋</figcaption></figure></div></div>
+      <p class="goalnote">庭に石を置いていくパズルです。<br>3つの<b>決まりごと</b>を守って、石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>
+      <div class="goalfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
+      <div class="tiprow"><p class="goaltip">石が入らないマスに「砂紋」を引きましょう。<br>次の一手が見えやすくなります。</p>
+      <div class="goalfig rkfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を置く</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>砂紋を引く</figcaption></figure></div></div>
     </section>
     <section data-tab="rules" id="rulesList">
       <h2>決まりごと</h2>
       <ol class="intro-rules">
         <li>
-          <div class="cntfig" aria-hidden="true"><div class="cf-c"><div>3<i class="pip"></i></div><div>2<i class="pip on"></i></div><div>1<i class="pip"></i></div></div><div class="mini plain" style="--c:3"><i></i><i class="r k"></i><i></i><i class="r k"></i><i class="s"></i><i class="r k"></i><i></i><i class="r k"></i><i></i></div><div class="cf-r"><div><i class="pip"></i>一</div><div><i class="pip on"></i>二</div><div><i class="pip"></i>三</div></div></div>
+          <div class="cntfig" aria-hidden="true"><div class="cf-c"><div>5<i class="pip"></i></div><div>4<i class="pip"></i></div><div>3<i class="pip on"></i></div><div>2<i class="pip"></i></div><div>1<i class="pip"></i></div></div><div class="mini plain" style="--c:5"><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i></div><div class="cf-r"><div><i class="pip"></i>一</div><div><i class="pip"></i>二</div><div><i class="pip on"></i>三</div><div><i class="pip"></i>四</div><div><i class="pip"></i>五</div></div></div>
           <div><b>どの行にも、どの列にも、石を1個置きます</b><span>盤の端の○の数が、その行・列に置く石の数です。</span></div>
         </li>
         <li>
-          <div class="mini plain" style="--c:3" aria-hidden="true"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+          <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div><b>石のまわりに石は置かれません</b></div>
         </li>
         <li>
-          <div class="mini lit plain" style="--c:3" aria-hidden="true"><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">2</i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i></div>
+          <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div><b>苔に書いてある数は、まわりにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
         </li>
 
@@ -1390,9 +1424,9 @@ button{touch-action:manipulation}
       <div class="basics">
         <p class="basicshead">はじめての方へ：まず見るところ</p>
         <ol>
-          <li><b>苔のまわりに、石が入らないマスはないか</b><span>「0」のまわりや、数がもう揃った苔のまわりには、石が入りません。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:3"><i class="s"></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i></div><figcaption>苔「1」に石が1つ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:3"><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>まわりの残りに砂紋</figcaption></figure></div></li>
-          <li><b>石を置けるマスが残りわずかな行・列はないか</b><span>空いているマスの数が、残りの石の数と同じなら、そのマスは石です。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>空きが1マス・石は1つ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
           <li><b>石のまわりと、揃った行・列に砂紋を引く</b><span>石を置いたら、まわりの8マスと、石が揃った行・列の残りに砂紋を引きます。置けるマスが絞られて、次の一手が見えてきます。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を1つ置く</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>まわりと行・列に砂紋</figcaption></figure></div></li>
+          <li><b>石を置けるマスが1つしかない行・列はないか</b><span>石を置けるマスが1つしかなければ、そのマスに石が入ります。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>空きは1マスだけ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
+          <li><b>苔のまわりに、石が入るマスはないか</b><span>苔のまわりで空いているマスの数が、苔の数と同じなら、そのマスに石が入ります。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i></div><figcaption>空きが1マス・苔は「1」</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
         </ol>
       </div>
       <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
@@ -1724,7 +1758,7 @@ button{touch-action:manipulation}
     </section>
     </div>
   </aside>
-  <footer class="sitefoot"><nav class="footnav" aria-label="サイト内の案内"><a href="intro/">石庭ぱずるとは</a><a href="rules/" id="footRules">遊び方</a><a href="tips/" id="footTips">解き方のコツ</a><a href="faq/">よくある質問</a><a href="about/" id="footAbout">このサイトについて</a></nav><nav class="footnav" aria-label="規約"><a href="terms/" id="footTerms">利用規約</a><a href="privacy/" id="footPolicy">プライバシーポリシー</a><a href="privacy/#extsend" id="footExt">外部送信について</a></nav><div style="margin-top:8px">© 石庭ぱずる</div></footer>
+  <footer class="sitefoot"><nav class="footnav" aria-label="サイト内の案内"><a href="intro/">石庭ぱずるとは</a><a href="rules/" id="footRules">遊び方</a><a href="tips/" id="footTips">解き方のコツ</a><a href="faq/">よくある質問</a><a href="#soundTop" id="footSet">設定</a><a href="about/" id="footAbout">このサイトについて</a></nav><nav class="footnav" aria-label="規約"><a href="terms/" id="footTerms">利用規約</a><a href="privacy/" id="footPolicy">プライバシーポリシー</a><a href="privacy/#extsend" id="footExt">外部送信について</a></nav><div style="margin-top:8px">© 石庭ぱずる</div></footer>
 </div>
 
 <dialog class="intro ask" id="hintAsk" aria-labelledby="askTitle">
@@ -1743,6 +1777,7 @@ button{touch-action:manipulation}
       <!-- the garden being solved: drawn and played by gateAnim() -->
       <g id="gateBoard"></g>
     </svg>
+    <button type="button" class="gate-snd" id="gateSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span id="gateSndText">音あり</span></button>
     <div class="gate-menu" id="gateMenu">
       <button type="button" class="btn primary gate-cont" id="gateCont"><span class="gc-h">続きから</span><span class="gc-s" id="gateContSub"></span></button>
       <hr class="gate-sep" id="gateSep">
@@ -1768,23 +1803,23 @@ button{touch-action:manipulation}
     </div>
     <div class="ipages">
       <div class="ipage" data-ip="0">
-    <p class="goalnote">3つの<b>決まりごと</b>を守りながら、<br>石<i class="ico-stone" aria-hidden="true"></i>をすべて置ききれば完成です。</p>
-      <div class="goalfig" aria-hidden="true"><figure><div class="mini" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
-    <div class="tiprow"><p class="goaltip">石を置けないと分かったマスには「砂紋」を引くと解きやすいです。<br>引かなくても完成できます。</p>
-    <div class="goalfig rkfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を置いたら</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>置けないマスに砂紋</figcaption></figure></div></div>
+    <p class="goalnote">3つの<b>決まりごと</b>を守って、<br>石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>
+      <div class="goalfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
+    <div class="tiprow"><p class="goaltip">石が入らないマスに「砂紋」を引きましょう。<br>次の一手が見えやすくなります。</p>
+    <div class="goalfig rkfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を置く</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>砂紋を引く</figcaption></figure></div></div>
       </div>
       <div class="ipage" data-ip="1">
     <ol class="intro-rules">
       <li>
-        <div class="cntfig" aria-hidden="true"><div class="cf-c"><div>3<i class="pip"></i></div><div>2<i class="pip on"></i></div><div>1<i class="pip"></i></div></div><div class="mini plain" style="--c:3"><i></i><i class="r k"></i><i></i><i class="r k"></i><i class="s"></i><i class="r k"></i><i></i><i class="r k"></i><i></i></div><div class="cf-r"><div><i class="pip"></i>一</div><div><i class="pip on"></i>二</div><div><i class="pip"></i>三</div></div></div>
+        <div class="cntfig" aria-hidden="true"><div class="cf-c"><div>5<i class="pip"></i></div><div>4<i class="pip"></i></div><div>3<i class="pip on"></i></div><div>2<i class="pip"></i></div><div>1<i class="pip"></i></div></div><div class="mini plain" style="--c:5"><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i></div><div class="cf-r"><div><i class="pip"></i>一</div><div><i class="pip"></i>二</div><div><i class="pip on"></i>三</div><div><i class="pip"></i>四</div><div><i class="pip"></i>五</div></div></div>
         <div><b>どの行にも、どの列にも、石を1個置きます</b><span>盤の端の○の数が、その行・列に置く石の数です。</span></div>
       </li>
       <li>
-        <div class="mini plain" style="--c:3" aria-hidden="true"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div>
+        <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div><b>石のまわりに石は置かれません</b></div>
       </li>
       <li>
-        <div class="mini lit plain" style="--c:3" aria-hidden="true"><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">2</i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i></div>
+        <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div><b>苔に書いてある数は、まわりにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
       </li>
     </ol>
@@ -2076,7 +2111,7 @@ const Sound=(function(){
       rin(t+.74,hz(86),.075);},
   };
   function play(name,delay){
-    if(!prefs.se||!ensure()||ctx.state!=='running'&&ctx.state!=='suspended')return;
+    if(!prefs.se||prefs.mute||!ensure()||ctx.state!=='running'&&ctx.state!=='suspended')return;   // 消音: no sound effects at all
     const t=ctx.currentTime+.005+(delay||0);
     if(buffers[name]){const s=ctx.createBufferSource();s.buffer=buffers[name];s.connect(seBus);s.start(t);return;}
     SYN[name]&&SYN[name](t);
@@ -2258,7 +2293,7 @@ const Sound=(function(){
     else if(k==='se'){prefs.se=!!v;}
     else if(k==='bgmVol'){prefs.bgmVol=vol(v,prefs.bgmVol);if(ctx&&bgmOn){const t=ctx.currentTime;bgmBus.gain.cancelScheduledValues(t);bgmBus.gain.setTargetAtTime(prefs.bgmVol*BGM_K,t,.05);}}
     else if(k==='seVol'){prefs.seVol=vol(v,prefs.seVol);if(ctx)seBus.gain.setTargetAtTime(prefs.seVol*SE_K,ctx.currentTime,.03);}
-    else if(k==='mute'||k==='vol'){if(k==='mute')prefs.mute=!!v;else prefs.vol=vol(v,prefs.vol);if(ctx)master.gain.setTargetAtTime(prefs.mute?0:prefs.vol,ctx.currentTime,.03);}
+    else if(k==='mute'||k==='vol'){if(k==='mute')prefs.mute=!!v;else prefs.vol=vol(v,prefs.vol);if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);if(prefs.mute||k==='vol'){master.gain.setTargetAtTime(prefs.mute?0:prefs.vol,t,.03);if(prefs.mute)master.gain.setValueAtTime(0,t);}else master.gain.setValueAtTime(prefs.vol,t);}}   // 消音 cuts at once, so the press itself is silent; turning sound back on is heard at once, at the usual volume
     savePrefs();
   }
   // hold(true) fades the music out without touching the BGM setting; hold(false) brings it back if BGM is on
@@ -3116,7 +3151,7 @@ function gLabel(){const t=document.getElementById('pick').open?'庭へ戻る':ba
 function reopenPick(){backToPick=false;if(view==='game'){openPick(false);return;}
   const pushed=viewPushed;let t=null;const go=()=>{removeEventListener('popstate',go);clearTimeout(t);openPick(false);};
   if(pushed){addEventListener('popstate',go);t=setTimeout(go,400);}toGame();if(!pushed)go();}
-const TABBTN={rules:'[data-jump="rulesTop"]',tips:'#tipsDesk',records:'[data-jump="recTop"]',sound:'[data-jump="soundTop"]',terms:'[data-jump="termsTop"]'};
+const TABBTN={rules:'[data-jump="rulesTop"]',tips:'#tipsDesk',records:'[data-jump="recTop"]',terms:'[data-jump="termsTop"]'};
 function lockPage(){document.documentElement.classList.toggle('lock',view==='game'&&!document.getElementById('pick').open);}
 function showView(v){const from=view;view=v;if(v!=='game'&&v!==from)track('view_section',{section:v});
   document.documentElement.classList.toggle('tabview',v!=='game');if(v!=='game')$('sheet').dataset.tab=v;
@@ -3176,6 +3211,7 @@ function syncSound(){const p=Sound.prefs();
   $('bgmVol').value=p.bgmVol;$('seVol').value=p.seVol;
   $('allToggle').setAttribute('aria-pressed',p.mute?'false':'true');$('allState').textContent=p.mute?'切':'入';$('allVol').value=p.vol;
   document.querySelector('.snd').classList.toggle('muted',p.mute);
+  $('gateSnd').setAttribute('aria-pressed',p.mute?'true':'false');$('topSnd').setAttribute('aria-pressed',p.mute?'true':'false');$('topSnd').title=p.mute?'音を流す':'音を消す';$('gateSndText').textContent=p.mute?'音なし':'音あり';
   document.querySelectorAll('.sndico').forEach(b=>{b.setAttribute('aria-pressed',p.mute?'true':'false');b.setAttribute('aria-label',p.mute?'消音を解除':'消音');b.title=p.mute?tw('消音中（タップで解除）'):'消音';});}
 $('bgmToggle').onclick=()=>{Sound.set('bgm',!Sound.prefs().bgm);syncSound();};
 $('seToggle').onclick=()=>{Sound.set('se',!Sound.prefs().se);syncSound();};
@@ -3189,7 +3225,7 @@ const toggleMute=()=>{Sound.set('mute',!Sound.prefs().mute);syncSound();};
     document.documentElement.classList.toggle('notime',!OPT.time);};
   for(const id in T)$(id).onclick=()=>{OPT[T[id]]=!OPT[T[id]];store.set('sekitei:opt',OPT);Sound.play('unmark');sync();if(S&&!S.done){render();showErrs();}};
   sync();}
-$('allToggle').onclick=toggleMute;
+$('allToggle').onclick=toggleMute;$('gateSnd').onclick=toggleMute;$('topSnd').onclick=toggleMute;
 // ---- ads: ADS.on stays false until a network is signed up; ADS.test shows the empty frames.
 // When on, the network's script loads once (sekiteiAds()), after the first visit's screen has closed, and each slot gets its unit.
 const ADS={on:false,test:false,client:'ca-pub-5888401648545585',units:{mid:'',sheet:'',garden:'',tips:''}};
@@ -3238,6 +3274,7 @@ if(GA_ID&&LIVE){window.dataLayer=window.dataLayer||[];window.gtag=function(){win
   const openDoc=id=>e=>{e.preventDefault();goSection('termsTop','terms');setTimeout(()=>$(id).scrollIntoView({block:'start',behavior:'smooth'}),60);};
   $('footRules').onclick=e=>{e.preventDefault();goSection('rulesTop','rules');};
   $('footTips').onclick=e=>{e.preventDefault();goSection('tipsTop','tips');};
+  $('footSet').onclick=e=>{e.preventDefault();goSection('soundTop','sound');};   // 設定 (volumes, 盤面): the header's 音 only turns sound on and off
   $('footAbout').onclick=e=>{e.preventDefault();goSection('termsTop','terms');setTimeout(()=>$('aboutTop').scrollIntoView({block:'start',behavior:'smooth'}),60);};
   $('footTerms').onclick=openDoc('terms');$('footPolicy').onclick=openDoc('policy');
   $('footExt').onclick=e=>{e.preventDefault();goSection('termsTop','terms');setTimeout(()=>$('extsend').scrollIntoView({block:'start',behavior:'smooth'}),60);};}document.querySelectorAll('.sndico').forEach(b=>b.onclick=toggleMute);
@@ -3772,7 +3809,7 @@ function tutPrimer(p){
   const rk=()=>{const f=[...document.querySelectorAll('#rulesTop .rkfig')].find(x=>x.querySelector('i.k'));return f?f.outerHTML:'';};
   const fig=k=>{const li=document.querySelectorAll('#rulesList>.intro-rules>li')[k];return li?li.firstElementChild.outerHTML:'';};
   const P=[
-    {h:'「石庭ぱずる」とは',body:`<p class="pm-lead">庭に石を置いていくパズルゲームです。<br>3つの<b>決まりごと</b>を守りながら、<br>石<i class="ico-stone" aria-hidden="true"></i>をすべて置ききってください。</p>`},
+    {h:'「石庭ぱずる」とは',body:`<p class="pm-lead">庭に石を置いていくパズルです。<br>3つの<b>決まりごと</b>を守って、<br>石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>`},
     {h:'決まりごと 1',body:`<div class="pm-fig">${fig(0)}</div><p class="pm-rule">どの行にも、どの列にも、<br>石を1個置きます</p><p class="pm-plain">盤の端にある○の数が、<br>その行・列に置く石の数です。</p>`},
     {h:'決まりごと 2',body:`<div class="pm-fig">${fig(1)}</div><p class="pm-rule">石のまわりに<br>石は置かれません</p>`},
     {h:'決まりごと 3',body:`<div class="pm-fig">${fig(2)}</div><p class="pm-rule">苔に書いてある数は、<br>まわりにある石の数です</p><p class="pm-sub">ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</p>`},
