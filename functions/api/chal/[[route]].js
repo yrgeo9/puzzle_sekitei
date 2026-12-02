@@ -157,6 +157,8 @@ export async function onRequest({ request, env }) {
     }
     return json({ error: 'not found' }, 404);
   } catch (e) {
-    return json({ error: 'server' }, 500);
+    // 'nodb': the D1 binding is not reaching this deployment (Cloudflare Pages の設定 → バインディング, 本番環境)
+    console.error('chal', e && e.message);
+    return json({ error: e && e.message === 'no db' ? 'nodb' : 'server' }, 500);
   }
 }
