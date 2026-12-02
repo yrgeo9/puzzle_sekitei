@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-PF+xSSzH8G1Q8CF5/X8RpFls4QkV2m/9dIsI3lm1+m4=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-Q/UPWFGFBNK8qMKgqKTCcStkQdYtSrXOX+T6pla0pJk=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -1197,7 +1197,20 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .sharebox{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
 .sharebox h2{margin:0 0 8px}
 .chalcard .records{margin-top:4px}
-#shareTop .sharebtn{align-self:flex-start}
+.chalcard .gbtn,#shareTop .sharebtn{align-self:flex-start}
+/* 記録の引き継ぎ（Google ログイン） */
+.loginbox p{margin:0 0 10px}
+.loginbox .loginnote{color:var(--muted);font-size:11.5px;margin:12px 0 0}
+.gbtn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 12px;margin:2px 0 6px;border:1px solid #747775;border-radius:4px;background:#fff;color:#1f1f1f;font:500 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.02em;cursor:pointer}
+.gbtn:hover{background:#f6f8fa}
+.gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gbtn[disabled]{opacity:.6;cursor:default}
+.gbtn .glogo{width:18px;height:18px;flex:none}
+.loginbox[data-state="in"] .gbtn,.loginbox[data-state="out"] .loginacts{display:none}
+.loginacts{display:flex;flex-wrap:wrap;gap:8px}
+.loginacts .btn{font-size:13px;padding:6px 14px}
+.loginacts .logindel{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 60%,var(--line))}
+.loginmsg:empty{display:none}
 #shareTop .small{margin:0 0 10px}
 /* the buttons sit just under the garden; on a phone they stay clear of the screen's curved edges */
 @media (min-width:821px){.stage .tools{margin-top:4px}}
@@ -1733,6 +1746,14 @@ button{touch-action:manipulation}
       <div class="chalcard"><h3>みんなの記録<em id="chalRecCount"></em></h3><div id="chalRec" aria-live="polite"></div></div>
       <div class="chalcard"><h3>今日の庭の記録</h3><div id="chalMine"></div></div>
       <div class="chalcard" id="recTop"><h3>いつもの庭の記録</h3><div class="records" id="records"></div></div>
+      <div class="chalcard loginbox" id="loginBox" data-state="out" hidden>
+        <h3>記録の引き継ぎ</h3>
+        <p class="small">Googleアカウントでログインすると、記録をこのサイトのサーバーにも保存して、ほかの端末やブラウザでも続きから遊べます。引き継ぐのは、いつもの庭の記録（最短クリア時間・解いた庭の数）、選べるようになった庭の様式、今日の庭の記録とお名前です。</p>
+        <button class="gbtn" type="button" id="loginBtn"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Googleでログイン</span></button>
+        <p class="small loginmsg" id="loginMsg" role="status" aria-live="polite"></p>
+        <div class="loginacts"><button class="btn" type="button" id="loginOut">ログアウト</button><button class="btn logindel" type="button" id="loginDel">サーバーの記録を削除</button></div>
+        <p class="small loginnote">Googleから受け取るのは、アカウントを見分けるための番号だけです。メールアドレス・名前・プロフィール画像は受け取りません。その番号も、元に戻せない形に変換してから保存します。ログインしなくても、これまでどおり遊べます。</p>
+      </div>
       <div class="chalcard" id="shareTop">
         <h3>共有</h3>
         <p class="small">石庭ぱずるのリンクを、友だちや家族に送れます。</p>
@@ -1772,11 +1793,33 @@ button{touch-action:manipulation}
       <article class="newsitem">
         <p class="newsdate">2026年12月2日</p>
         <h4>利用規約とプライバシーポリシーの改定について</h4>
-        <p class="small">2026年12月3日から、ウェブサイト版の「今日の庭」で、ほかの方の記録（みんなの記録）を見られるようにします。これに伴い、同日に利用規約とプライバシーポリシーを次のとおり改定します。</p>
+        <p class="small">2026年12月3日から、ウェブサイト版で次の2つの機能を始めます。これに伴い、同日に利用規約とプライバシーポリシーを改定します。</p>
+        <ol class="small go">
+          <li>記録の引き継ぎ：Googleアカウントでログインすると、記録をほかの端末やブラウザに引き継げます（ログインは任意です）。</li>
+          <li>今日の庭のみんなの記録：今日の庭で、ほかの方の記録を見られるようにします。</li>
+        </ol>
         <p class="small"><em>効力発生日</em>2026年12月3日</p>
         <details class="newsmore"><summary>改定の内容</summary>
-        <p class="small"><b>利用規約</b>　第4条の2を新設し、第5条（禁止事項）に1号を加えます。</p>
-                <h5>第4条の2（今日の庭のみんなの記録）</h5>
+        <p class="small"><b>利用規約</b></p>
+        <p class="small">第3条（利用料金）第1項を、次のとおり改めます。</p>
+        <ol class="small kou"><li>本サービスは無料です。ゲーム内課金はなく、会員登録をしなくても、すべての機能を無料で利用できます。</li></ol>
+        <p class="small">第4条（ゲームの記録と保存）第3項を、次のとおり改めます。</p>
+        <ol class="small kou" start="3"><li>次条の記録の引き継ぎを利用しない場合、別の端末やブラウザには、記録等は引き継がれません。また、運営者は、失われた記録等を復元できません。</li></ol>
+        <p class="small">次の第4条の2および第4条の3を新設します。</p>
+        <h5>第4条の2（記録の引き継ぎ）</h5>
+        <ol class="small kou">
+          <li>ウェブサイト版の本サービスでは、利用者は、Googleアカウントでログインすることにより、記録等のうち次のもの（以下「引き継ぎ記録」といいます。）を運営者のサーバーに保存し、別の端末やブラウザに引き継ぐことができます（以下「記録の引き継ぎ」といいます。）。ログインは任意です。
+            <ol class="go">
+              <li>いつもの庭の記録（庭ごとの最短クリア時間と解いた庭の数）</li>
+              <li>選べるようになった庭の様式</li>
+              <li>今日の庭の記録、その日の挑戦状況およびお名前</li>
+            </ol></li>
+          <li>Googleアカウントの利用には、Google LLC が定める利用規約などが適用されます。</li>
+          <li>利用者は、いつでもログアウトできます。また、「サーバーの記録を削除」を選ぶことで、引き継ぎ記録をサーバーから削除できます。削除した引き継ぎ記録は復元できません。ログアウトや削除をしても、お使いのブラウザに保存された記録等は残ります。</li>
+          <li>運営者は、記録の引き継ぎの提供を終了する場合、または本サービスを終了する場合、第9条に従ってお知らせしたうえで、サーバーの引き継ぎ記録を削除します。</li>
+          <li>運営者は、記録の引き継ぎが常に利用できることや、引き継ぎ記録が失われないことを保証するものではありません。</li>
+        </ol>
+        <h5>第4条の3（今日の庭のみんなの記録）</h5>
         <ol class="small kou">
           <li>ウェブサイト版の本サービスの「今日の庭」では、利用者が庭を整えたときの時間（洞察の使用による加算を含みます。）およびお名前（以下「挑戦記録」といいます。）を運営者のサーバーに送信し、「みんなの記録」として、ほかの利用者に公開します。</li>
           <li>お名前を設定しない場合は、本サービスが自動でつけた名前を表示します。</li>
@@ -1784,8 +1827,17 @@ button{touch-action:manipulation}
           <li>運営者は、前項に反する名前、不正な手段によると認められる記録その他運営者が不適切と判断した挑戦記録について、利用者に通知することなく、みんなの記録から除外し、または当該利用者の挑戦記録の掲載を停止することがあります。</li>
           <li>挑戦記録は、記録した日から60日を経過したのち、運営者のサーバーから削除します。</li>
         </ol>
-        <p class="small">第5条に加える号：不正な手段により、今日の庭の記録を作成し、または送信する行為</p>
-        <p class="small"><b>プライバシーポリシー</b>　「1. 取り扱う情報」に次の項目を加え、ゲームの記録を運営者のサーバーに送信しない旨の記載を、この場合を除くものに改めます。</p>
+        <p class="small">第5条（禁止事項）に、次の号を加えます：不正な手段により、今日の庭の記録を作成し、または送信する行為</p>
+        <p class="small"><b>プライバシーポリシー</b></p>
+        <p class="small">「1. 取り扱う情報」の「ゲームの利用時」のうち、記録の保存先についての記載を、次のとおり改めます。</p>
+        <p class="small">ゲームの進行状況、記録および設定は、お使いのブラウザの保存領域（ローカルストレージ）に保存されます。次の「記録の引き継ぎの利用時」および「今日の庭の利用時」に記載する場合を除き、運営者のサーバーには送信されません。</p>
+        <p class="small">「1. 取り扱う情報」に、次の2つを加えます。</p>
+        <p class="small"><em>記録の引き継ぎの利用時</em>ウェブサイト版で、Googleアカウントによるログイン（記録の引き継ぎ）を利用した場合、運営者は、次の情報を取得し、運営者のサーバーに保存します。Google にはメールアドレス、氏名およびプロフィール画像の提供を求めず、これらの情報は取得しません。</p>
+        <ol class="small go">
+          <li>Google から受け取るアカウントの識別子を、元に戻せない形に変換した値</li>
+          <li>引き継ぎ記録（いつもの庭の記録、選べるようになった庭の様式、今日の庭の記録・その日の挑戦状況・お名前）と、その保存日時</li>
+        </ol>
+        <p class="small">また、ログイン状態を保つために、ログインの情報を含む Cookie（有効期間30日）をお使いのブラウザに保存します。ログインの手続き中は、不正なログインを防ぐための Cookie（有効期間10分）も保存します。これらの Cookie は、記録の引き継ぎのためだけに使い、利用状況の分析や広告の配信には使いません。</p>
         <p class="small"><em>今日の庭の利用時</em>ウェブサイト版の「今日の庭」で庭を整えると、次の情報を運営者のサーバーに送信し、保存します。氏名やメールアドレスなどは取得しません。お名前と記録は、「みんなの記録」としてほかの利用者に公開されます。</p>
         <ol class="small go">
           <li>挑戦した日、段および庭を整えた時間（洞察の使用による加算を含みます。）</li>
@@ -1793,13 +1845,22 @@ button{touch-action:manipulation}
           <li>同じ方の記録をまとめるために端末ごとに作るランダムな識別子を、元に戻せない形に変換した値</li>
           <li>不正な送信を防ぐために、IPアドレスを元に戻せない形に変換した値（その日の送信回数の確認にのみ使います。）</li>
         </ol>
-        <p class="small">「2. 利用目的」に「今日の庭の「みんなの記録」を提供し、不正な記録の送信を防ぐため」を加えます。</p>
-        <p class="small">「4. お問い合わせ情報の管理・保存期間」を「4. 取得した情報の管理・保存期間」に改め、次の2項目を加えます。</p>
+        <p class="small">「2. 利用目的」に、次の2つを加えます。</p>
+        <ol class="small go"><li>記録の引き継ぎ（引き継ぎ記録の保存と、別の端末・ブラウザでの利用）を提供するため</li><li>今日の庭の「みんなの記録」を提供し、不正な記録の送信を防ぐため</li></ol>
+        <p class="small">「4. お問い合わせ情報の管理・保存期間」を「4. 取得した情報の管理・保存期間」に改め、次の3項目を加えます。</p>
         <ol class="small kou">
-          <li>今日の庭の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
+          <li>記録の引き継ぎの情報および今日の庭の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
+          <li>記録の引き継ぎの情報は、利用者が「サーバーの記録を削除」を選んだとき、または記録の引き継ぎの提供を終了するときに削除します。</li>
           <li>今日の庭の記録とお名前は、記録した日から60日を経過したのちに削除します。IPアドレスを変換した値は、2日以内に削除します。</li>
         </ol>
-        <p class="small">「5. 外部への情報の送信」の Cloudflare Pages の利用目的に「今日の庭の記録の保存」を加えます。</p>
+        <p class="small">「5. 外部への情報の送信」の Cloudflare Pages の利用目的を「ページの配信と安全な運用、記録の引き継ぎの情報および今日の庭の記録の保存」に改め、次の送信先を加えます。</p>
+        <div class="extlist">
+          <div class="ext"><b>Google ログイン（記録の引き継ぎ）</b>
+            <p class="small"><em>送信先</em>Google LLC</p>
+            <p class="small"><em>送信される主な情報</em>「Googleでログイン」を押したときだけ、Google のログイン画面に移ります。その際、IPアドレスなどの通信情報と、本サービスを示す識別子および戻り先のアドレスが送信されます。</p>
+            <p class="small"><em>利用目的</em>Googleアカウントによるログイン</p>
+            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a></p></div>
+        </div>
         </details>
       </article>
       </div>
@@ -2532,7 +2593,8 @@ const Sound=(function(){
 (function(){
 const SIZES={6:{K:1,name:'六間'},8:{K:1,name:'八間'},10:{K:2,name:'十間'}};
 const $=id=>document.getElementById(id);
-const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}if(window.sekiteiDirty)window.sekiteiDirty(k);}};
+let loginSigned=false;   // 記録の引き継ぎ: signed in (the 記録 note says where records are kept)
 // Saved data is untrusted (another page on the same origin, or the user, can edit it):
 // every value read back is coerced to a bounded number before it is used or shown.
 const int=(v,lo,hi,def)=>{v=Math.floor(Number(v));return Number.isFinite(v)&&v>=lo&&v<=hi?v:def;};
@@ -4292,7 +4354,7 @@ function renderRecords(){
   const table=(t,cap)=>`<div class="recblk"><table class="rectab"><thead><tr><th class="cap">${cap}</th><th>普通</th><th>難しい</th></tr></thead><tbody>`
     +[6,8,10].map(N=>`<tr><th>${SIZES[N].name}</th>${cell(rec[N+':0'+t])}${cell(rec[N+':1'+t])}</tr>`).join('')+'</tbody></table></div>';
   $('records').innerHTML=table('','灯籠なし')+table(':t','灯籠あり')
-    +`<p class="small recnote">上段：最短クリア時間。下段：解いた庭の数。<br>最近遊んだ庭（途中でやめた庭も含む）をもう一度解いても記録には残りません。<br>記録はこの端末にだけ保存されます。</p>`;
+    +`<p class="small recnote">上段：最短クリア時間。下段：解いた庭の数。<br>最近遊んだ庭（途中でやめた庭も含む）をもう一度解いても記録には残りません。<br>${loginSigned?'記録はアカウントにも保存されています。':'記録はこの端末にだけ保存されます。'}</p>`;
 }
 
 // ---- 今日の庭 (test) ----
@@ -4377,6 +4439,7 @@ let chalDb=null,chalUid=null,chalRows=[],chalLive='wait',chalUnsub=null,chalSubD
 // ウェブサイト版: the same calls go to the site's /api/chal (Cloudflare Pages Functions + D1). The player is told apart by a
 // random key made on this device (sekitei:chalKey); the server keeps only a hash of it, and the first 24 hex of that hash is
 // the player's id in the lists (this device works it out the same way). The owner: ?chaladmin=<ADMIN_TOKEN> once on a device.
+const LOGIN_SITE=false;  // 記録の引き継ぎ: on together with the revised 利用規約・プライバシーポリシー (server/chal_go_live.py)
 const CHAL_SITE=false;   // on together with the revised 利用規約・プライバシーポリシー (server/chal_go_live.py)
 const chalOnSite=()=>{const h=location.hostname;return h==='puzzle-sekitei.jp'||h.endsWith('.puzzle-sekitei.jp')||h.endsWith('.pages.dev')||h==='localhost'||h==='127.0.0.1';};
 function chalSiteDb(key){
@@ -4592,6 +4655,87 @@ function fitHeader(){const hd=document.querySelector('header.top'),b=document.qu
   hd.classList.toggle('compact',need);if(!need&&!phone&&hd.classList.contains('menuopen')){hd.classList.remove('menuopen');const mb=document.getElementById('menuBtn');if(mb)mb.setAttribute('aria-expanded','false');}}
 
 
+// ---- 記録の引き継ぎ（Google ログイン）: 記録をサーバーにも保存して、ほかの端末やブラウザに引き継ぐ。
+// Only on the site (puzzle-sekitei.jp, a *.pages.dev preview, this computer) and only when its /api (Cloudflare Pages Functions)
+// says it is set up; in the artifact nothing shows and nothing is called. The page loads nothing from Google: the button goes to
+// /api/google/start, which sends the player to Google's own sign-in asking for `openid` only, and back to /?login=ok.
+// Sent to the server: the keys below and nothing else (no analytics, nothing to ads).
+const Login=(()=>{
+  const API='/api/',KEYS=['sekitei:rec','sekitei:open','sekitei:chal','sekitei:chalHist','sekitei:chalName'],box=$('loginBox');
+  const h=location.hostname,onSite=h==='puzzle-sekitei.jp'||h.endsWith('.puzzle-sekitei.jp')||h.endsWith('.pages.dev')||h==='localhost'||h==='127.0.0.1';
+  let pushT=null,quiet=false,running=null,again=false;
+  const call=(p,o={})=>fetch(API+p,{credentials:'same-origin',cache:'no-store',...o,headers:{'Content-Type':'application/json'}})
+    .then(r=>r.ok?r.json():Promise.reject(r.status));
+  const say=(state,msg)=>{box.dataset.state=state;$('loginMsg').textContent=msg||'';const was=loginSigned;loginSigned=state==='in';if(was!==loginSigned)renderRecords();};
+  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:null;
+  const DAY=/^\d{4}-\d{2}-\d{2}$/;
+  // 記録: for each style the larger count and the shorter best time
+  function mergeRec(a,b){const o={};
+    for(const src of [a,b])if(obj(src))for(const [id,r] of Object.entries(src)){
+      if(!/^(6|8|10):[01](:t)?$/.test(id)||!obj(r))continue;
+      const n=int(r.n,0,1e6,0),best=r.best===null||r.best===undefined?null:int(r.best,0,1e7,null),c=o[id];
+      if(!c)o[id]={n,best};else{c.n=Math.max(c.n,n);c.best=c.best===null?best:best===null?c.best:Math.min(c.best,best);}}
+    return o;}
+  // 庭の様式: open on either side stays open
+  function mergeOpen(a,b){const o={};for(const k of ['eight','ten','toro','hard','c10','ct'])o[k]=!!(obj(a)&&a[k]||obj(b)&&b[k]);return o;}
+  // 今日の庭, today's attempts: the later day; the same day, a 段 started or done on either side
+  function mergeChal(a,b){const ok=q=>obj(q)&&typeof q.day==='string'&&DAY.test(q.day)&&obj(q.r);
+    if(!ok(a))return ok(b)?b:null;if(!ok(b)||a.day>b.day)return a;if(b.day>a.day)return b;
+    const r={};for(const k of ['1','2','3','4','5','6']){const x=obj(a.r[k]),y=obj(b.r[k]);if(!x&&!y)continue;
+      r[k]={st:(x&&x.st)||(y&&y.st)?1:0,done:(x&&x.done)||(y&&y.done)?1:0};
+      if(r[k].done&&!((x&&x.done&&!x.gave)||(y&&y.done&&!y.gave)))r[k].gave=1;}
+    return {day:a.day,r};}
+  // 今日の庭, the past: every day from both; one 段 on both sides keeps the faster time (the last 60 days)
+  function mergeHist(a,b){const o={};
+    for(const src of [a,b])if(obj(src))for(const [day,v] of Object.entries(src)){if(!DAY.test(day)||!obj(v))continue;
+      const d=o[day]||(o[day]={});
+      for(const [k,x] of Object.entries(v)){if(!/^[1-6]$/.test(k)||!obj(x)||typeof x.sec!=='number')continue;
+        const c=d[k];if(!c||x.sec<c.sec)d[k]={...x,...(c&&!x.rank&&c.rank?{rank:c.rank,n:c.n}:{})};else if(!c.rank&&x.rank){c.rank=x.rank;c.n=x.n;}}}
+    const keep=Object.keys(o).sort().slice(-60),out={};for(const k of keep)if(Object.keys(o[k]).length)out[k]=o[k];return out;}
+  const local=()=>({rec:store.get('sekitei:rec'),open:store.get('sekitei:open'),chal:store.get('sekitei:chal'),chalHist:store.get('sekitei:chalHist'),chalName:store.get('sekitei:chalName')});
+  function merge(a,b){b=obj(b)||{};
+    const name=typeof a.chalName==='string'&&a.chalName?a.chalName:typeof b.chalName==='string'?b.chalName:'';
+    return {rec:mergeRec(a.rec,b.rec),open:mergeOpen(a.open,b.open),chal:mergeChal(a.chal,b.chal),chalHist:mergeHist(a.chalHist,b.chalHist),chalName:name};}
+  function apply(d){quiet=true;
+    try{store.set('sekitei:rec',d.rec);store.set('sekitei:open',d.open);if(d.chal)store.set('sekitei:chal',d.chal);
+      store.set('sekitei:chalHist',d.chalHist);store.set('sekitei:chalName',d.chalName);}finally{quiet=false;}
+    for(const k in d.open)if(d.open[k])OPEN[k]=true;   // a style opened on another device can be chosen here at once
+    renderRecords();if(typeof chalRender==='function'&&view==='chal')chalRender();}
+  // read the server's, put both together here, and send the result back (one at a time; a change meanwhile runs it again)
+  async function sync(){if(!loginSigned&&box.dataset.state!=='load')return;clearTimeout(pushT);
+    if(running){again=true;return running;}
+    running=(async()=>{try{const r=await call('records'),d=merge(local(),r&&r.data);apply(d);
+        await call('records',{method:'PUT',body:JSON.stringify({data:d})});
+        say('in','ログイン中です。記録はアカウントにも保存されています。');}
+      catch(e){if(e===401){say('out','ログインの期限が切れました。もう一度ログインしてください。');return;}
+        say('in','記録をサーバーに保存できませんでした。次に記録が変わったときに、もう一度保存します。');}})();
+    try{await running;}finally{running=null;}
+    if(again){again=false;sync();}}
+  // a finished garden, a 今日の庭 record, a new style: sent a moment later (several changes go together)
+  window.sekiteiDirty=k=>{if(loginSigned&&!quiet&&KEYS.includes(k)){clearTimeout(pushT);pushT=setTimeout(sync,1500);}};
+  $('loginBtn').onclick=()=>{$('loginBtn').disabled=true;track('login_start',{});location.href=API+'google/start';};
+  $('loginOut').onclick=async()=>{try{await call('logout',{method:'POST'});}catch(e){}
+    clearTimeout(pushT);say('out','ログアウトしました。この端末の記録は、そのまま残ります。');};
+  $('loginDel').onclick=()=>{
+    $('askTitle').textContent='サーバーの記録を削除';phrase($('askText'),'サーバーに保存した記録を削除して、ログアウトしますか？');
+    $('askNote').textContent='この端末に保存されている記録は消えません。削除したサーバーの記録は元に戻せません。';
+    $('askYes').textContent='削除する';$('askNo').textContent='やめる';
+    askDo=async()=>{try{await call('account',{method:'DELETE'});}catch(e){say('in','削除できませんでした。時間をおいてもう一度お試しください。');return;}
+      clearTimeout(pushT);say('out','サーバーの記録を削除し、ログアウトしました。この端末の記録は、そのまま残ります。');};
+    try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}Sound.play('tap');};
+  // back from Google: /?login=ok (or error / cancel); the address is put back as it was
+  const back=new URLSearchParams(location.search).get('login');
+  if(back){try{const u=new URL(location.href);u.searchParams.delete('login');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}}
+  if(onSite&&LOGIN_SITE)
+    call('config').then(c=>{if(!c||!c.ready)return null;box.hidden=false;return call('me');})
+      .then(m=>{if(!m)return;
+        if(m.signedIn){box.dataset.state='load';$('loginMsg').textContent='記録を読み込んでいます…';
+          if(back==='ok'){toast('ログインしました。記録を引き継いでいます。',2600);track('login_done',{});}sync();}
+        else{say('out',back==='error'?'ログインできませんでした。時間をおいてもう一度お試しください。':'');
+          if(back==='error')toast('ログインできませんでした',2400);}})
+      .catch(()=>{});
+  return {mergeRec,mergeOpen,mergeChal,mergeHist,merge,sync};
+})();
 const last=store.get('sekitei2:last');
 // the first screen (gate): gate_choice says which door and after how many seconds; gate_leave, that the page was closed or put away
 // with no door chosen. ready_ms: how long after the page began loading the screen came up (to tell a slow load from a quick leave)
