@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-TOOqa8PXXDhdRgzr9UsozYR7j7j2wN7vNw82iPi5XnI=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-qZbCtrZSkW3wQY7hNPM5YIxLVKLeavgGAtn7cXGS4Rc=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -564,18 +564,25 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
 .chalsub em{font-style:normal;font-weight:700;font-size:12px;color:var(--shu);letter-spacing:.02em}
-.chalweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.chalweek span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 2px;text-align:center;align-items:center}
+.chalweek .head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:2px}
 .chalweek small{font-size:11px;color:var(--muted)}
 .chalweek .sun small{color:var(--shu)}
-.chalweek i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px dashed var(--line);box-sizing:border-box;font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chalweek i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px dashed var(--line);box-sizing:border-box;font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .chalweek .on i{background:var(--moss);border:0;color:var(--paper);font-weight:700}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(9px,2.55vw,11.5px);letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.chalweek .dan{appearance:none;border:0;background:none;padding:5px 0;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px;white-space:nowrap}
+.chalweek .dan.sel{color:var(--ink);background:var(--sand)}
+.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-.02em;line-height:1.2;padding:5px 0;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;border-radius:4px}
+.chalweek b.sel{background:var(--sand)}
 .chalweek b.none{color:var(--muted);font-weight:400}
+.chalweek b.gave{color:var(--shu);font-size:clamp(8.5px,2.3vw,11px)}
 .chalweek b.best{color:var(--moss)}
+.chalseg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
+.chalseg button{appearance:none;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 4px;border-radius:999px;cursor:pointer}
+.chalseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .chalweeknote{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
 /* the cards of a 今日の庭 garden */
 .chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--shu)}
@@ -1748,11 +1755,10 @@ button{touch-action:manipulation}
       <div class="chalcard" id="recTop"><h3>いつもの庭の記録</h3><div class="records" id="records"></div></div>
       <div class="chalcard loginbox" id="loginBox" data-state="out" hidden>
         <h3>記録の引き継ぎ</h3>
-        <p class="small">Googleアカウントでログインすると、記録をこのサイトのサーバーにも保存して、ほかの端末やブラウザでも続きから遊べます。引き継ぐのは、いつもの庭の記録（最短クリア時間・解いた庭の数）、選べるようになった庭の様式、今日の庭の記録とお名前です。</p>
+        <p class="small">Googleアカウントでログインすると、記録を保存して、ほかの端末やブラウザでも続きから遊べるようになります。</p>
         <button class="gbtn" type="button" id="loginBtn"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Googleでログイン</span></button>
         <p class="small loginmsg" id="loginMsg" role="status" aria-live="polite"></p>
         <div class="loginacts"><button class="btn" type="button" id="loginOut">ログアウト</button><button class="btn logindel" type="button" id="loginDel">サーバーの記録を削除</button></div>
-        <p class="small loginnote">Googleから受け取るのは、アカウントを見分けるための番号だけです。メールアドレス・名前・プロフィール画像は受け取りません。その番号も、元に戻せない形に変換してから保存します。ログインしなくても、これまでどおり遊べます。</p>
       </div>
       <div class="chalcard" id="shareTop">
         <h3>共有</h3>
@@ -4484,6 +4490,8 @@ const chalHandle=()=>{const v=store.get('sekitei:chalName');const c=typeof v==='
 const chalShown=(id,v)=>{if(typeof v==='string'){const c=chalNameCheck(v);if(c.ok)return c.name;}return chalName(id);};
 let chalOwner=false,chalNameOpen=false;
 let chalDb=null,chalUid=null,chalRows=[],chalLive='wait',chalUnsub=null,chalSubDay='',chalTimer=0,chalSel=1,chalWin=null;
+// みんなの記録の 今日／昨日 の切り替え。昨日の分は開いたときに一度だけ読む
+let chalView='t',chalY={day:'',rows:[],live:'off'};
 // ウェブサイト版: the same calls go to the site's /api/chal (Cloudflare Pages Functions + D1). The player is told apart by a
 // random key made on this device (sekitei:chalKey); the server keeps only a hash of it, and the first 24 hex of that hash is
 // the player's id in the lists (this device works it out the same way). The owner: ?chaladmin=<ADMIN_TOKEN> once on a device.
@@ -4493,15 +4501,16 @@ const chalOnSite=()=>{const h=location.hostname;return h==='puzzle-sekitei.jp'||
 function chalSiteDb(key){
   const hdr=()=>{const h={'Content-Type':'application/json','X-Chal-Key':key},t=store.get('sekitei:chalAdmin');if(typeof t==='string'&&t)h['X-Admin-Token']=t;return h;};
   const listeners=new Set();let rows=[],day='',pollT=0;
-  const get=async d=>{const r=await fetch('/api/chal?day='+d,{cache:'no-store',headers:hdr()});if(!r.ok)throw {code:r.status};
+  const fetchDay=async d=>{const r=await fetch('/api/chal?day='+d,{cache:'no-store',headers:hdr()});if(!r.ok)throw {code:r.status};
     const j=await r.json();chalOwner=j.admin===true;
-    rows=(Array.isArray(j.rows)?j.rows:[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,v:{day:d,name:typeof x.name==='string'?x.name:'',t:x.t&&typeof x.t==='object'?x.t:{},hidden:x.hidden===true}}));};
+    return (Array.isArray(j.rows)?j.rows:[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,v:{day:d,name:typeof x.name==='string'?x.name:'',t:x.t&&typeof x.t==='object'?x.t:{},hidden:x.hidden===true}}));};
+  const get=async d=>{rows=await fetchDay(d);};
   const emit=()=>{const sn={docs:rows.map(r=>({id:r.id,data:()=>r.v})),metadata:{fromCache:false}};for(const l of listeners)l.ok(sn);};
   const refresh=async()=>{if(!day)return;try{await get(day);emit();}catch(e){for(const l of listeners)l.ng(e);}};
   // every 30 seconds while the 今日の庭 page is in front
   const loop=()=>{clearTimeout(pollT);pollT=setTimeout(async()=>{if(!listeners.size)return;if(!document.hidden&&view==='chal')await refresh();loop();},30000);};
   const post=(p,body)=>fetch('/api/chal'+p,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw {code:r.status};return r.json();});
-  return {refresh,collection:()=>({
+  return {refresh,once:fetchDay,collection:()=>({
     where:(f,op,d)=>({onSnapshot:(ok,ng)=>{day=d;const l={ok,ng:ng||(()=>{})};listeners.add(l);refresh();loop();return ()=>listeners.delete(l);}}),
     doc:id=>({
       get:async()=>{const d=chalDay();if(day!==d){day=d;await get(d);}const r=rows.find(x=>x.id===id);return {exists:!!r,data:()=>r?r.v:null};},
@@ -4530,11 +4539,21 @@ function chalSub(){
       chalRender();},
     ()=>{chalLive='err';clearTimeout(chalTimer);chalRender();});}catch(e){chalLive='err';}
   chalRender();}
+// 昨日のみんなの記録（終わった日なので、読み込みは一度だけ）
+function chalSubY(force){if(!chalDb)return;const d=chalDay(1);if(!force&&chalY.day===d)return;   // a failed read is tried again only from the switch
+  chalY={day:d,rows:chalY.day===d?chalY.rows:[],live:'wait'};
+  const done=(rows,live)=>{if(chalY.day!==d)return;chalY.rows=rows;chalY.live=live;chalRender();};
+  try{if(chalDb.once)chalDb.once(d).then(r=>done(r,'ok'),()=>done([],'err'));
+    else{let un=null,fin=false;const t=setTimeout(()=>{if(!fin){fin=true;if(un)un();done([],'slow');}},10000);
+      un=chalDb.collection('chal').where('day','==',d).onSnapshot(sn=>{if(fin||sn.metadata.fromCache)return;fin=true;clearTimeout(t);
+          done(sn.docs.map(x=>({id:x.id,v:x.data()||{}})),'ok');setTimeout(()=>{if(un)un();},0);},
+        ()=>{if(fin)return;fin=true;clearTimeout(t);done([],'err');});
+      if(fin)un();}}catch(e){done([],'err');}}
 const chalShared=()=>!!chalDb&&chalLive!=='off'&&chalLive!=='err';
 const chalMe=()=>chalUid||'me';
 // today's ranked list for one 段: [{id,name,sec}] fastest first, with my own clear in it until the store sends it back
-function chalList(dan,all){const day=chalDay(),out=[];
-  if(chalShared())for(const r of chalRows){const v=r.v;if(v.day!==day||!v.t||typeof v.t!=='object')continue;const sec=v.t[dan];
+function chalList(dan,all,y){const day=chalDay(y?1:0),out=[];
+  if(y?(!!chalDb&&chalY.live==='ok'&&chalY.day===day):chalShared())for(const r of (y?chalY.rows:chalRows)){const v=r.v;if(v.day!==day||!v.t||typeof v.t!=='object')continue;const sec=v.t[dan];
     if(typeof sec!=='number'||!(sec>=1&&sec<1e6))continue;const hid=v.hidden===true;if(hid&&!chalOwner&&r.id!==chalMe())continue;
     out.push({id:r.id,name:chalShown(r.id,v.name),sec:Math.floor(sec),hidden:hid});}
   const mine=chalRec(day,dan);
@@ -4568,7 +4587,7 @@ async function chalNameSave(name){store.set('sekitei:chalName',name);track('chal
   try{const ref=chalDb.collection('chal').doc(chalUid),g=await ref.get();if(g.exists)await ref.update({name});return true;}catch(e){return false;}}
 // the owner: leave a player out of the lists (or bring them back)
 async function chalHide(id,on){if(!chalOwner||!chalDb)return;
-  try{await chalDb.collection('chal').doc(id).update({hidden:on});}catch(e){toast('変更できませんでした。',3000);}}
+  try{await chalDb.collection('chal').doc(id).update({hidden:on});if(chalY.day)chalSubY(true);}catch(e){toast('変更できませんでした。',3000);}}
 // 洞察 in a 今日の庭 garden: 60 seconds on the clock each time (shown at once), in place of leaving the record out
 const CHAL_PENALTY=60;
 function chalPenalty(){if(!S||S.tut||S.done)return;   // every garden but practice: 60 s on the clock for each 洞察
@@ -4614,18 +4633,26 @@ function chalRender(){
   else{go.disabled=false;go.textContent='挑戦する';note.textContent='整えた時間がみんなの記録に載ります。洞察を使うと、1回につき60秒が加わります。';}
   // みんなの記録: 1位, the middle of everyone, me today; then 1–10位
   const box=$('chalRec');box.textContent='';
-  const list=chalList(dan),n=list.length,r=chalRank(dan);
+  const Y=chalView==='y'&&!!chalDb;if(Y)chalSubY();
+  if(chalDb){const seg=chalEl('div','chalseg');seg.setAttribute('role','group');seg.setAttribute('aria-label','表示する日');
+    [['t','今日のランキング'],['y','昨日のランキング']].forEach(([k,t])=>{const b=chalEl('button','',t);b.type='button';b.setAttribute('aria-pressed',(k==='y')===Y?'true':'false');
+      b.onclick=()=>{if(chalView===k)return;chalView=k;if(k==='y'&&(chalY.live==='err'||chalY.live==='slow'))chalSubY(true);chalRender();};seg.appendChild(b);});box.appendChild(seg);}
+  const yday=chalDay(1),list=chalList(dan,false,Y),n=list.length;
+  let r=null;if(!Y)r=chalRank(dan);else{const k=list.findIndex(x=>x.id===chalMe())+1;
+    if(k){r={rank:k,n,pct:Math.max(1,Math.round(k/n*100))};const v=chalRec(yday,dan);if(v&&chalY.live==='ok'&&(v.rank!==k||v.n!==n))chalHistSet(yday,dan,{rank:k,n});}}
+  const ymine=Y?chalRec(yday,dan):null;
   $('chalRecCount').textContent=n?`${n}人が整えました`:'';
   const tile=(wrap,cap,big,small,cls)=>{const d=chalEl('div','chaltile'+(cls?' '+cls:''));d.appendChild(chalEl('small','',cap));d.appendChild(chalEl('b','',big));d.appendChild(chalEl('em','',small));wrap.appendChild(d);};
-  if(chalShared()&&chalLive==='wait'&&!n)box.appendChild(chalEl('p','chalempty','記録を読み込んでいます…'));
+  if(Y?chalY.live==='wait'&&!n:chalShared()&&chalLive==='wait'&&!n)box.appendChild(chalEl('p','chalempty','記録を読み込んでいます…'));
   else{
     const sum=chalEl('div','chaltiles three');
     const med=n?(n%2?list[(n-1)/2].sec:Math.round((list[n/2-1].sec+list[n/2].sec)/2)):null;
     tile(sum,'1位',n?fmt(list[0].sec):'―',n?list[0].name:'まだいません','top');
     tile(sum,'みんなの中央値',med!=null?fmt(med):'―',n?`${n}人の真ん中`:'');
-    tile(sum,'あなた（今日）',mine?fmt(mine.sec):att.gave?'途中でやめました':att.st?'挑戦中':'未挑戦',mine?(r?`${r.rank}位 ・ 上位${r.pct}%`:''):'','me');
+    if(Y)tile(sum,'あなた（昨日）',ymine?fmt(ymine.sec):'記録なし',ymine&&r?`${r.rank}位 ・ 上位${r.pct}%`:'','me');
+    else tile(sum,'あなた（今日）',mine?fmt(mine.sec):att.gave?'途中でやめました':att.st?'挑戦中':'未挑戦',mine?(r?`${r.rank}位 ・ 上位${r.pct}%`:''):'','me');
     box.appendChild(sum);
-    if(!n)box.appendChild(chalEl('p','chalempty','この段を今日整えた人は、まだいません。\n最初の記録をつくってみませんか。'));
+    if(!n)box.appendChild(chalEl('p','chalempty',Y?'この段を昨日に整えた人はいませんでした。':'この段を今日整えた人は、まだいません。\n最初の記録をつくってみませんか。'));
     else{const ol=chalEl('ol','chaltop');
       const row=(x,k)=>{const li=chalEl('li',(x.id===chalMe()?'me':'')+(x.hidden?' hid':''));
         li.appendChild(chalEl('span','rk'+(k>=1&&k<=3?' r'+k:''),x.hidden?'外':String(k)));
@@ -4635,11 +4662,12 @@ function chalRender(){
           b.onclick=()=>{if(x.hidden||confirm(`「${x.name}」をみんなの記録から除外しますか？（あとで戻せます）`))chalHide(x.id,!x.hidden);};li.appendChild(b);}
         ol.appendChild(li);};
       // 1–10位 only (the owner also sees, among them, those left out)
-      let k=0;for(const x of (chalOwner?chalList(dan,true):list)){if(!x.hidden&&k>=10)break;row(x,x.hidden?0:++k);}
+      let k=0;for(const x of (chalOwner?chalList(dan,true,Y):list)){if(!x.hidden&&k>=10)break;row(x,x.hidden?0:++k);}
       box.appendChild(ol);
       if(r&&r.rank>10)box.appendChild(chalEl('p','chalfoot',`あなたは ${r.rank}位（${n}人中）です。`));}
   }
-  if(!chalDb||chalLive==='off')box.appendChild(chalEl('p','chalwarn','この画面では、みんなの記録を読み込めません。あなたの記録だけを表示しています。'));
+  if(Y){if(chalY.live==='err'||chalY.live==='slow')box.appendChild(chalEl('p','chalwarn','昨日の記録を読み込めませんでした。あなたの記録だけを表示しています。'));}
+  else if(!chalDb||chalLive==='off')box.appendChild(chalEl('p','chalwarn','この画面では、みんなの記録を読み込めません。あなたの記録だけを表示しています。'));
   else if(chalLive==='err')box.appendChild(chalEl('p','chalwarn','みんなの記録を読み込めませんでした。あなたの記録だけを表示しています。'));
   else if(chalLive==='slow')box.appendChild(chalEl('p','chalwarn','記録をまだ読み込めていません。表示が古い場合があります。'));
   // あなたの記録: today and the best; the last 7 days (any 段); the last 7 days of this 段
@@ -4649,15 +4677,21 @@ function chalRender(){
   tile(mm,'自己ベスト',best?fmt(best.sec):'―',best?(best.day===day?'今日':chalDayLabel(Math.round((chalDate(0)-new Date(best.day+'T12:00:00'))/864e5))):'いちばん速い記録');
   me.appendChild(mm);
   const part=chalEl('div','chalpart'),ph=chalEl('div','chalsub');
-  ph.appendChild(chalEl('span','','直近7日間の成績'));const stk=chalStreakText();if(stk)ph.appendChild(chalEl('em','',stk));part.appendChild(ph);
-  // the 7 days (today at the right), and under each, that day's time on the 段 chosen above
-  const wk=chalEl('div','chalweek');chalWeek().forEach(w=>{const sp=chalEl('span',[w.on?'on':'',w.today?'today':'',w.sun?'sun':'',w.sat?'sat':''].join(' ').trim());
-    sp.appendChild(chalEl('small','',w.today?'今日':w.wd));sp.appendChild(chalEl('i','',String(w.date)));
-    const v=chalRec(chalDay(w.off),dan),t=chalEl('b',v?'tm':'none',v?fmt(v.sec):'―');
-    if(v&&best&&best.day===chalDay(w.off))t.classList.add('best');
-    if(v)sp.title=`${DAN_NAME[dan]}：${fmt(v.sec)}${v.rank&&v.n?`（${v.rank}位 / ${v.n}人）`:''}${v.h?` 洞察${v.h}回`:''}`;
-    sp.appendChild(t);wk.appendChild(sp);});
-  part.appendChild(wk);part.appendChild(chalEl('p','chalweeknote','時間は'+DAN_NAME[dan]+'の記録です。'));me.appendChild(part);
+  ph.appendChild(chalEl('span','','直近7日間の記録'));const stk=chalStreakText();if(stk)ph.appendChild(chalEl('em','',stk));part.appendChild(ph);
+  // the 7 days across (today at the right), 一段–六段 down; each cell is that day's time on that 段
+  const wk=chalEl('div','chalweek'),days=chalWeek();wk.setAttribute('role','table');wk.setAttribute('aria-label','直近7日間の記録');
+  wk.appendChild(chalEl('span','corner'));
+  days.forEach(w=>{const sp=chalEl('span',['head',w.on?'on':'',w.today?'today':'',w.sun?'sun':'',w.sat?'sat':''].join(' ').trim());
+    sp.appendChild(chalEl('small','',w.today?'今日':w.wd));sp.appendChild(chalEl('i','',String(w.date)));wk.appendChild(sp);});
+  for(let d=1;d<DAN.length;d++){const sel=d===dan,bd=chalBest(d,null);
+    const lb=chalEl('button','dan'+(sel?' sel':''),DAN_NAME[d]);lb.type='button';lb.title=DAN_NAME[d]+'を表示';
+    lb.onclick=()=>{if(chalSel!==d){chalSel=d;chalRender();}};wk.appendChild(lb);
+    days.forEach(w=>{const k=chalDay(w.off),v=chalRec(k,d),la=w.today?(loc[d]||{}):{};
+      const t=chalEl('b',(v?'tm':la.gave?'none gave':'none')+(sel?' sel':'')+(w.today?' today':''),v?fmt(v.sec):la.gave?'中断':'―');
+      if(v&&bd&&bd.day===k)t.classList.add('best');
+      t.title=`${chalDayLabel(w.off)} ${DAN_NAME[d]}：${v?fmt(v.sec)+(v.rank&&v.n?`（${v.rank}位 / ${v.n}人）`:'')+(v.h?` 洞察${v.h}回`:''):la.gave?'途中でやめました':'記録なし'}`;
+      wk.appendChild(t);});}
+  part.appendChild(wk);part.appendChild(chalEl('p','chalweeknote','緑の時間は、その段の自己ベストです。'));me.appendChild(part);
 }
 
 // back to the automatic name (the 自動の名前に戻す link)

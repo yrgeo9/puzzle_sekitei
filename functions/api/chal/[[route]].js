@@ -28,6 +28,8 @@ function json(data, status = 200) {
 const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
 // 端末の暦で数えるので、世界のどこかで「今日」でありうる日（UTC の前日・当日・翌日）だけを受け付ける
 const daysNow = (now = Date.now()) => [dayOf(now - 864e5), dayOf(now), dayOf(now + 864e5)];
+// 読むだけなら昨日のランキング用にもう1日前まで（端末の日付が日本時間でも、UTCで2日前になることがある）
+const daysRead = (now = Date.now()) => [dayOf(now - 2 * 864e5), ...daysNow(now)];
 
 // ---- お名前の点検（ゲーム側の chalNameCheck と同じ考え方）。だめなら '' にして、ゲーム側が自動の名前を出す
 const NG = ['しね', 'ころす', 'ころせ', 'きちがい', 'ちんこ', 'ちんぽ', 'まんこ', 'おっぱい', 'せっくす', 'えろ', 'ふぇら', 'れいぷ', 'やりまん', 'やりちん',
@@ -106,7 +108,7 @@ export async function onRequest({ request, env }) {
 
     if (route === '' && m === 'GET') {
       const day = url.searchParams.get('day');
-      if (!DAY.test(day || '') || !daysNow().includes(day)) return json({ error: 'day' }, 400);
+      if (!DAY.test(day || '') || !daysRead().includes(day)) return json({ error: 'day' }, 400);
       const res = await D.prepare('SELECT c.pid, c.name, c.t, b.pid AS ban FROM chal c LEFT JOIN chal_ban b ON b.pid = c.pid WHERE c.day = ?1 ORDER BY c.at LIMIT 2000').bind(day).all();
       const rows = [];
       for (const r of res.results || []) {
