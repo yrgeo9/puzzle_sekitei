@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-msnf7c8EddkH87ZXqg5MX21sk6TGsHrCjv0pHrd4Q8c=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-PF+xSSzH8G1Q8CF5/X8RpFls4QkV2m/9dIsI3lm1+m4=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -483,7 +483,7 @@ aside .intro-rules{margin:0 0 8px}
 .mini i.s.bad::after{background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--err) 55%,white),var(--err) 66%)}
 .mini i.m{display:grid;place-items:center;color:var(--moss-ink);font-family:var(--display);font-weight:700;font-size:13px;isolation:isolate}
 .mini i.m::before{content:"";position:absolute;inset:6%;border-radius:46% 52% 44% 50% / 50% 44% 54% 46%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--moss) 70%,#c8d39a),var(--moss) 55%,var(--moss-dk));z-index:-1}
-/* 今日の挑戦 (test): a page of its own, like 記録 */
+/* 今日の庭 (test): a page of its own, like 記録 */
 .topbtns .btn.chalbtn{position:relative;display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);border-radius:2px;padding:6px 12px 6px 10px;margin-left:8px;box-shadow:none;font-weight:700;letter-spacing:.08em}
 .topbtns .btn.chalbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
 .topbtns .btn.chalbtn:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu)}
@@ -564,7 +564,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
 .chalsub em{font-style:normal;font-weight:700;font-size:12px;color:var(--shu);letter-spacing:.02em}
-.chalweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.chalweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .chalweek span{display:flex;flex-direction:column;align-items:center;gap:4px}
 .chalweek small{font-size:11px;color:var(--muted)}
 .chalweek .sun small{color:var(--shu)}
@@ -573,26 +573,22 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-.chal7{width:100%;border-collapse:collapse;font-size:13px}
-.chal7 th,.chal7 td{padding:7px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);text-align:left;font-weight:400}
-.chal7 tr:last-child th,.chal7 tr:last-child td{border-bottom:0}
-.chal7 th{color:var(--muted);white-space:nowrap;width:42%}
-.chal7 td.tm{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:700}
-.chal7 td.rk{color:var(--muted);text-align:right;font-size:12px}
-.chal7 tr.today th{color:var(--ink);font-weight:700}
-.chal7 .none{color:var(--muted)}
-.chal7 .best{font-family:var(--body);font-size:10px;font-weight:700;color:var(--paper);background:var(--moss);border-radius:2px;padding:1px 5px;margin-left:8px;vertical-align:2px}
-/* the cards of a 今日の挑戦 garden */
+.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(9px,2.55vw,11.5px);letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.chalweek b.none{color:var(--muted);font-weight:400}
+.chalweek b.best{color:var(--moss)}
+.chalweeknote{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+/* the cards of a 今日の庭 garden */
 .chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--shu)}
 .chalwin{margin:2px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 .winbadges{display:flex;flex-direction:column;gap:5px;align-items:center;margin:4px 0 2px}
 .gate-chal{padding:12px;font-size:15px;letter-spacing:.14em}
 .chaltabs button.locked{background:transparent;color:var(--muted);border-style:dashed}
+.chaltabs button.gave b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}   /* given up today */
 .chaltabs button.locked b{opacity:.6}
 .chaltabs button.locked[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border-color:var(--ink);border-style:dashed}
 .chaltabs button.locked[aria-pressed="true"] small{color:var(--muted)}
 .chaltabs button.locked::before{content:"";position:absolute;top:6px;right:6px;width:11px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12'%3E%3Crect x='1' y='5' width='9' height='6.5' rx='1.2' fill='%238a857a'/%3E%3Cpath d='M3 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%238a857a' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
-#gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の挑戦 */
+#gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の庭 */
 /* お名前 */
 .chalname{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .chalname:has(form){flex-basis:100%}
@@ -612,7 +608,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalnamewarn p{margin:0}
 .chalnamewarn .chalpii{color:var(--shu);font-weight:700}
 .chalmore{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 0 0;align-self:center}
-/* the header buttons: 今日の挑戦, 庭を変える and ☰ stand at one height */
+/* the header buttons: 今日の庭, 庭を変える and ☰ stand at one height */
 .topbtns .btn.em,.topbtns .btn.chalbtn{height:34px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding-block:0;line-height:1;white-space:nowrap}
 .topbtns .menubtn{box-sizing:border-box}
 @media (max-width:820px){.topbtns .btn.em,.topbtns .btn.chalbtn,.topbtns .menubtn{height:32px}}
@@ -662,8 +658,9 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .askbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .askbtns .btn{justify-content:center;padding:11px;font-size:14px;letter-spacing:.14em}
 .pats{display:flex;flex-direction:column;gap:12px;margin-top:16px;counter-reset:tip}
-.basics{margin:14px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
-.basics .basicshead{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em}
+.basics{margin:14px 0 22px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}   /* the same card as 今日の庭's */
+.basics .basicshead{margin:0;font-size:14px;font-weight:700;letter-spacing:.06em}
+.basics .basicslead{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:1.4em}
 .basics li{margin:8px 0 0;font-size:13px;line-height:1.6}
 .basics li b{display:block}
@@ -1469,7 +1466,7 @@ button{touch-action:manipulation}
       <span class="seal" aria-hidden="true">石</span>
       <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
-    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の挑戦</span></button><button class="btn em" type="button" id="gardenBtn">庭を変える</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
+    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn">いつもの庭</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
 <dialog class="intro pick" id="pick" aria-labelledby="pickTitle">
   <button type="button" class="close intro-x" id="pickX" aria-label="閉じる">×</button>
@@ -1602,7 +1599,8 @@ button{touch-action:manipulation}
     </section>
     <section data-tab="rules">
       <div class="basics">
-        <p class="basicshead">はじめての方へ：まず見るところ</p>
+        <p class="basicshead">もし迷ったら</p>
+        <p class="basicslead">石を置く場所に迷ったときに見るとよいところを、3つに絞ってお伝えします。</p>
         <ol>
           <li><b>石のまわりと、揃った行・列に砂紋を引く</b><span>石を置いたら、まわりの8マスと、石が揃った行・列の残りに砂紋を引きます。置けるマスが絞られて、次の一手が見えてきます。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を1つ置く</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>まわりと行・列に砂紋</figcaption></figure></div></li>
           <li><b>石を置けるマスが1つしかない行・列はないか</b><span>石を置けるマスが1つしかなければ、そのマスに石が入ります。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>空きは1マスだけ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
@@ -1721,7 +1719,7 @@ button{touch-action:manipulation}
     </section>
     <section data-tab="chal" id="chalTop">
       <div class="chalhero">
-        <div><p class="chaleyebrow" id="chalDate"></p><h2>今日の挑戦</h2><p class="challead">6つの段に、毎日新しい庭。各段1日1回だけ挑戦できます。</p></div>
+        <div><p class="chaleyebrow" id="chalDate"></p><h2>今日の庭</h2><p class="challead">6つの段に、毎日新しい庭。各段1日1回だけ挑戦できます。</p></div>
         <div class="chalname" id="chalName"></div>
       </div>
       <div class="chaltabs" id="chalTabs" role="group" aria-label="段"></div>
@@ -1733,8 +1731,8 @@ button{touch-action:manipulation}
         <p class="chalnote" id="chalNote"></p>
       </div>
       <div class="chalcard"><h3>みんなの記録<em id="chalRecCount"></em></h3><div id="chalRec" aria-live="polite"></div></div>
-      <div class="chalcard"><h3>あなたの記録</h3><div id="chalMine"></div></div>
-      <div class="chalcard" id="recTop"><h3>庭ごとの記録</h3><div class="records" id="records"></div></div>
+      <div class="chalcard"><h3>今日の庭の記録</h3><div id="chalMine"></div></div>
+      <div class="chalcard" id="recTop"><h3>いつもの庭の記録</h3><div class="records" id="records"></div></div>
       <div class="chalcard" id="shareTop">
         <h3>共有</h3>
         <p class="small">石庭ぱずるのリンクを、友だちや家族に送れます。</p>
@@ -1774,34 +1772,34 @@ button{touch-action:manipulation}
       <article class="newsitem">
         <p class="newsdate">2026年12月2日</p>
         <h4>利用規約とプライバシーポリシーの改定について</h4>
-        <p class="small">2026年12月3日から、ウェブサイト版の「今日の挑戦」で、ほかの方の記録（みんなの記録）を見られるようにします。これに伴い、同日に利用規約とプライバシーポリシーを次のとおり改定します。</p>
+        <p class="small">2026年12月3日から、ウェブサイト版の「今日の庭」で、ほかの方の記録（みんなの記録）を見られるようにします。これに伴い、同日に利用規約とプライバシーポリシーを次のとおり改定します。</p>
         <p class="small"><em>効力発生日</em>2026年12月3日</p>
         <details class="newsmore"><summary>改定の内容</summary>
         <p class="small"><b>利用規約</b>　第4条の2を新設し、第5条（禁止事項）に1号を加えます。</p>
-                <h5>第4条の2（今日の挑戦のみんなの記録）</h5>
+                <h5>第4条の2（今日の庭のみんなの記録）</h5>
         <ol class="small kou">
-          <li>ウェブサイト版の本サービスの「今日の挑戦」では、利用者が庭を整えたときの時間（洞察の使用による加算を含みます。）およびお名前（以下「挑戦記録」といいます。）を運営者のサーバーに送信し、「みんなの記録」として、ほかの利用者に公開します。</li>
+          <li>ウェブサイト版の本サービスの「今日の庭」では、利用者が庭を整えたときの時間（洞察の使用による加算を含みます。）およびお名前（以下「挑戦記録」といいます。）を運営者のサーバーに送信し、「みんなの記録」として、ほかの利用者に公開します。</li>
           <li>お名前を設定しない場合は、本サービスが自動でつけた名前を表示します。</li>
           <li>利用者は、不適切な名前や、本名・連絡先など個人を特定できる情報を含む名前を設定してはなりません。</li>
           <li>運営者は、前項に反する名前、不正な手段によると認められる記録その他運営者が不適切と判断した挑戦記録について、利用者に通知することなく、みんなの記録から除外し、または当該利用者の挑戦記録の掲載を停止することがあります。</li>
           <li>挑戦記録は、記録した日から60日を経過したのち、運営者のサーバーから削除します。</li>
         </ol>
-        <p class="small">第5条に加える号：不正な手段により、今日の挑戦の記録を作成し、または送信する行為</p>
+        <p class="small">第5条に加える号：不正な手段により、今日の庭の記録を作成し、または送信する行為</p>
         <p class="small"><b>プライバシーポリシー</b>　「1. 取り扱う情報」に次の項目を加え、ゲームの記録を運営者のサーバーに送信しない旨の記載を、この場合を除くものに改めます。</p>
-        <p class="small"><em>今日の挑戦の利用時</em>ウェブサイト版の「今日の挑戦」で庭を整えると、次の情報を運営者のサーバーに送信し、保存します。氏名やメールアドレスなどは取得しません。お名前と記録は、「みんなの記録」としてほかの利用者に公開されます。</p>
+        <p class="small"><em>今日の庭の利用時</em>ウェブサイト版の「今日の庭」で庭を整えると、次の情報を運営者のサーバーに送信し、保存します。氏名やメールアドレスなどは取得しません。お名前と記録は、「みんなの記録」としてほかの利用者に公開されます。</p>
         <ol class="small go">
           <li>挑戦した日、段および庭を整えた時間（洞察の使用による加算を含みます。）</li>
           <li>お名前（設定した場合）</li>
           <li>同じ方の記録をまとめるために端末ごとに作るランダムな識別子を、元に戻せない形に変換した値</li>
           <li>不正な送信を防ぐために、IPアドレスを元に戻せない形に変換した値（その日の送信回数の確認にのみ使います。）</li>
         </ol>
-        <p class="small">「2. 利用目的」に「今日の挑戦の「みんなの記録」を提供し、不正な記録の送信を防ぐため」を加えます。</p>
+        <p class="small">「2. 利用目的」に「今日の庭の「みんなの記録」を提供し、不正な記録の送信を防ぐため」を加えます。</p>
         <p class="small">「4. お問い合わせ情報の管理・保存期間」を「4. 取得した情報の管理・保存期間」に改め、次の2項目を加えます。</p>
         <ol class="small kou">
-          <li>今日の挑戦の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
-          <li>今日の挑戦の記録とお名前は、記録した日から60日を経過したのちに削除します。IPアドレスを変換した値は、2日以内に削除します。</li>
+          <li>今日の庭の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
+          <li>今日の庭の記録とお名前は、記録した日から60日を経過したのちに削除します。IPアドレスを変換した値は、2日以内に削除します。</li>
         </ol>
-        <p class="small">「5. 外部への情報の送信」の Cloudflare Pages の利用目的に「今日の挑戦の記録の保存」を加えます。</p>
+        <p class="small">「5. 外部への情報の送信」の Cloudflare Pages の利用目的に「今日の庭の記録の保存」を加えます。</p>
         </details>
       </article>
       </div>
@@ -2007,7 +2005,7 @@ button{touch-action:manipulation}
       <hr class="gate-sep" id="gateSep">
       <button type="button" class="btn gate-new" id="gateNew">新しい庭へ</button>
       <hr class="gate-sep gate-sep2">
-      <button type="button" class="btn gate-chal" id="gateChal">今日の挑戦</button>
+      <button type="button" class="btn gate-chal" id="gateChal">今日の庭</button>
     </div>
     <div class="gate-menu" id="gateFirst" hidden>
       <button type="button" class="btn primary gf-b" id="gateLearn"><span class="gc-h">はじめる</span><span class="gc-s">小さな庭で、遊び方を1つずつ覚えます（約1分）</span></button>
@@ -2620,7 +2618,7 @@ const daySeed=(k=dayIndex())=>DAY_BASE+((((k*6421+2718)%DAY_SPAN)+DAY_SPAN)%DAY_
 const todaySeed=()=>daySeed();
 const isDaySeed=s=>s>=DAY_BASE&&s<DAY_BASE+DAY_SPAN;
 // the cards' heading: the garden's style
-const gardenHead=()=>(S&&S.chal?`<p class="chalhead">今日の挑戦 ・ ${DAN_NAME[S.chal]} ・ ${chalDayLabel()}</p>`:'')+`<div class="sthead">${styleHtml(styleParts(S.N,S.toro,S.diff))}</div>`;
+const gardenHead=()=>(S&&S.chal?`<p class="chalhead">今日の庭 ・ ${DAN_NAME[S.chal]} ・ ${chalDayLabel()}</p>`:'')+`<div class="sthead">${styleHtml(styleParts(S.N,S.toro,S.diff))}</div>`;
 
 // そぞろ歩き: 1–90000 (the 今日の庭 numbers are left out). Given the size and difficulty (灯籠 as set now), a garden played lately is not drawn
 const randomSeed=(N,d)=>{const roll=()=>Math.floor(Math.random()*(DAY_BASE-1))+1;if(N===undefined)return roll();
@@ -2653,7 +2651,7 @@ function start(N,d,seed,fresh){
       S.time=num(saved.time,0,1e7,0);S.hints=int(saved.hints,0,1e6,0);S.done=saved.done===true;
       S.mistakes=int(saved.m,0,1e6,0);S.undos=int(saved.u,0,1e6,0);S.resets=int(saved.rs,0,1e6,0);}
     S.ever=ever;S.replay=ever&&!S.done;
-    S.chal=chal||chalOf(N,d,!!toro,seed);if(S.chal)S.replay=false;   // 今日の挑戦: counted for its 段, never a replay   // solved or given up before: this time it is played again, and it does not count in 記録
+    S.chal=chal||chalOf(N,d,!!toro,seed);if(S.chal)S.replay=false;   // 今日の庭: counted for its 段, never a replay   // solved or given up before: this time it is played again, and it does not count in 記録
     store.set('sekitei2:last',{N,d,seed,t:toro?1:0});setMsg('');
     build();
     if(S.done){S.started=true;$('time').style.visibility='';showWin(true);}else showStart();
@@ -3253,7 +3251,7 @@ $('hintBtn').onclick=()=>{stuckReset();
   $('askTitle').textContent='洞察';$('askNo').textContent='やめる';askDo=giveHint;
   phrase($('askText'),'次に推理できる一手とその理由を見て、盤に置きますか？');
   $('askYes').textContent='教わる';
-  $('askNote').textContent=S.chal?`今日の挑戦では、洞察を使うと経過時間に60秒が加わります。${S.hints?`（これまでに${S.hints}回）`:''}`:S.hints?`これまでに${S.hints}回洞察を使いました。`:'洞察を使うと、この庭は「手助けなしの最短記録」には残りません。';
+  $('askNote').textContent=`洞察を使うと、経過時間に60秒が加わります。${S.hints?`（これまでに${S.hints}回）`:''}`;
   try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}
   Sound.play('tap');};
 $('askNo').onclick=closeAsk;
@@ -3321,13 +3319,15 @@ $('gardenBtn').onclick=()=>changeGarden();
 // 庭を変える on a garden being played: its progress (stones, 砂紋, time, 洞察) is cleared; asked first when there is any
 function gardenBusy(){return !!(S&&!S.tut&&!S.done);}
 function gardenHasProgress(){return gardenBusy()&&(S.time>=1||S.hints>0||S.cells.some(v=>v));}
-function clearGarden(){if(!gardenBusy())return;if(gardenHasProgress()){track('garden_abandon',{...gardenParams(),...playParams(),progress:progressPct(),reason:'change_garden'});S.ever=true;S.replay=true;markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));}   // seen and given up: from now on a replay, kept out of 記録
+function clearGarden(){if(!gardenBusy())return;if(gardenHasProgress()){track('garden_abandon',{...gardenParams(),...playParams(),progress:progressPct(),reason:'change_garden'});S.ever=true;S.replay=true;markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));
+    if(S.chal){chalMark(S.chal,{st:1,done:1,gave:1});track('chal_abandon',{dan:S.chal,seconds:Math.floor(S.time||0)});S.chal=0;chalBtnMark();}}   // 今日の庭: given up, so no second try today
+  // seen and given up: from now on a replay, kept out of 記録
   stopClock();S.cells=S.cells.map(()=>0);S.hist=[];S.time=0;S.hints=0;S.started=false;save();build();setTime();setMsg('');$('time').style.visibility='hidden';showStart();}
 function changeGarden(){
   if(!gardenHasProgress()){clearGarden();openPick(false);return;}
   $('askTitle').textContent='庭を変える';$('askNo').textContent='やめる';
   phrase($('askText'),'いまの庭の進み具合は消えます。庭を変えますか？');
-  $('askYes').textContent='庭を変える';$('askNote').textContent='置いた石と砂紋、経過時間、洞察の回数がすべて消え、元に戻せません。';
+  $('askYes').textContent='庭を変える';$('askNote').textContent='置いた石と砂紋、経過時間、洞察の回数がすべて消え、元に戻せません。'+(S.chal?`今日の庭の${DAN_NAME[S.chal]}は、今日はもう挑戦できなくなります。`:'');
   askDo=()=>{clearGarden();Sound.play('unmark');openPick(false);};
   try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}Sound.play('tap');}
 // changing any 庭の種類 setting sweeps the sand: same sound as clearing a mark
@@ -3373,7 +3373,7 @@ $('sheetClose').onclick=closeSheet;
 const PHONE=matchMedia('(max-width:820px)');
 var view='game',viewPushed=false;
 var backToPick=false;   // left 庭を変える for 遊び方・設定…: the garden button reads 庭を変える and opens it again
-function gLabel(){const t=document.getElementById('pick').open?'庭へ戻る':backToPick?'庭を変える':view!=='game'?'庭へ戻る':'庭を変える';
+function gLabel(){const t=document.getElementById('pick').open?'庭へ戻る':backToPick?'いつもの庭':view!=='game'?'庭へ戻る':'いつもの庭';
   document.querySelectorAll('#gardenBtn,[data-open="garden"]').forEach(b=>b.textContent=t);fitHeader();fitTitle();}   // 庭へ戻る / 庭を変える differ in width: the title fits again
 // back to 庭を変える (from a tab page, after its history entry has gone)
 function reopenPick(){backToPick=false;if(view==='game'){openPick(false);return;}
@@ -4218,7 +4218,8 @@ $('pickGo').onclick=()=>{const P={...(pend||curPick())},no=noField();if(!OPEN.to
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sheet-open'))closeSheet();});
 
 // ---- clock ----
-function fmt(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');}
+function fmt(s){s=Math.min(86399,Math.max(0,Math.floor(s)));   // shown up to 23:59:59
+  const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');}
 function setTime(){const t=$('time');t.textContent=fmt(S.time);t.classList.toggle('long',t.textContent.length>5);}
 function startClock(){stopClock();lastTs=performance.now();setTime();Sound.hold(false);
   tick=setInterval(()=>{const now=performance.now(),on=!document.hidden&&!intro.open&&!pick.open&&view==='game';if(on){S.time+=(now-lastTs)/1000;setTime();
@@ -4249,9 +4250,9 @@ function shareText(){
 }
 function showWin(again){
   setTime();
-  showVeil(`<h3>整いました</h3>${gardenHead()}<div class="small winmeta">${fmt(S.time)}${S.hints?` ・ 洞察${S.hints}回`:''}</div>${S.replay?`<p class="replaynote">${REPLAY_NOTE}</p>`:''}
+  showVeil(`<h3>整いました</h3>${gardenHead()}<div class="small winmeta">${fmt(S.time)}${S.hints?` ・ 洞察${S.hints}回（+${fmt(S.hints*CHAL_PENALTY)}を含む）`:''}</div>${S.replay?`<p class="replaynote">${REPLAY_NOTE}</p>`:''}
     <div class="winbtns top"><button type="button" class="btn" id="viewBtn">庭を眺める</button><button type="button" class="btn" id="shareBtn">共有</button></div>
-    ${S.chal?`${chalWinHtml()}<div class="winbtns"><button type="button" class="btn primary" id="chalBack">今日の挑戦へ戻る</button></div>`:`<div class="winbtns"><button type="button" class="btn primary" id="sameBtn">${styleParts(S.N,S.toro,S.diff).map(s=>s.replace(/（.*?）/,'')).join('・')}で続ける</button><button type="button" class="btn primary" id="nextBtn">他の庭を選ぶ</button></div>`}`);
+    ${S.chal?`${chalWinHtml()}<div class="winbtns"><button type="button" class="btn primary" id="chalBack">今日の庭へ戻る</button></div>`:`<div class="winbtns"><button type="button" class="btn primary" id="sameBtn">${styleParts(S.N,S.toro,S.diff).map(s=>s.replace(/（.*?）/,'')).join('・')}で続ける</button><button type="button" class="btn primary" id="nextBtn">他の庭を選ぶ</button></div>`}`);
   $('veilCard').classList.add('win');fitCard();
   const text=shareText(),url=shareUrl();
   $('shareBtn').onclick=()=>{const b=$('shareBtn');track('share',{content_type:'result',method:typeof navigator.share==='function'?'share_sheet':'copy',...gardenParams()});
@@ -4267,7 +4268,7 @@ function showWin(again){
 }
 function recordWin(){
   const k='sekitei:rec';const rec=readRecords();const id=S.N+':'+S.diff+(S.toro?':t':'');const r=rec[id]||{n:0,best:null};
-  r.n++;if(!S.hints&&(r.best===null||S.time<r.best))r.best=Math.floor(S.time);rec[id]=r;store.set(k,rec);renderRecords();
+  r.n++;const sec=Math.min(86399,Math.floor(S.time));if(r.best===null||sec<r.best)r.best=sec;rec[id]=r;store.set(k,rec);renderRecords();   // 洞察 already added 60 s each
   clearTrack(r.n===1&&Object.values(rec).reduce((a,x)=>a+(x&&x.n||0),0)===1);}
 // garden_clear, for every garden solved — a replay too (it is kept out of 記録, but it is still a garden solved)
 function clearTrack(first){
@@ -4291,10 +4292,10 @@ function renderRecords(){
   const table=(t,cap)=>`<div class="recblk"><table class="rectab"><thead><tr><th class="cap">${cap}</th><th>普通</th><th>難しい</th></tr></thead><tbody>`
     +[6,8,10].map(N=>`<tr><th>${SIZES[N].name}</th>${cell(rec[N+':0'+t])}${cell(rec[N+':1'+t])}</tr>`).join('')+'</tbody></table></div>';
   $('records').innerHTML=table('','灯籠なし')+table(':t','灯籠あり')
-    +`<p class="small recnote">上段は手助けなしの最短時間、下段は解いた数です。最近遊んだ50局の庭（途中でやめた庭も含みます）をもう一度解いても、記録には数えません。記録はこの端末にだけ保存されます。</p>`;
+    +`<p class="small recnote">上段：最短クリア時間。下段：解いた庭の数。<br>最近遊んだ庭（途中でやめた庭も含む）をもう一度解いても記録には残りません。<br>記録はこの端末にだけ保存されます。</p>`;
 }
 
-// ---- 今日の挑戦 (test) ----
+// ---- 今日の庭 (test) ----
 // Six 段, each one garden a day, the same for everyone (by the device's calendar), played once a day.
 // Every first clear goes into みんなの記録, each 洞察 having added 60 seconds to its time (CHAL_PENALTY): one document per player, chal/<id> = {day, name, t:{段:seconds}}.
 // The player's own past (each day's time, 洞察 or not, and the rank last seen) stays on this device: sekitei:chalHist.
@@ -4329,7 +4330,7 @@ const chalPlayed=off=>{const r=chalHist()[chalDay(off)];return !!(r&&Object.keys
 function chalStreak(){let k=chalPlayed(0)?0:1,n=0;while(chalPlayed(k+n))n++;return {n,today:chalPlayed(0)};}
 // this week, Monday to Sunday: [{label, on, today, future}]
 // the last 7 days, oldest first (today at the right): [{wd, date, on, today}]
-function chalWeek(){return Array.from({length:7},(_,i)=>{const off=6-i,t=chalDate(off);return {wd:WD[t.getDay()],date:t.getDate(),on:chalPlayed(off),today:off===0,sun:t.getDay()===0,sat:t.getDay()===6};});}
+function chalWeek(){return Array.from({length:7},(_,i)=>{const off=6-i,t=chalDate(off);return {off,wd:WD[t.getDay()],date:t.getDate(),on:chalPlayed(off),today:off===0,sun:t.getDay()===0,sat:t.getDay()===6};});}
 function chalStreakText(){const s=chalStreak();if(s.n<2)return '';
   const dow=(chalDate(0).getDay()+6)%7,inWeek=s.n<=dow+(s.today?1:0);
   return s.today?(inWeek?`今週は${s.n}日連続で参加`:`${s.n}日連続で参加`):`昨日まで${s.n}日連続で参加`;}
@@ -4386,7 +4387,7 @@ function chalSiteDb(key){
     rows=(Array.isArray(j.rows)?j.rows:[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,v:{day:d,name:typeof x.name==='string'?x.name:'',t:x.t&&typeof x.t==='object'?x.t:{},hidden:x.hidden===true}}));};
   const emit=()=>{const sn={docs:rows.map(r=>({id:r.id,data:()=>r.v})),metadata:{fromCache:false}};for(const l of listeners)l.ok(sn);};
   const refresh=async()=>{if(!day)return;try{await get(day);emit();}catch(e){for(const l of listeners)l.ng(e);}};
-  // every 30 seconds while the 今日の挑戦 page is in front
+  // every 30 seconds while the 今日の庭 page is in front
   const loop=()=>{clearTimeout(pollT);pollT=setTimeout(async()=>{if(!listeners.size)return;if(!document.hidden&&view==='chal')await refresh();loop();},30000);};
   const post=(p,body)=>fetch('/api/chal'+p,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw {code:r.status};return r.json();});
   return {refresh,collection:()=>({
@@ -4457,20 +4458,21 @@ async function chalNameSave(name){store.set('sekitei:chalName',name);track('chal
 // the owner: leave a player out of the lists (or bring them back)
 async function chalHide(id,on){if(!chalOwner||!chalDb)return;
   try{await chalDb.collection('chal').doc(id).update({hidden:on});}catch(e){toast('変更できませんでした。',3000);}}
-// 洞察 in a 今日の挑戦 garden: 60 seconds on the clock each time (shown at once), in place of leaving the record out
+// 洞察 in a 今日の庭 garden: 60 seconds on the clock each time (shown at once), in place of leaving the record out
 const CHAL_PENALTY=60;
-function chalPenalty(){if(!S||S.tut||!S.chal||S.done)return;S.time+=CHAL_PENALTY;setTime();save();toast(`洞察：経過時間に${CHAL_PENALTY}秒を加えました`,2200);}
-function chalDone(){const dan=S.chal,sec=Math.max(1,Math.floor(S.time)),h=S.hints|0;
+function chalPenalty(){if(!S||S.tut||S.done)return;   // every garden but practice: 60 s on the clock for each 洞察
+  S.time+=CHAL_PENALTY;setTime();save();toast(`洞察：経過時間に${CHAL_PENALTY}秒を加えました`,2200);}
+function chalDone(){const dan=S.chal,sec=Math.min(86399,Math.max(1,Math.floor(S.time))),h=S.hints|0;   // a day or more counts as 23:59:59
   chalMark(dan,{st:1,done:1});chalHistSet(chalDay(),dan,{sec,h});chalBtnMark();track('chal_clear',{dan,seconds:sec,hints:h});
   chalSend(dan,sec).then(ok=>{if(!ok&&chalDb)toast('記録を送れませんでした。この端末には残っています。',4000);});}
-// the 整いました card of a 今日の挑戦 garden
+// the 整いました card of a 今日の庭 garden
 function chalWinHtml(){const dan=S.chal,b=chalBadges(dan),r=S.hints?null:chalRank(dan);
   return `<p class="chalwin">${r?`今日の${DAN_NAME[dan]}で ${r.rank}位 / ${r.n}人（上位${r.pct}%）`:'みんなの記録に載せました。'}${S.hints?`<br>洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含みます`:''}</p>`
     +(b.length?`<div class="winbadges">${b.map(([t,c])=>`<span class="chalbadge ${c}">${t}</span>`).join('')}</div>`:'');}
 // a 段 can be played once its style is open in 庭の様式 (八間・十間・灯籠あり・難しい, opened step by step as gardens are solved)
 const chalOpen=dan=>{const D=DAN[dan];return sizeOpen(D.N)&&(!D.t||OPEN.toro)&&(!D.d||OPEN.hard);};
 const chalLockNote=dan=>{const D=DAN[dan];return !sizeOpen(D.N)?LOCK_SIZE[D.N]:D.t&&!OPEN.toro?LOCK_NOTE.toro:D.d&&!OPEN.hard?LOCK_NOTE.diff:'';};
-// someone who has not solved a garden yet: the first screen does not offer 今日の挑戦
+// someone who has not solved a garden yet: the first screen does not offer 今日の庭
 const chalReadyToPlay=()=>Object.values(readRecords()).some(r=>r&&r.n>0);
 function openChal(dan){const r=chalLocal().r;chalSel=dan||[1,2,3,4,5,6].find(i=>chalOpen(i)&&!(r[i]&&r[i].done))||1;
   closeSheet();if(pick.open)closePick();hideVeilIfWin();
@@ -4489,14 +4491,14 @@ function chalRender(){
   const loc=chalLocal().r,dan=chalSel,D=DAN[dan],att=loc[dan]||{},day=chalDay(),mine=chalRec(day,dan);
   $('chalDate').textContent=chalDayLabel();
   chalNameRender();
-  $('chalTabs').querySelectorAll('button').forEach(b=>{const i=+b.dataset.dan;b.setAttribute('aria-pressed',i===dan?'true':'false');b.classList.toggle('done',!!(loc[i]&&loc[i].done));b.classList.toggle('locked',!chalOpen(i));b.title=chalOpen(i)?'':'まだ挑戦できません';});
+  $('chalTabs').querySelectorAll('button').forEach(b=>{const i=+b.dataset.dan;b.setAttribute('aria-pressed',i===dan?'true':'false');b.classList.toggle('done',!!(loc[i]&&loc[i].done&&!loc[i].gave));b.classList.toggle('gave',!!(loc[i]&&loc[i].gave));b.classList.toggle('locked',!chalOpen(i));b.title=chalOpen(i)?'':'まだ挑戦できません';});
   $('chalSelName').textContent=DAN_NAME[dan];
   $('chalStyle').innerHTML=styleHtml(styleParts(D.N,D.t,D.d));
   const bd=$('chalBadges');bd.textContent='';chalBadges(dan).forEach(([t,c])=>bd.appendChild(chalEl('span','chalbadge'+(c?' '+c:''),t)));
   // the button
   const go=$('chalGo'),note=$('chalNote');
   if(!chalOpen(dan)){go.disabled=true;go.textContent='まだ挑戦できません';note.textContent=chalLockNote(dan);}
-  else if(att.done){go.disabled=true;go.textContent='本日は挑戦済み';note.textContent=mine?`今日の記録 ${fmt(mine.sec)}${mine.h?`（洞察${mine.h}回を含む）`:''} ・ 明日、新しい庭が用意されます。`:'明日、新しい庭が用意されます。';}
+  else if(att.done){go.disabled=true;go.textContent='本日は挑戦済み';note.textContent=mine?`今日の記録 ${fmt(mine.sec)}${mine.h?`（洞察${mine.h}回を含む）`:''} ・ 明日、新しい庭が用意されます。`:att.gave?'途中でやめたため、今日はもう挑戦できません。明日、新しい庭が用意されます。':'明日、新しい庭が用意されます。';}
   else if(att.st){go.disabled=false;go.textContent='続きから挑戦する';note.textContent='途中の庭は、今日のうちならいつでも続けられます。';}
   else{go.disabled=false;go.textContent='挑戦する';note.textContent='整えた時間がみんなの記録に載ります。洞察を使うと、1回につき60秒が加わります。';}
   // みんなの記録: 1位, the middle of everyone, me today; then 1–10位
@@ -4510,7 +4512,7 @@ function chalRender(){
     const med=n?(n%2?list[(n-1)/2].sec:Math.round((list[n/2-1].sec+list[n/2].sec)/2)):null;
     tile(sum,'1位',n?fmt(list[0].sec):'―',n?list[0].name:'まだいません','top');
     tile(sum,'みんなの中央値',med!=null?fmt(med):'―',n?`${n}人の真ん中`:'');
-    tile(sum,'あなた（今日）',mine?fmt(mine.sec):att.st?'挑戦中':'未挑戦',mine?(r?`${r.rank}位 ・ 上位${r.pct}%`:''):'','me');
+    tile(sum,'あなた（今日）',mine?fmt(mine.sec):att.gave?'途中でやめました':att.st?'挑戦中':'未挑戦',mine?(r?`${r.rank}位 ・ 上位${r.pct}%`:''):'','me');
     box.appendChild(sum);
     if(!n)box.appendChild(chalEl('p','chalempty','この段を今日整えた人は、まだいません。\n最初の記録をつくってみませんか。'));
     else{const ol=chalEl('ol','chaltop');
@@ -4532,21 +4534,19 @@ function chalRender(){
   // あなたの記録: today and the best; the last 7 days (any 段); the last 7 days of this 段
   const me=$('chalMine');me.textContent='';
   const best=chalBest(dan,null),mm=chalEl('div','chaltiles two');
-  tile(mm,'今日',mine?fmt(mine.sec):'―',mine?(mine.h?`洞察${mine.h}回（+${fmt(mine.h*CHAL_PENALTY)}）`:'洞察なし'):att.st?'挑戦中':'未挑戦','me');
+  tile(mm,'今日',mine?fmt(mine.sec):'―',mine?(mine.h?`洞察${mine.h}回（+${fmt(mine.h*CHAL_PENALTY)}）`:'洞察なし'):att.gave?'途中でやめました':att.st?'挑戦中':'未挑戦','me');
   tile(mm,'自己ベスト',best?fmt(best.sec):'―',best?(best.day===day?'今日':chalDayLabel(Math.round((chalDate(0)-new Date(best.day+'T12:00:00'))/864e5))):'いちばん速い記録');
   me.appendChild(mm);
   const part=chalEl('div','chalpart'),ph=chalEl('div','chalsub');
-  ph.appendChild(chalEl('span','','直近7日間の参加'));ph.appendChild(chalEl('em','',chalStreakText()||'どれかの段を整えた日'));part.appendChild(ph);
+  ph.appendChild(chalEl('span','','直近7日間の成績'));const stk=chalStreakText();if(stk)ph.appendChild(chalEl('em','',stk));part.appendChild(ph);
+  // the 7 days (today at the right), and under each, that day's time on the 段 chosen above
   const wk=chalEl('div','chalweek');chalWeek().forEach(w=>{const sp=chalEl('span',[w.on?'on':'',w.today?'today':'',w.sun?'sun':'',w.sat?'sat':''].join(' ').trim());
-    sp.appendChild(chalEl('small','',w.today?'今日':w.wd));const c=chalEl('i','',String(w.date));sp.appendChild(c);wk.appendChild(sp);});
-  part.appendChild(wk);me.appendChild(part);
-  const hist=chalEl('div','chalpart'),hh=chalEl('div','chalsub');hh.appendChild(chalEl('span','',DAN_NAME[dan]+'の過去7日間'));hist.appendChild(hh);
-  const tb=chalEl('table','chal7'),body=chalEl('tbody');
-  for(let k=0;k<7;k++){const dd=chalDay(k),v=chalRec(dd,dan),tr=chalEl('tr',k===0?'today':'');
-    tr.appendChild(chalEl('th','',k===0?'今日':k===1?'昨日':chalDayLabel(k)));
-    const td=chalEl('td',v?'tm':'none',v?fmt(v.sec):'―');if(v&&best&&best.day===dd)td.appendChild(chalEl('span','best','ベスト'));tr.appendChild(td);
-    tr.appendChild(chalEl('td','rk',v?[v.rank&&v.n?`${v.rank}位 / ${v.n}人`:'',v.h?`洞察${v.h}回`:''].filter(Boolean).join(' ・ '):''));body.appendChild(tr);}
-  tb.appendChild(body);hist.appendChild(tb);me.appendChild(hist);
+    sp.appendChild(chalEl('small','',w.today?'今日':w.wd));sp.appendChild(chalEl('i','',String(w.date)));
+    const v=chalRec(chalDay(w.off),dan),t=chalEl('b',v?'tm':'none',v?fmt(v.sec):'―');
+    if(v&&best&&best.day===chalDay(w.off))t.classList.add('best');
+    if(v)sp.title=`${DAN_NAME[dan]}：${fmt(v.sec)}${v.rank&&v.n?`（${v.rank}位 / ${v.n}人）`:''}${v.h?` 洞察${v.h}回`:''}`;
+    sp.appendChild(t);wk.appendChild(sp);});
+  part.appendChild(wk);part.appendChild(chalEl('p','chalweeknote','時間は'+DAN_NAME[dan]+'の記録です。'));me.appendChild(part);
 }
 
 // back to the automatic name (the 自動の名前に戻す link)

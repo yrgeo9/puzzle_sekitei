@@ -451,7 +451,7 @@ aside .intro-rules{margin:0 0 8px}
 .mini i.s.bad::after{background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--err) 55%,white),var(--err) 66%)}
 .mini i.m{display:grid;place-items:center;color:var(--moss-ink);font-family:var(--display);font-weight:700;font-size:13px;isolation:isolate}
 .mini i.m::before{content:"";position:absolute;inset:6%;border-radius:46% 52% 44% 50% / 50% 44% 54% 46%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--moss) 70%,#c8d39a),var(--moss) 55%,var(--moss-dk));z-index:-1}
-/* 今日の挑戦 (test): a page of its own, like 記録 */
+/* 今日の庭 (test): a page of its own, like 記録 */
 .topbtns .btn.chalbtn{position:relative;display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);border-radius:2px;padding:6px 12px 6px 10px;margin-left:8px;box-shadow:none;font-weight:700;letter-spacing:.08em}
 .topbtns .btn.chalbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
 .topbtns .btn.chalbtn:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu)}
@@ -532,7 +532,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
 .chalsub em{font-style:normal;font-weight:700;font-size:12px;color:var(--shu);letter-spacing:.02em}
-.chalweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.chalweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .chalweek span{display:flex;flex-direction:column;align-items:center;gap:4px}
 .chalweek small{font-size:11px;color:var(--muted)}
 .chalweek .sun small{color:var(--shu)}
@@ -541,26 +541,22 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-.chal7{width:100%;border-collapse:collapse;font-size:13px}
-.chal7 th,.chal7 td{padding:7px 4px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);text-align:left;font-weight:400}
-.chal7 tr:last-child th,.chal7 tr:last-child td{border-bottom:0}
-.chal7 th{color:var(--muted);white-space:nowrap;width:42%}
-.chal7 td.tm{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:700}
-.chal7 td.rk{color:var(--muted);text-align:right;font-size:12px}
-.chal7 tr.today th{color:var(--ink);font-weight:700}
-.chal7 .none{color:var(--muted)}
-.chal7 .best{font-family:var(--body);font-size:10px;font-weight:700;color:var(--paper);background:var(--moss);border-radius:2px;padding:1px 5px;margin-left:8px;vertical-align:2px}
-/* the cards of a 今日の挑戦 garden */
+.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(9px,2.55vw,11.5px);letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.chalweek b.none{color:var(--muted);font-weight:400}
+.chalweek b.best{color:var(--moss)}
+.chalweeknote{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+/* the cards of a 今日の庭 garden */
 .chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--shu)}
 .chalwin{margin:2px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 .winbadges{display:flex;flex-direction:column;gap:5px;align-items:center;margin:4px 0 2px}
 .gate-chal{padding:12px;font-size:15px;letter-spacing:.14em}
 .chaltabs button.locked{background:transparent;color:var(--muted);border-style:dashed}
+.chaltabs button.gave b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}   /* given up today */
 .chaltabs button.locked b{opacity:.6}
 .chaltabs button.locked[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border-color:var(--ink);border-style:dashed}
 .chaltabs button.locked[aria-pressed="true"] small{color:var(--muted)}
 .chaltabs button.locked::before{content:"";position:absolute;top:6px;right:6px;width:11px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12'%3E%3Crect x='1' y='5' width='9' height='6.5' rx='1.2' fill='%238a857a'/%3E%3Cpath d='M3 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%238a857a' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
-#gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の挑戦 */
+#gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の庭 */
 /* お名前 */
 .chalname{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .chalname:has(form){flex-basis:100%}
@@ -580,7 +576,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalnamewarn p{margin:0}
 .chalnamewarn .chalpii{color:var(--shu);font-weight:700}
 .chalmore{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 0 0;align-self:center}
-/* the header buttons: 今日の挑戦, 庭を変える and ☰ stand at one height */
+/* the header buttons: 今日の庭, 庭を変える and ☰ stand at one height */
 .topbtns .btn.em,.topbtns .btn.chalbtn{height:34px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding-block:0;line-height:1;white-space:nowrap}
 .topbtns .menubtn{box-sizing:border-box}
 @media (max-width:820px){.topbtns .btn.em,.topbtns .btn.chalbtn,.topbtns .menubtn{height:32px}}
@@ -630,8 +626,9 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .askbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
 .askbtns .btn{justify-content:center;padding:11px;font-size:14px;letter-spacing:.14em}
 .pats{display:flex;flex-direction:column;gap:12px;margin-top:16px;counter-reset:tip}
-.basics{margin:14px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
-.basics .basicshead{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em}
+.basics{margin:14px 0 22px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}   /* the same card as 今日の庭's */
+.basics .basicshead{margin:0;font-size:14px;font-weight:700;letter-spacing:.06em}
+.basics .basicslead{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:1.4em}
 .basics li{margin:8px 0 0;font-size:13px;line-height:1.6}
 .basics li b{display:block}

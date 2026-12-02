@@ -47,13 +47,13 @@ export function cleanName(raw) {
   if (/https?|www|com$|insta|twitter|tiktok/.test(f) || NG.some(w => f.includes(fold(w)))) return '';
   return name;
 }
-// 段ごとの時間: 1〜6 の段、整数の秒、段ごとの下限から1日まで
+// 段ごとの時間: 1〜6 の段、整数の秒、段ごとの下限以上（23:59:59 を超える分は 23:59:59 として扱う）
 export function cleanTimes(t) {
   const o = {};
   if (!t || typeof t !== 'object') return o;
   for (const k of ['1', '2', '3', '4', '5', '6']) {
     const v = t[k];
-    if (Number.isInteger(v) && v >= MIN_SEC[k] && v <= 86400) o[k] = v;
+    if (Number.isInteger(v) && v >= MIN_SEC[k]) o[k] = Math.min(v, 86399);   // a day or more counts as 23:59:59
   }
   return o;
 }
