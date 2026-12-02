@@ -60,8 +60,9 @@ export function cleanTimes(t) {
 
 let ready = false;
 async function db(env) {
-  const D = env.DB || Object.values(env).find(v => v && typeof v.prepare === 'function' && typeof v.batch === 'function');
-  if (!D) throw new Error('no db');
+  // DB, or any other D1 binding (ASSETS is Cloudflare's own file server: it answers to any method name, so it is skipped)
+  const D = env.DB || Object.entries(env).find(([k, v]) => k !== 'ASSETS' && v && typeof v === 'object' && typeof v.prepare === 'function' && typeof v.batch === 'function' && typeof v.fetch !== 'function')?.[1];
+  if (!D) { const e = new Error('no db'); e.names = Object.keys(env).filter(k => k !== 'ADMIN_TOKEN'); throw e; }
   if (!ready) {
     await D.batch([
       D.prepare('CREATE TABLE IF NOT EXISTS chal (day TEXT NOT NULL, pid TEXT NOT NULL, name TEXT NOT NULL, t TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, pid))'),
@@ -159,6 +160,7 @@ export async function onRequest({ request, env }) {
   } catch (e) {
     // 'nodb': the D1 binding is not reaching this deployment (Cloudflare Pages の設定 → バインディング, 本番環境)
     console.error('chal', e && e.message);
-    return json({ error: e && e.message === 'no db' ? 'nodb' : 'server', detail: String(e && e.message || '').slice(0, 160) }, 500);
+    if (e && e.message === 'no db') return json({ error: 'nodb', bindings: e.names }, 500);   // names only, to see what the binding is called
+    return json({ error: 'server' }, 500);
   }
 }
