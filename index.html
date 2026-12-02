@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-+1nzbM61m2w6v+BApLdmZMTrYIDTayUuPFsk9GVsYt0=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-msnf7c8EddkH87ZXqg5MX21sk6TGsHrCjv0pHrd4Q8c=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -59,6 +59,7 @@
 
 [hidden]{display:none!important}
 html,body{background:var(--paper);color:var(--ink)}
+html{scrollbar-gutter:stable}   /* the same width with or without a scrollbar, so the header stays put from page to page */
 body{margin:0;font-family:var(--body);font-size:15px;line-height:1.75;
   background-image:radial-gradient(rgba(60,50,30,.035) .6px,transparent .8px);background-size:4px 4px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
@@ -368,7 +369,7 @@ html:not(.tabview):not(.doc) .sitefoot .footnav+.footnav{margin:0}
 html:not(.tabview):not(.doc) .sitefoot .footnav+.footnav::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line)}
 html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!important}
 @media (min-width:821px){
-  html:not(.tabview):not(.doc) body{padding-top:12px}
+  html:not(.doc) body{padding-top:12px}   /* the garden and the 遊び方・規約等 pages: the header at the same height */
   html:not(.tabview):not(.doc) .wrap{gap:14px}
   html:not(.tabview):not(.doc) .sitefoot{margin-top:2px}
 }
@@ -392,6 +393,13 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 .termsnav+.sethead{margin-top:30px}
 .news{border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 16px;margin:4px 0 6px}
 .news .newsnone{margin:0;color:var(--muted)}
+.newsitem h4{margin:2px 0 8px;font-size:14px}
+.newsitem .newsdate{margin:0;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.newsitem p{margin:0 0 8px}
+.newsmore{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.newsmore summary{cursor:pointer;font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.newsmore[open] summary{margin-bottom:10px}
+.newsmore h5{margin:10px 0 6px;font-size:13px}
 .about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:13px;line-height:1.7}
 .about dt{font-weight:700;white-space:nowrap}.about dd{margin:0;color:var(--muted)}
 .extlist{display:grid;gap:10px;margin:6px 0 8px}
@@ -1762,7 +1770,41 @@ button{touch-action:manipulation}
       <nav class="termsnav" aria-label="規約等の目次"><a href="#newsTop">お知らせ</a><a href="#aboutTop">このサイトについて</a><a href="#terms">利用規約</a><a href="#policy">プライバシーポリシー</a><a href="#extsend">外部送信について</a></nav>
       <h3 class="sethead" id="newsTop">お知らせ</h3>
       <p class="small">利用規約やプライバシーポリシーを変更するときは、変更の内容と、変更が効力を生じる日を、事前にここでお知らせします。</p>
-      <div class="news" id="news"><p class="small newsnone">現在、お知らせはありません。</p></div>
+      <div class="news" id="news">
+      <article class="newsitem">
+        <p class="newsdate">2026年12月2日</p>
+        <h4>利用規約とプライバシーポリシーの改定について</h4>
+        <p class="small">2026年12月3日から、ウェブサイト版の「今日の挑戦」で、ほかの方の記録（みんなの記録）を見られるようにします。これに伴い、同日に利用規約とプライバシーポリシーを次のとおり改定します。</p>
+        <p class="small"><em>効力発生日</em>2026年12月3日</p>
+        <details class="newsmore"><summary>改定の内容</summary>
+        <p class="small"><b>利用規約</b>　第4条の2を新設し、第5条（禁止事項）に1号を加えます。</p>
+                <h5>第4条の2（今日の挑戦のみんなの記録）</h5>
+        <ol class="small kou">
+          <li>ウェブサイト版の本サービスの「今日の挑戦」では、利用者が庭を整えたときの時間（洞察の使用による加算を含みます。）およびお名前（以下「挑戦記録」といいます。）を運営者のサーバーに送信し、「みんなの記録」として、ほかの利用者に公開します。</li>
+          <li>お名前を設定しない場合は、本サービスが自動でつけた名前を表示します。</li>
+          <li>利用者は、不適切な名前や、本名・連絡先など個人を特定できる情報を含む名前を設定してはなりません。</li>
+          <li>運営者は、前項に反する名前、不正な手段によると認められる記録その他運営者が不適切と判断した挑戦記録について、利用者に通知することなく、みんなの記録から除外し、または当該利用者の挑戦記録の掲載を停止することがあります。</li>
+          <li>挑戦記録は、記録した日から60日を経過したのち、運営者のサーバーから削除します。</li>
+        </ol>
+        <p class="small">第5条に加える号：不正な手段により、今日の挑戦の記録を作成し、または送信する行為</p>
+        <p class="small"><b>プライバシーポリシー</b>　「1. 取り扱う情報」に次の項目を加え、ゲームの記録を運営者のサーバーに送信しない旨の記載を、この場合を除くものに改めます。</p>
+        <p class="small"><em>今日の挑戦の利用時</em>ウェブサイト版の「今日の挑戦」で庭を整えると、次の情報を運営者のサーバーに送信し、保存します。氏名やメールアドレスなどは取得しません。お名前と記録は、「みんなの記録」としてほかの利用者に公開されます。</p>
+        <ol class="small go">
+          <li>挑戦した日、段および庭を整えた時間（洞察の使用による加算を含みます。）</li>
+          <li>お名前（設定した場合）</li>
+          <li>同じ方の記録をまとめるために端末ごとに作るランダムな識別子を、元に戻せない形に変換した値</li>
+          <li>不正な送信を防ぐために、IPアドレスを元に戻せない形に変換した値（その日の送信回数の確認にのみ使います。）</li>
+        </ol>
+        <p class="small">「2. 利用目的」に「今日の挑戦の「みんなの記録」を提供し、不正な記録の送信を防ぐため」を加えます。</p>
+        <p class="small">「4. お問い合わせ情報の管理・保存期間」を「4. 取得した情報の管理・保存期間」に改め、次の2項目を加えます。</p>
+        <ol class="small kou">
+          <li>今日の挑戦の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
+          <li>今日の挑戦の記録とお名前は、記録した日から60日を経過したのちに削除します。IPアドレスを変換した値は、2日以内に削除します。</li>
+        </ol>
+        <p class="small">「5. 外部への情報の送信」の Cloudflare Pages の利用目的に「今日の挑戦の記録の保存」を加えます。</p>
+        </details>
+      </article>
+      </div>
       <h3 class="sethead" id="aboutTop">このサイトについて</h3>
       <dl class="about">
         <dt>名称</dt><dd>石庭ぱずる（せきていぱずる）</dd>
@@ -3431,6 +3473,12 @@ const INTERNAL=(()=>{let on=store.get('sekitei:internal')===1;
       u.searchParams.delete('internal');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
       setTimeout(()=>toast(on?'この端末のアクセスを、統計から除外しました。':'この端末のアクセスを、統計に含めるよう戻しました。',4000),800);}}catch(e){}
   return on;})();
+// the owner's devices for みんなの記録 (site): ?chaladmin=<ADMIN_TOKEN> shows 除外／戻す there; ?chaladmin=0 takes it off.
+// Read here, before Google Analytics starts, so the word never leaves the device in an address.
+(()=>{try{const u=new URL(location.href),q=u.searchParams.get('chaladmin');if(q===null)return;
+  if(q&&q!=='0')store.set('sekitei:chalAdmin',q.slice(0,200));else localStorage.removeItem('sekitei:chalAdmin');
+  u.searchParams.delete('chaladmin');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+  setTimeout(()=>toast(q&&q!=='0'?'この端末で、みんなの記録の管理ができるようにしました。':'この端末の管理用の設定を消しました。',4000),800);}catch(e){}})();
 function track(name,params){try{if(window.gtag)window.gtag('event',name,Object.assign({visitor_type:VISITOR},params||{}));}catch(e){}}
 const playParams=()=>S?{seconds:Math.floor(S.time||0),stones:S.cells.filter(v=>v===1).length,marks:S.cells.filter(v=>v===2).length,hints:S.hints|0,mistakes:S.mistakes|0,undos:S.undos|0,resets:S.resets|0}:{};
 // player_stage: first_garden until a garden has been solved on this browser (the newcomers the first-clear funnel follows), then cleared
@@ -4325,10 +4373,40 @@ const chalHandle=()=>{const v=store.get('sekitei:chalName');const c=typeof v==='
 const chalShown=(id,v)=>{if(typeof v==='string'){const c=chalNameCheck(v);if(c.ok)return c.name;}return chalName(id);};
 let chalOwner=false,chalNameOpen=false;
 let chalDb=null,chalUid=null,chalRows=[],chalLive='wait',chalUnsub=null,chalSubDay='',chalTimer=0,chalSel=1,chalWin=null;
-const chalReady=(async()=>{try{const c=window.claude;if(!c||typeof c.use!=='function')return;
-  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db)return;chalDb=db;
-  try{chalUid=user?await user.id():null;}catch(e){chalUid=null;}
-  try{chalOwner=user?!!(await user.isOwner()):false;}catch(e){chalOwner=false;}}catch(e){}})();
+// ウェブサイト版: the same calls go to the site's /api/chal (Cloudflare Pages Functions + D1). The player is told apart by a
+// random key made on this device (sekitei:chalKey); the server keeps only a hash of it, and the first 24 hex of that hash is
+// the player's id in the lists (this device works it out the same way). The owner: ?chaladmin=<ADMIN_TOKEN> once on a device.
+const CHAL_SITE=false;   // on together with the revised 利用規約・プライバシーポリシー (server/chal_go_live.py)
+const chalOnSite=()=>{const h=location.hostname;return h==='puzzle-sekitei.jp'||h.endsWith('.puzzle-sekitei.jp')||h.endsWith('.pages.dev')||h==='localhost'||h==='127.0.0.1';};
+function chalSiteDb(key){
+  const hdr=()=>{const h={'Content-Type':'application/json','X-Chal-Key':key},t=store.get('sekitei:chalAdmin');if(typeof t==='string'&&t)h['X-Admin-Token']=t;return h;};
+  const listeners=new Set();let rows=[],day='',pollT=0;
+  const get=async d=>{const r=await fetch('/api/chal?day='+d,{cache:'no-store',headers:hdr()});if(!r.ok)throw {code:r.status};
+    const j=await r.json();chalOwner=j.admin===true;
+    rows=(Array.isArray(j.rows)?j.rows:[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,v:{day:d,name:typeof x.name==='string'?x.name:'',t:x.t&&typeof x.t==='object'?x.t:{},hidden:x.hidden===true}}));};
+  const emit=()=>{const sn={docs:rows.map(r=>({id:r.id,data:()=>r.v})),metadata:{fromCache:false}};for(const l of listeners)l.ok(sn);};
+  const refresh=async()=>{if(!day)return;try{await get(day);emit();}catch(e){for(const l of listeners)l.ng(e);}};
+  // every 30 seconds while the 今日の挑戦 page is in front
+  const loop=()=>{clearTimeout(pollT);pollT=setTimeout(async()=>{if(!listeners.size)return;if(!document.hidden&&view==='chal')await refresh();loop();},30000);};
+  const post=(p,body)=>fetch('/api/chal'+p,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw {code:r.status};return r.json();});
+  return {refresh,collection:()=>({
+    where:(f,op,d)=>({onSnapshot:(ok,ng)=>{day=d;const l={ok,ng:ng||(()=>{})};listeners.add(l);refresh();loop();return ()=>listeners.delete(l);}}),
+    doc:id=>({
+      get:async()=>{const d=chalDay();if(day!==d){day=d;await get(d);}const r=rows.find(x=>x.id===id);return {exists:!!r,data:()=>r?r.v:null};},
+      set:async o=>{await post('',{day:o.day,name:o.name,t:o.t});await refresh();},
+      update:async o=>{if('hidden' in o)await post('/hide',{id,hidden:!!o.hidden});else await post('/name',{day:chalDay(),name:o.name});await refresh();}})})};}
+const chalReady=(async()=>{try{const c=window.claude;
+  if(c&&typeof c.use==='function'){
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);if(!db)return;chalDb=db;
+    try{chalUid=user?await user.id():null;}catch(e){chalUid=null;}
+    try{chalOwner=user?!!(await user.isOwner()):false;}catch(e){chalOwner=false;}
+    return;}
+  if(!CHAL_SITE||!chalOnSite()||!(window.crypto&&crypto.subtle))return;
+  let key=store.get('sekitei:chalKey');
+  if(typeof key!=='string'||!/^[A-Za-z0-9_-]{22,64}$/.test(key)){
+    key=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');store.set('sekitei:chalKey',key);}
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sekitei-chal:'+key)));
+  chalUid=[...h].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24);chalDb=chalSiteDb(key);}catch(e){}})();
 function chalSub(){
   if(!chalDb){chalLive='off';chalRender();return;}
   const day=chalDay();if(chalSubDay===day)return;
@@ -4396,7 +4474,7 @@ const chalLockNote=dan=>{const D=DAN[dan];return !sizeOpen(D.N)?LOCK_SIZE[D.N]:D
 const chalReadyToPlay=()=>Object.values(readRecords()).some(r=>r&&r.n>0);
 function openChal(dan){const r=chalLocal().r;chalSel=dan||[1,2,3,4,5,6].find(i=>chalOpen(i)&&!(r[i]&&r[i].done))||1;
   closeSheet();if(pick.open)closePick();hideVeilIfWin();
-  showView('chal');chalRender();chalReady.then(chalSub);track('chal_open',{});}
+  showView('chal');chalRender();chalReady.then(()=>{const fresh=chalSubDay===chalDay();chalSub();if(fresh&&chalDb&&chalDb.refresh)chalDb.refresh();});track('chal_open',{});}
 // leaving a solved garden's card for the page: the card comes back when the garden is shown again (tap on the board)
 function hideVeilIfWin(){if(S&&S.done&&!$('veil').hidden&&$('veilCard').classList.contains('win')){hideVeil();setMsg('庭をタップすると、「整いました」の画面に戻ります。');}}
 function chalBtnMark(){const b=$('topChal');if(b)b.classList.toggle('new',!chalPlayed(0));}
