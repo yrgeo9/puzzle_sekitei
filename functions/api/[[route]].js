@@ -3,7 +3,7 @@
 // Google に求める範囲は openid だけ（メールアドレス・名前・プロフィール画像は求めない）。受け取るのはアカウントの識別子（sub）だけで、
 // それも SHA-256 で変換した値にしてから使う。ページに Google のスクリプトは読み込まない（ログインのときだけ Google の画面へ移る）。
 //
-// Cloudflare Pages の設定（LOGIN-SETUP.md）:
+// Cloudflare Pages の設定:
 //   GOOGLE_CLIENT_ID      Google Cloud で作った OAuth クライアント ID（ウェブ アプリケーション）
 //   GOOGLE_CLIENT_SECRET  そのクライアント シークレット
 //   SESSION_SECRET        ログイン状態の署名に使う、32文字以上のランダムな文字列（変えると全員ログアウト）
