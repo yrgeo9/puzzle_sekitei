@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-LkB0SG+Tdwrf+cvbkXDzGzVZdF46ZpMxf1QHs4FFr3c=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-hzbG7BG591vE+IOdzDKUHLmwJSf+K8KtePnu+XfnYAY=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -171,6 +171,16 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 .cell.toro.focus .to{filter:drop-shadow(0 0 1.5px var(--hl)) drop-shadow(0 0 1px var(--hl))}
 .cell.hint{animation:hint 1.2s ease 2}
 .cell.focus:not(.clue){background:rgba(111,154,74,.28)}
+/* 洞察: one green veil over every cell of the reason, in three depths — h1 a cell one clue covers, h2 a cell where
+   two clues overlap, h3 the cell the hint has filled. All blink together for the first 3 seconds, then stay until the next move. */
+.cell.focus.hfoc:not(.clue),.cell.hint.hfoc{background:transparent;animation:none}   /* the filled cell has no flash of its own */
+.cell.hfoc::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(111,154,74,.16);animation:hb1 .75s ease-in-out 4}
+.cell.hfoc.h2::after{background:rgba(111,154,74,.30);animation-name:hb2}
+.cell.hfoc.h3::after{background:rgba(111,154,74,.46);animation-name:hb3}
+@keyframes hb1{50%{background-color:rgba(111,154,74,.03)}}
+@keyframes hb2{50%{background-color:rgba(111,154,74,.056)}}
+@keyframes hb3{50%{background-color:rgba(111,154,74,.086)}}   /* every depth fades to the same share (3/16) */
+@media (prefers-reduced-motion:reduce){.cell.hfoc::after{animation:none}}
 .cell.focus.lamp:not(.clue){background:rgba(246,206,72,.36)}
 .cell.blk:not(.clue),.cell.blk.focus:not(.clue){background:rgba(111,154,74,.30)}
 /* a 2×2 block: the same tint for all, a frame on its outer sides (et/eb/el/er) */
@@ -2763,7 +2773,7 @@ function markPlayed(k){const a=playedList().filter(x=>x!==k);a.push(k);store.set
 function isPlayed(k,v){return solvedSave(v)&&playedList().includes(k);}
 const REPLAY_NOTE='最近遊んだ庭のため、記録には残りません。';
 
-function clearFocus(){clearTimeout(msgTimer);cellEls.forEach(e=>e.classList.remove('focus'));}
+function clearFocus(){clearTimeout(msgTimer);cellEls.forEach(e=>{if(e.classList.contains('hfoc'))e.classList.remove('hint');e.classList.remove('focus','hfoc','h2','h3');});}
 document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   const m=/^(intro|faq|tips\/example|rules|tips)\/$/.exec(a.getAttribute('href')||'');if(m)track('read_page_click',{page:m[1]});});
 let visitClears=0;
@@ -2924,9 +2934,10 @@ function tw(t){t=String(t);return matchMedia('(min-width:821px) and (hover:hover
 function setMsg(t,next,back){$('hintMsg').classList.remove('err');msgText=tw(t);msgNext=next||null;msgBack=back||null;errShown=false;fitMsg();}
 addEventListener('resize',()=>fitMsg());
 // ms: how long the highlight stays; 0 keeps it until the next move on the board (clearFocus)
+// a hint's veil leaves with its cells' own flash (class hint) too, so a cell it filled does not flash again when the veil goes
 function focusCells(list,ms){
-  cellEls.forEach(e=>e.classList.remove('focus','lamp','moss'));list.forEach(i=>cellEls[i]&&cellEls[i].classList.add('focus'));
-  clearTimeout(msgTimer);if(ms!==0)msgTimer=setTimeout(()=>cellEls.forEach(e=>e.classList.remove('focus','lamp','moss')),ms||2600);
+  cellEls.forEach(e=>{if(e.classList.contains('hfoc'))e.classList.remove('hint');e.classList.remove('focus','lamp','moss','hfoc','h2','h3');});list.forEach(i=>cellEls[i]&&cellEls[i].classList.add('focus'));
+  clearTimeout(msgTimer);if(ms!==0)msgTimer=setTimeout(()=>cellEls.forEach(e=>{if(e.classList.contains('hfoc'))e.classList.remove('hint');e.classList.remove('focus','lamp','moss','hfoc','h2','h3');}),ms||2600);
 }
 // a lantern's light: the cells it lights, in lamplight yellow
 function lampCells(t,ms){const L=rayOf(S.N,S.clue,t);focusCells([t,...L],ms);L.forEach(i=>cellEls[i].classList.add('lamp'));}
@@ -2936,7 +2947,6 @@ function unitLabel(u){
   if(u.kind==='row')return `${rowName(u.id)}の行`;if(u.kind==='col')return `${colName(u.id)}の列`;
   if(u.kind==='toro')return `${cellName(u.id)}の灯籠「${S.clue[u.id]-TORO}」`;
   return `${cellName(u.id)}の苔「${S.clue[u.id]}」`;}
-function unitCells(u){return u.kind==='clue'||u.kind==='toro'?[u.id,...u.cells]:u.cells;}
 // Why a hint's cell is decided, worked out from the board as it was before the move (st).
 const isAdj=(N,a,b)=>a!==b&&Math.abs(((a/N)|0)-((b/N)|0))<=1&&Math.abs(a%N-b%N)<=1;
 function unitReason(w,i,v,st){
@@ -2979,7 +2989,17 @@ function explain(d,v,st){
 }
 function flash(i){const el=cellEls[i];el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');}
 // 教えを乞う: a mistake on the board comes first; otherwise the next deduction, made on the board, with its reason
-const hintCells=w=>w.kind==='adj'?[w.i]:w.kind==='unit'?unitCells(w.u):[...unitCells(w.a),...unitCells(w.b)];
+// the 洞察 highlight (all cells blink in step): each clue of the reason (a stone, a row/column, the cells round a moss or in a lantern's light;
+// the moss or lantern itself is not lit) adds one to the cells it covers; the cells the hint filled are the deepest.
+function hintLight(w,filled){
+  const parts=w.kind==='adj'?[[w.i]]:w.kind==='unit'?[w.u]:[w.a,w.b];
+  const n=new Map();
+  parts.forEach(u=>(Array.isArray(u)?u:u.cells).forEach(c=>n.set(c,(n.get(c)||0)+1)));
+  filled.forEach(c=>n.set(c,3));
+  focusCells([...n.keys()],0);
+  void $('board').offsetWidth;   // the old veils are gone before the new ones come: every cell starts its blink on the same beat
+  n.forEach((k,c)=>{const e=cellEls[c];if(e){e.classList.add('hfoc');if(k>=3)e.classList.add('h3');else if(k===2)e.classList.add('h2');}});
+}
 function giveHint(){
   if(!S||S.done||!S.started)return;if(!S.tut)track('hint_use',{...gardenParams(),hint_number:(S.hints|0)+1,seconds:Math.floor(S.time||0)});const {N,K,cells,stone,clue}=S;
   for(let i=0;i<N*N;i++){if(clue[i]>=0)continue;
@@ -3003,7 +3023,7 @@ function giveHint(){
     .replace('この石と隣り合う',many?'その石と隣り合う':`${nm}の石と隣り合う`)
     .replace('このマスには',`${nm}には`);
   S.hints++;apply(group.map(c=>[c,v?1:2]));group.forEach(flash);if(!S.done)Sound.play('hint');
-  if(!S.done)focusCells(hintCells(d.why),0);   // stays lit until the next move
+  if(!S.done)hintLight(d.why,group);   // stays lit until the next move (blinking at first)
   setMsg(msg);}
 // ask before each hint
 const hintAsk=$('hintAsk');

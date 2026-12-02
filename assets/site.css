@@ -139,6 +139,16 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 .cell.toro.focus .to{filter:drop-shadow(0 0 1.5px var(--hl)) drop-shadow(0 0 1px var(--hl))}
 .cell.hint{animation:hint 1.2s ease 2}
 .cell.focus:not(.clue){background:rgba(111,154,74,.28)}
+/* 洞察: one green veil over every cell of the reason, in three depths — h1 a cell one clue covers, h2 a cell where
+   two clues overlap, h3 the cell the hint has filled. All blink together for the first 3 seconds, then stay until the next move. */
+.cell.focus.hfoc:not(.clue),.cell.hint.hfoc{background:transparent;animation:none}   /* the filled cell has no flash of its own */
+.cell.hfoc::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(111,154,74,.16);animation:hb1 .75s ease-in-out 4}
+.cell.hfoc.h2::after{background:rgba(111,154,74,.30);animation-name:hb2}
+.cell.hfoc.h3::after{background:rgba(111,154,74,.46);animation-name:hb3}
+@keyframes hb1{50%{background-color:rgba(111,154,74,.03)}}
+@keyframes hb2{50%{background-color:rgba(111,154,74,.056)}}
+@keyframes hb3{50%{background-color:rgba(111,154,74,.086)}}   /* every depth fades to the same share (3/16) */
+@media (prefers-reduced-motion:reduce){.cell.hfoc::after{animation:none}}
 .cell.focus.lamp:not(.clue){background:rgba(246,206,72,.36)}
 .cell.blk:not(.clue),.cell.blk.focus:not(.clue){background:rgba(111,154,74,.30)}
 /* a 2×2 block: the same tint for all, a frame on its outer sides (et/eb/el/er) */
