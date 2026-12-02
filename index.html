@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-qZbCtrZSkW3wQY7hNPM5YIxLVKLeavgGAtn7cXGS4Rc=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-tlOYPcHM58OrgP8MxhxmeXPSSo5KKOClHZUSuRjgYZw=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -385,8 +385,8 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 .policy a,.about a{color:var(--ink);text-underline-offset:3px}
 .policy em{font-style:normal;font-weight:700;color:var(--ink);margin-right:.6em}
 .docdate{margin-top:14px!important}
-/* 規約等: the contents row under the heading, set apart from the よくある質問 card above it */
-.termsnav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+/* 規約等: the contents row right under the heading */
+.termsnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .termsnav a{font-size:12px;letter-spacing:.06em;line-height:1.4;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:#fff}
 .termsnav a:hover{border-color:var(--ink)}
 #aboutTop{scroll-margin-top:64px}
@@ -564,7 +564,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
 .chalsub em{font-style:normal;font-weight:700;font-size:12px;color:var(--shu);letter-spacing:.02em}
-.chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 2px;text-align:center;align-items:center}
+.chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 0;text-align:center;align-items:center}
 .chalweek .head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:2px}
 .chalweek small{font-size:11px;color:var(--muted)}
 .chalweek .sun small{color:var(--shu)}
@@ -573,10 +573,13 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-.chalweek .dan{appearance:none;border:0;background:none;padding:5px 0;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px;white-space:nowrap}
+/* a row of the matrix: the 段 name and its 7 times, all the same height; the chosen 段 is one band across the row */
+.chalweek .dan,.chalweek b{box-sizing:border-box;height:28px;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+.chalweek .dan{appearance:none;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px 0 0 6px;white-space:nowrap}
 .chalweek .dan.sel{color:var(--ink);background:var(--sand)}
-.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-.02em;line-height:1.2;padding:5px 0;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;border-radius:4px}
+.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .chalweek b.sel{background:var(--sand)}
+.chalweek b.sel.today{border-radius:0 6px 6px 0}
 .chalweek b.none{color:var(--muted);font-weight:400}
 .chalweek b.gave{color:var(--shu);font-size:clamp(8.5px,2.3vw,11px)}
 .chalweek b.best{color:var(--moss)}
@@ -598,7 +601,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 #gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の庭 */
 /* お名前 */
 .chalname{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.chalname:has(form){flex-basis:100%}
+.chalnameedit{margin-top:14px}
 .chalnameline{margin:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
 .chalnameline > span:first-child{color:var(--muted);font-size:12px}
 .chalnameline b{font-weight:700}
@@ -1742,6 +1745,7 @@ button{touch-action:manipulation}
         <div><p class="chaleyebrow" id="chalDate"></p><h2>今日の庭</h2><p class="challead">6つの段に、毎日新しい庭。各段1日1回だけ挑戦できます。</p></div>
         <div class="chalname" id="chalName"></div>
       </div>
+      <div class="chalnameedit" id="chalNameEdit" hidden></div>
       <div class="chaltabs" id="chalTabs" role="group" aria-label="段"></div>
       <div class="chalcard chalsel">
         <p class="chalselname" id="chalSelName"></p>
@@ -1758,7 +1762,7 @@ button{touch-action:manipulation}
         <p class="small">Googleアカウントでログインすると、記録を保存して、ほかの端末やブラウザでも続きから遊べるようになります。</p>
         <button class="gbtn" type="button" id="loginBtn"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Googleでログイン</span></button>
         <p class="small loginmsg" id="loginMsg" role="status" aria-live="polite"></p>
-        <div class="loginacts"><button class="btn" type="button" id="loginOut">ログアウト</button><button class="btn logindel" type="button" id="loginDel">サーバーの記録を削除</button></div>
+        <div class="loginacts"><button class="btn" type="button" id="loginOut">ログアウト</button><button class="btn logindel" type="button" id="loginDel">記録を削除</button></div>
       </div>
       <div class="chalcard" id="shareTop">
         <h3>共有</h3>
@@ -1791,85 +1795,12 @@ button{touch-action:manipulation}
     <div class="adslot" data-ad="sheet"><span class="adlabel">広告</span><div class="adbox"></div></div>
     <section data-tab="terms" id="termsTop">
       <h2>規約等</h2>
+      <nav class="termsnav" aria-label="規約等の目次"><a href="#faqTop">よくある質問</a><a href="#newsTop">お知らせ</a><a href="#aboutTop">このサイトについて</a><a href="#terms">利用規約</a><a href="#policy">プライバシーポリシー</a><a href="#extsend">外部送信について</a></nav>
+      <h3 class="sethead" id="faqTop">よくある質問</h3>
       <ul class="readlinks faqfirst"><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul>
-      <nav class="termsnav" aria-label="規約等の目次"><a href="#newsTop">お知らせ</a><a href="#aboutTop">このサイトについて</a><a href="#terms">利用規約</a><a href="#policy">プライバシーポリシー</a><a href="#extsend">外部送信について</a></nav>
       <h3 class="sethead" id="newsTop">お知らせ</h3>
       <p class="small">利用規約やプライバシーポリシーを変更するときは、変更の内容と、変更が効力を生じる日を、事前にここでお知らせします。</p>
-      <div class="news" id="news">
-      <article class="newsitem">
-        <p class="newsdate">2026年12月2日</p>
-        <h4>利用規約とプライバシーポリシーの改定について</h4>
-        <p class="small">2026年12月3日から、ウェブサイト版で次の2つの機能を始めます。これに伴い、同日に利用規約とプライバシーポリシーを改定します。</p>
-        <ol class="small go">
-          <li>記録の引き継ぎ：Googleアカウントでログインすると、記録をほかの端末やブラウザに引き継げます（ログインは任意です）。</li>
-          <li>今日の庭のみんなの記録：今日の庭で、ほかの方の記録を見られるようにします。</li>
-        </ol>
-        <p class="small"><em>効力発生日</em>2026年12月3日</p>
-        <details class="newsmore"><summary>改定の内容</summary>
-        <p class="small"><b>利用規約</b></p>
-        <p class="small">第3条（利用料金）第1項を、次のとおり改めます。</p>
-        <ol class="small kou"><li>本サービスは無料です。ゲーム内課金はなく、会員登録をしなくても、すべての機能を無料で利用できます。</li></ol>
-        <p class="small">第4条（ゲームの記録と保存）第3項を、次のとおり改めます。</p>
-        <ol class="small kou" start="3"><li>次条の記録の引き継ぎを利用しない場合、別の端末やブラウザには、記録等は引き継がれません。また、運営者は、失われた記録等を復元できません。</li></ol>
-        <p class="small">次の第4条の2および第4条の3を新設します。</p>
-        <h5>第4条の2（記録の引き継ぎ）</h5>
-        <ol class="small kou">
-          <li>ウェブサイト版の本サービスでは、利用者は、Googleアカウントでログインすることにより、記録等のうち次のもの（以下「引き継ぎ記録」といいます。）を運営者のサーバーに保存し、別の端末やブラウザに引き継ぐことができます（以下「記録の引き継ぎ」といいます。）。ログインは任意です。
-            <ol class="go">
-              <li>いつもの庭の記録（庭ごとの最短クリア時間と解いた庭の数）</li>
-              <li>選べるようになった庭の様式</li>
-              <li>今日の庭の記録、その日の挑戦状況およびお名前</li>
-            </ol></li>
-          <li>Googleアカウントの利用には、Google LLC が定める利用規約などが適用されます。</li>
-          <li>利用者は、いつでもログアウトできます。また、「サーバーの記録を削除」を選ぶことで、引き継ぎ記録をサーバーから削除できます。削除した引き継ぎ記録は復元できません。ログアウトや削除をしても、お使いのブラウザに保存された記録等は残ります。</li>
-          <li>運営者は、記録の引き継ぎの提供を終了する場合、または本サービスを終了する場合、第9条に従ってお知らせしたうえで、サーバーの引き継ぎ記録を削除します。</li>
-          <li>運営者は、記録の引き継ぎが常に利用できることや、引き継ぎ記録が失われないことを保証するものではありません。</li>
-        </ol>
-        <h5>第4条の3（今日の庭のみんなの記録）</h5>
-        <ol class="small kou">
-          <li>ウェブサイト版の本サービスの「今日の庭」では、利用者が庭を整えたときの時間（洞察の使用による加算を含みます。）およびお名前（以下「挑戦記録」といいます。）を運営者のサーバーに送信し、「みんなの記録」として、ほかの利用者に公開します。</li>
-          <li>お名前を設定しない場合は、本サービスが自動でつけた名前を表示します。</li>
-          <li>利用者は、不適切な名前や、本名・連絡先など個人を特定できる情報を含む名前を設定してはなりません。</li>
-          <li>運営者は、前項に反する名前、不正な手段によると認められる記録その他運営者が不適切と判断した挑戦記録について、利用者に通知することなく、みんなの記録から除外し、または当該利用者の挑戦記録の掲載を停止することがあります。</li>
-          <li>挑戦記録は、記録した日から60日を経過したのち、運営者のサーバーから削除します。</li>
-        </ol>
-        <p class="small">第5条（禁止事項）に、次の号を加えます：不正な手段により、今日の庭の記録を作成し、または送信する行為</p>
-        <p class="small"><b>プライバシーポリシー</b></p>
-        <p class="small">「1. 取り扱う情報」の「ゲームの利用時」のうち、記録の保存先についての記載を、次のとおり改めます。</p>
-        <p class="small">ゲームの進行状況、記録および設定は、お使いのブラウザの保存領域（ローカルストレージ）に保存されます。次の「記録の引き継ぎの利用時」および「今日の庭の利用時」に記載する場合を除き、運営者のサーバーには送信されません。</p>
-        <p class="small">「1. 取り扱う情報」に、次の2つを加えます。</p>
-        <p class="small"><em>記録の引き継ぎの利用時</em>ウェブサイト版で、Googleアカウントによるログイン（記録の引き継ぎ）を利用した場合、運営者は、次の情報を取得し、運営者のサーバーに保存します。Google にはメールアドレス、氏名およびプロフィール画像の提供を求めず、これらの情報は取得しません。</p>
-        <ol class="small go">
-          <li>Google から受け取るアカウントの識別子を、元に戻せない形に変換した値</li>
-          <li>引き継ぎ記録（いつもの庭の記録、選べるようになった庭の様式、今日の庭の記録・その日の挑戦状況・お名前）と、その保存日時</li>
-        </ol>
-        <p class="small">また、ログイン状態を保つために、ログインの情報を含む Cookie（有効期間30日）をお使いのブラウザに保存します。ログインの手続き中は、不正なログインを防ぐための Cookie（有効期間10分）も保存します。これらの Cookie は、記録の引き継ぎのためだけに使い、利用状況の分析や広告の配信には使いません。</p>
-        <p class="small"><em>今日の庭の利用時</em>ウェブサイト版の「今日の庭」で庭を整えると、次の情報を運営者のサーバーに送信し、保存します。氏名やメールアドレスなどは取得しません。お名前と記録は、「みんなの記録」としてほかの利用者に公開されます。</p>
-        <ol class="small go">
-          <li>挑戦した日、段および庭を整えた時間（洞察の使用による加算を含みます。）</li>
-          <li>お名前（設定した場合）</li>
-          <li>同じ方の記録をまとめるために端末ごとに作るランダムな識別子を、元に戻せない形に変換した値</li>
-          <li>不正な送信を防ぐために、IPアドレスを元に戻せない形に変換した値（その日の送信回数の確認にのみ使います。）</li>
-        </ol>
-        <p class="small">「2. 利用目的」に、次の2つを加えます。</p>
-        <ol class="small go"><li>記録の引き継ぎ（引き継ぎ記録の保存と、別の端末・ブラウザでの利用）を提供するため</li><li>今日の庭の「みんなの記録」を提供し、不正な記録の送信を防ぐため</li></ol>
-        <p class="small">「4. お問い合わせ情報の管理・保存期間」を「4. 取得した情報の管理・保存期間」に改め、次の3項目を加えます。</p>
-        <ol class="small kou">
-          <li>記録の引き継ぎの情報および今日の庭の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
-          <li>記録の引き継ぎの情報は、利用者が「サーバーの記録を削除」を選んだとき、または記録の引き継ぎの提供を終了するときに削除します。</li>
-          <li>今日の庭の記録とお名前は、記録した日から60日を経過したのちに削除します。IPアドレスを変換した値は、2日以内に削除します。</li>
-        </ol>
-        <p class="small">「5. 外部への情報の送信」の Cloudflare Pages の利用目的を「ページの配信と安全な運用、記録の引き継ぎの情報および今日の庭の記録の保存」に改め、次の送信先を加えます。</p>
-        <div class="extlist">
-          <div class="ext"><b>Google ログイン（記録の引き継ぎ）</b>
-            <p class="small"><em>送信先</em>Google LLC</p>
-            <p class="small"><em>送信される主な情報</em>「Googleでログイン」を押したときだけ、Google のログイン画面に移ります。その際、IPアドレスなどの通信情報と、本サービスを示す識別子および戻り先のアドレスが送信されます。</p>
-            <p class="small"><em>利用目的</em>Googleアカウントによるログイン</p>
-            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a></p></div>
-        </div>
-        </details>
-      </article>
-      </div>
+      <div class="news" id="news"><p class="small newsnone">現在、お知らせはありません。</p></div>
       <h3 class="sethead" id="aboutTop">このサイトについて</h3>
       <dl class="about">
         <dt>名称</dt><dd>石庭ぱずる（せきていぱずる）</dd>
@@ -1925,7 +1856,7 @@ button{touch-action:manipulation}
               <li>今日の庭の記録、その日の挑戦状況およびお名前</li>
             </ol></li>
           <li>Googleアカウントの利用には、Google LLC が定める利用規約などが適用されます。</li>
-          <li>利用者は、いつでもログアウトできます。また、「サーバーの記録を削除」を選ぶことで、引き継ぎ記録をサーバーから削除できます。削除した引き継ぎ記録は復元できません。ログアウトや削除をしても、お使いのブラウザに保存された記録等は残ります。</li>
+          <li>利用者は、いつでもログアウトできます。また、「記録を削除」を選ぶことで、引き継ぎ記録をサーバーから削除できます。削除した引き継ぎ記録は復元できません。ログアウトや削除をしても、お使いのブラウザに保存された記録等は残ります。</li>
           <li>運営者は、記録の引き継ぎの提供を終了する場合、または本サービスを終了する場合、第9条に従ってお知らせしたうえで、サーバーの引き継ぎ記録を削除します。</li>
           <li>運営者は、記録の引き継ぎが常に利用できることや、引き継ぎ記録が失われないことを保証するものではありません。</li>
         </ol>
@@ -2039,7 +1970,7 @@ button{touch-action:manipulation}
           <li>お問い合わせに関する情報は、そのお問い合わせへの対応を終えた日から1年以内に削除します。</li>
           <li>お問い合わせの受付・保管には、Google LLC など、米国の事業者が提供するメールやフォームのサービスを利用することがあります。その場合、お問い合わせに関する情報が日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、適切な管理措置を講じます。</li>
           <li>記録の引き継ぎの情報および今日の庭の情報は、米国の事業者である Cloudflare, Inc. が提供するデータベースサービスに保存します。そのため、日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、通信の暗号化などの適切な管理措置を講じます。</li>
-          <li>記録の引き継ぎの情報は、利用者が「サーバーの記録を削除」を選んだとき、または記録の引き継ぎの提供を終了するときに削除します。</li>
+          <li>記録の引き継ぎの情報は、利用者が「記録を削除」を選んだとき、または記録の引き継ぎの提供を終了するときに削除します。</li>
           <li>今日の庭の記録とお名前は、記録した日から60日を経過したのちに削除します。IPアドレスを変換した値は、2日以内に削除します。</li>
         </ol>
 
@@ -4698,7 +4629,7 @@ function chalRender(){
 async function chalNameReset(){const had=!!chalHandle();store.set('sekitei:chalName','');chalNameOpen=false;
   if(had){await chalNameSave(chalUid?chalName(chalUid):'');store.set('sekitei:chalName','');toast('自動の名前に戻しました',2000);}
   chalRender();}
-function chalNameRender(){const box=$('chalName');box.textContent='';
+function chalNameRender(){const box=$('chalName'),ed=$('chalNameEdit');box.textContent='';ed.textContent='';ed.hidden=!chalNameOpen;
   const cur=chalHandle(),auto=chalUid?chalName(chalUid):'自動の名前';
   const line=chalEl('p','chalnameline');line.appendChild(chalEl('span','','お名前：'));line.appendChild(chalEl('b','',cur||auto));
   if(!cur)line.appendChild(chalEl('span','chalauto','（自動）'));
@@ -4721,7 +4652,7 @@ function chalNameRender(){const box=$('chalName');box.textContent='';
     if(!done)toast('名前を送れませんでした。次の記録から反映されます。',3500);
     chalNameOpen=false;chalRender();toast('お名前を保存しました',2000);};
   inp.oninput=()=>{err.textContent='';};
-  box.appendChild(f);}
+  ed.appendChild(f);}   // the form opens under the heading; the お名前 pill stays where it was
 $('chalGo').onclick=()=>{const dan=chalSel,D=DAN[dan],q=chalLocal().r[dan];if(q&&q.done||!chalOpen(dan))return;
   if(!(q&&q.st))track('chal_start',{dan});chalMark(dan,{st:1});toGame();
   const seed=chalSeed(dan);
@@ -4788,7 +4719,7 @@ const Login=(()=>{
     if(running){again=true;return running;}
     running=(async()=>{try{const r=await call('records'),d=merge(local(),r&&r.data);apply(d);
         await call('records',{method:'PUT',body:JSON.stringify({data:d})});
-        say('in','ログイン中です。記録はアカウントにも保存されています。');}
+        say('in','');}
       catch(e){if(e===401){say('out','ログインの期限が切れました。もう一度ログインしてください。');return;}
         say('in','記録をサーバーに保存できませんでした。次に記録が変わったときに、もう一度保存します。');}})();
     try{await running;}finally{running=null;}
@@ -4799,7 +4730,7 @@ const Login=(()=>{
   $('loginOut').onclick=async()=>{try{await call('logout',{method:'POST'});}catch(e){}
     clearTimeout(pushT);say('out','ログアウトしました。この端末の記録は、そのまま残ります。');};
   $('loginDel').onclick=()=>{
-    $('askTitle').textContent='サーバーの記録を削除';phrase($('askText'),'サーバーに保存した記録を削除して、ログアウトしますか？');
+    $('askTitle').textContent='記録を削除';phrase($('askText'),'サーバーに保存した記録を削除して、ログアウトしますか？');
     $('askNote').textContent='この端末に保存されている記録は消えません。削除したサーバーの記録は元に戻せません。';
     $('askYes').textContent='削除する';$('askNo').textContent='やめる';
     askDo=async()=>{try{await call('account',{method:'DELETE'});}catch(e){say('in','削除できませんでした。時間をおいてもう一度お試しください。');return;}

@@ -353,8 +353,8 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 .policy a,.about a{color:var(--ink);text-underline-offset:3px}
 .policy em{font-style:normal;font-weight:700;color:var(--ink);margin-right:.6em}
 .docdate{margin-top:14px!important}
-/* 規約等: the contents row under the heading, set apart from the よくある質問 card above it */
-.termsnav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+/* 規約等: the contents row right under the heading */
+.termsnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .termsnav a{font-size:12px;letter-spacing:.06em;line-height:1.4;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:#fff}
 .termsnav a:hover{border-color:var(--ink)}
 #aboutTop{scroll-margin-top:64px}
@@ -532,7 +532,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
 .chalsub em{font-style:normal;font-weight:700;font-size:12px;color:var(--shu);letter-spacing:.02em}
-.chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 2px;text-align:center;align-items:center}
+.chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 0;text-align:center;align-items:center}
 .chalweek .head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:2px}
 .chalweek small{font-size:11px;color:var(--muted)}
 .chalweek .sun small{color:var(--shu)}
@@ -541,10 +541,13 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-.chalweek .dan{appearance:none;border:0;background:none;padding:5px 0;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px;white-space:nowrap}
+/* a row of the matrix: the 段 name and its 7 times, all the same height; the chosen 段 is one band across the row */
+.chalweek .dan,.chalweek b{box-sizing:border-box;height:28px;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+.chalweek .dan{appearance:none;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px 0 0 6px;white-space:nowrap}
 .chalweek .dan.sel{color:var(--ink);background:var(--sand)}
-.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-.02em;line-height:1.2;padding:5px 0;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;border-radius:4px}
+.chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .chalweek b.sel{background:var(--sand)}
+.chalweek b.sel.today{border-radius:0 6px 6px 0}
 .chalweek b.none{color:var(--muted);font-weight:400}
 .chalweek b.gave{color:var(--shu);font-size:clamp(8.5px,2.3vw,11px)}
 .chalweek b.best{color:var(--moss)}
@@ -566,7 +569,7 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 #gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の庭 */
 /* お名前 */
 .chalname{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.chalname:has(form){flex-basis:100%}
+.chalnameedit{margin-top:14px}
 .chalnameline{margin:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
 .chalnameline > span:first-child{color:var(--muted);font-size:12px}
 .chalnameline b{font-weight:700}
