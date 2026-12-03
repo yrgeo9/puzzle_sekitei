@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-tlOYPcHM58OrgP8MxhxmeXPSSo5KKOClHZUSuRjgYZw=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-nZ9f3hrgJ4/d3eNpf3FRZRx7e0GN/lD4D6Fw5LHEIIc=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -228,6 +228,8 @@ body{word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
 .topbtns{display:flex;gap:8px;align-items:center}
 aside .seg{display:flex;width:100%;box-sizing:border-box;border-bottom:1px solid var(--line)}
 aside .seg button{flex:1;padding:9px 2px;font-size:13px;margin-bottom:-1px;white-space:nowrap;letter-spacing:0}
+.sizeSeg .szl{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.sizeSeg .szl small{font-size:11px;font-weight:500;letter-spacing:0;opacity:.8}
 /* sub-headings inside 庭の種類: quiet labels, no seal mark */
 .sublabel{margin:30px 0 0;font-size:12px;color:var(--muted);letter-spacing:.14em}
 .segnote{margin-top:8px!important}
@@ -1280,7 +1282,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 /* the four buttons share the row by what they hold ([石｜砂紋] and 教えを乞う need more than 休憩), and none is
    ever narrower than its own words; on narrow phones the type steps down with the screen */
 .tools,.stage .tools{grid-template-columns:minmax(min-content,1.35fr) minmax(min-content,1fr) minmax(min-content,.85fr) minmax(min-content,.85fr) minmax(min-content,.85fr)}
-.tools:has(#resetBtn[hidden]),.stage .tools:has(#resetBtn[hidden]){grid-template-columns:minmax(min-content,1.35fr) minmax(min-content,1fr) minmax(min-content,.85fr) minmax(min-content,.85fr)}
+.tools:has(#resetBtn[hidden]),.stage .tools:has(#resetBtn[hidden]),.tools:has(#pauseBtn[hidden]),.stage .tools:has(#pauseBtn[hidden]){grid-template-columns:minmax(min-content,1.35fr) minmax(min-content,1fr) minmax(min-content,.85fr) minmax(min-content,.85fr)}
 /* 均す: the one button that clears the board, set apart in red */
 .tools .btn.danger{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 70%,var(--line))}
 .tools .btn.danger small{color:color-mix(in srgb,var(--shu) 50%,var(--muted));opacity:.85}
@@ -1372,7 +1374,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 #sameBtn,#nextBtn{white-space:normal;line-height:1.35;padding:8px 6px}   /* a long style name (with 灯籠あり) may take two lines */
 
 
-/* the first 十間 garden: two stones in every row and column */
+/* the first 石20 garden: two stones in every row and column */
 .tenfig{display:flex;justify-content:center;margin:2px 0}
 .mini.tenmini{grid-template-columns:repeat(10,13px);border-width:2px}
 .tenrule{margin:2px 0 0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.6;text-align:center;color:var(--ink)}
@@ -1382,7 +1384,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (max-width:820px){.tenrule{font-size:14px}.mini.tenmini{grid-template-columns:repeat(10,12px)}}
 .torofig .mini.toro{grid-template-columns:repeat(4,30px)}
 
-/* the first screen: a 六間 garden solved one move at a time */
+/* the first screen: a 石6つ garden solved one move at a time */
 #gateBoard .gb-cell{fill:var(--sand);stroke:color-mix(in srgb,var(--curb-dk) 55%,transparent);stroke-width:.6}
 #gateBoard .gb-frame{fill:none;stroke:var(--curb);stroke-width:3}
 #gateBoard .gb-lit{fill:var(--hl);opacity:0;transition:opacity .35s}
@@ -1489,7 +1491,7 @@ button{touch-action:manipulation}
       <span class="seal" aria-hidden="true">石</span>
       <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
-    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn">いつもの庭</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
+    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn">いつもの庭</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
 <dialog class="intro pick" id="pick" aria-labelledby="pickTitle">
   <button type="button" class="close intro-x" id="pickX" aria-label="閉じる">×</button>
@@ -1498,9 +1500,9 @@ button{touch-action:manipulation}
     <div>
       <p class="sublabel">広さ・石の数</p>
       <div class="seg sizeSeg" role="group" aria-label="広さ・石の数">
-        <button data-size="6" aria-pressed="false">六間（石6）</button>
-        <button data-size="8" aria-pressed="true">八間（石8）</button>
-        <button data-size="10" aria-pressed="false">十間（石20）</button>
+        <button data-size="6" aria-pressed="false"><span class="szl">石6つ<small>三十六坪</small></span></button>
+        <button data-size="8" aria-pressed="true"><span class="szl">石8つ<small>六十四坪</small></span></button>
+        <button data-size="10" aria-pressed="false"><span class="szl">石20<small>百坪</small></span></button>
       </div>
       <p class="small segnote" data-note="size"></p>
       <p class="sublabel">追加の決まりごと</p>
@@ -1594,9 +1596,9 @@ button{touch-action:manipulation}
         </li>
 
       </ol>
-      <!-- 遊び方から外した決まりごと（十間の石2個・灯籠）。別ページで再掲載するときのために残しています。<template> の中は画面に出ません（灯籠の最初のカードは、ここの図を使います）。 -->
+      <!-- 遊び方から外した決まりごと（石20の石2個・灯籠）。別ページで再掲載するときのために残しています。<template> の中は画面に出ません（灯籠の最初のカードは、ここの図を使います）。 -->
       <template id="laterRules">
-      <p class="tennote">（十間の庭では、石を2個ずつ置きます。）</p>
+      <p class="tennote">（石20の庭では、石を2個ずつ置きます。）</p>
       <div class="addrule">
         <p class="addlabel">追加の決まりごと（灯籠ありの庭）</p>
         <ol class="intro-rules">
@@ -1632,14 +1634,14 @@ button{touch-action:manipulation}
       </div>
       <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
     </section>
-    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="features/"><b>石庭ぱずるの特長</b><span>静かに没頭できる、推理だけで解けるなど、石庭ぱずるが届けたい楽しさです。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>六間の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
+    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="features/"><b>石庭ぱずるの特長</b><span>静かに没頭できる、推理だけで解けるなど、石庭ぱずるが届けたい楽しさです。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
     <section data-tab="tips" id="tipsTop" class="tipsnav">
       <h2>解き方のコツ</h2>
-      <ul class="readlinks exfirst"><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>六間の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li></ul><ol class="tipnav" id="tipNav" aria-label="解き方のコツの目次"></ol>
+      <ul class="readlinks exfirst"><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li></ul><ol class="tipnav" id="tipNav" aria-label="解き方のコツの目次"></ol>
     </section>
-    <section data-tab="tips" id="tipNormal" data-tip="六間・八間">
-      <h2>解き方のコツ（六間・八間）</h2>
-      <p class="small">「普通」の六間・八間の庭は、ここにあるコツだけで最後まで解けます。どれも、<b>1つの苔か、1つの行（列）だけ</b>を見て決まる形です。</p>
+    <section data-tab="tips" id="tipNormal" data-tip="石6つ・石8つ">
+      <h2>解き方のコツ（石6つ・石8つ）</h2>
+      <p class="small">「普通」の石6つ・石8つの庭は、ここにあるコツだけで最後まで解けます。どれも、<b>1つの苔か、1つの行（列）だけ</b>を見て決まる形です。</p>
       <div class="pats">
         <h3 class="patgroup">苔</h3>
         <p class="small">苔の数字と、そのまわりの8マスから決まる形です。</p>
@@ -1648,12 +1650,12 @@ button{touch-action:manipulation}
         <div class="patrow"><h4 class="pattitle">苔の「2」で片側の3マスが使えないなら、向かいの真ん中は空き</h4><p class="patsub">例1　盤の端</p><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:2;--c:3"><div class="patcols"><span>5</span><span>4</span><span>3</span></div><div class="pat"><i class="h"></i><i class="m h">2</i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div><div class="patrows"><span>一</span><span>二</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:2;--c:3"><div class="patcols"><span>5</span><span>4</span><span>3</span></div><div class="pat"><i></i><i class="m">2</i><i></i><i></i><i class="k c"></i><i></i></div><div class="patrows"><span>一</span><span>二</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">一の行は盤の端なので、苔のまわりは5マスだけ。4二はほかの4マスすべてと隣り合うので、4二に石を置くと2つ目が置けない。<b>4二は空き</b>。</p><p class="patsub">例2　揃った行</p><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:3"><div class="patcols"><span>5</span><span>4</span><span>3</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="k"></i><i class="h"></i><i class="m h">2</i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:3"><div class="patcols"><span>5</span><span>4</span><span>3</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i class="m">2</i><i></i><i></i><i class="k c"></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">二の行はもう石が揃っていて、苔の上の3マスは使えない。残りは例1と同じ5マスの形になるので、<b>4四は空き</b>。</p><p class="small">使えるマスが「横の2マス＋向かいの3マス」だけになると、向かいの真ん中はほかの4マスすべてと隣り合う。そこに石を置くと2つ目が置けないので、空きになる。</p></div>
       </div>
       <div class="tipsep" aria-hidden="true"></div>
-      <button class="btn tutgo" type="button" data-tutnormal>「六間・八間」のコツを学ぶ</button>
+      <button class="btn tutgo" type="button" data-tutnormal>「石6つ・石8つ」のコツを学ぶ</button>
       <div class="adslot" data-ad="tips"><span class="adlabel">広告</span><div class="adbox"></div></div>
     </section>
-    <section data-tab="tips" id="tipTen" data-tip="十間">
-      <h2>解き方のコツ（十間）</h2>
-      <p class="small">「普通」の十間の庭は、ここにあるコツだけで最後まで解けます。十間では、どの行・列にも<b>石を2個</b>置きます。どれも、<b>1つの苔か、1つの行（列）だけ</b>を見て決まる形です。</p>
+    <section data-tab="tips" id="tipTen" data-tip="石20">
+      <h2>解き方のコツ（石20）</h2>
+      <p class="small">「普通」の石20の庭は、ここにあるコツだけで最後まで解けます。石20では、どの行・列にも<b>石を2個</b>置きます。どれも、<b>1つの苔か、1つの行（列）だけ</b>を見て決まる形です。</p>
       <div class="pats">
         <h3 class="patgroup">苔</h3>
         <p class="small">苔の数字と、そのまわりの8マスから決まる形です。</p>
@@ -1671,13 +1673,13 @@ button{touch-action:manipulation}
         <div class="patrow"><h4 class="pattitle">候補が3マス続きなら、両端に石</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:1;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><div class="patrows"><span>三</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:1;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="s c"></i><i class="k c"></i><i class="s c"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><div class="patrows"><span>三</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">隣り合わずに石2つが入るのは、<b>両端（8三・6三）だけ</b>。</p></div>
       </div>
       <div class="tipsep" aria-hidden="true"></div>
-      <button class="btn tutgo" type="button" data-tutnormal10>「十間」のコツを学ぶ</button>
+      <button class="btn tutgo" type="button" data-tutnormal10>「石20」のコツを学ぶ</button>
       <div class="adslot" data-ad="tips"><span class="adlabel">広告</span><div class="adbox"></div></div>
     </section>
     <section data-tab="tips" id="tipToro" data-tip="灯籠あり">
       <h2>解き方のコツ（灯籠あり）</h2>
       <p class="small">「灯籠あり」の庭で使う考え方です。灯籠の光は上・下・左・右へまっすぐ伸び、苔・ほかの灯籠・盤の端で止まります。この光の中のマスを「照らすマス」と呼びます。灯籠を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、照らすマスが光ります。</p>
-      <p class="small" style="margin-top:8px">ここにあるのは、<b>1つの灯籠だけ</b>を見て決まる形です。灯籠ありの「普通」の庭は、「六間・八間」か「十間」のコツと、ここのコツで解けます。灯籠とほかの手がかりを組み合わせる形は、「六間・八間（難しい）」と「十間（難しい）」の「灯籠と行（列）」にあります。</p>
+      <p class="small" style="margin-top:8px">ここにあるのは、<b>1つの灯籠だけ</b>を見て決まる形です。灯籠ありの「普通」の庭は、「石6つ・石8つ」か「石20」のコツと、ここのコツで解けます。灯籠とほかの手がかりを組み合わせる形は、「石6つ・石8つ（難しい）」と「石20（難しい）」の「灯籠と行（列）」にあります。</p>
       <div class="pats">
         <div class="patrow"><h4 class="pattitle">灯籠「0」は、照らすマスがすべて空き</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw patt" style="--r:5;--c:5"><div class="patcols"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="l h"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">0</text></g></svg></i><i class="m">1</i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw patt" style="--r:5;--c:5"><div class="patcols"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i class="k c"></i><i></i><i></i><i class="k c"></i><i class="k c"></i><i class="l"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">0</text></g></svg></i><i class="m">1</i><i></i><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i class="k c"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">光は苔・灯籠・盤の端で止まる（苔の先の1三は照らさない）。照らすマスは<b>すべて空き</b>。</p></div>
         <div class="patrow"><h4 class="pattitle">照らすマスの数＝灯籠の数なら、全部石</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw patt" style="--r:5;--c:5"><div class="patcols"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i class="m">2</i><i class="l h"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">2</text></g></svg></i><i class="m">2</i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw patt" style="--r:5;--c:5"><div class="patcols"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i><i class="s c"></i><i></i><i></i><i></i><i class="m">2</i><i class="l"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">2</text></g></svg></i><i class="m">2</i><i></i><i></i><i></i><i class="s c"></i><i></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">4方向とも苔で止まり、照らすのは3二・3四だけ。<b>どちらも石</b>。</p></div>
@@ -1688,9 +1690,9 @@ button{touch-action:manipulation}
       <button class="btn tutgo" type="button" data-tuttoro>「灯籠あり」を学ぶ</button>
       <div class="adslot" data-ad="tips"><span class="adlabel">広告</span><div class="adbox"></div></div>
     </section>
-    <section data-tab="tips" id="tipHard" data-tip="六間・八間（難しい）">
-      <h2>解き方のコツ（六間・八間・難しい）</h2>
-      <p class="small">六間・八間の「難しい」の庭で使う形です。1つの行・列・苔だけでは次の一手が決まらないとき、<b>2つの手がかりの置き方の組み合わせを全部考え、どの組み合わせでも同じになるマスを確定</b>します。組み合わせる手がかりの種類ごとに並べています。</p>
+    <section data-tab="tips" id="tipHard" data-tip="石6つ・石8つ（難しい）">
+      <h2>解き方のコツ（石6つ・石8つ・難しい）</h2>
+      <p class="small">石6つ・石8つの「難しい」の庭で使う形です。1つの行・列・苔だけでは次の一手が決まらないとき、<b>2つの手がかりの置き方の組み合わせを全部考え、どの組み合わせでも同じになるマスを確定</b>します。組み合わせる手がかりの種類ごとに並べています。</p>
       <div class="pats">
         <h3 class="patgroup">行（列）と行（列）</h3>
         <p class="small">隣り合う2つの行（列）を組み合わせる形です。</p>
@@ -1698,7 +1700,7 @@ button{touch-action:manipulation}
         <div class="patrow"><h4 class="pattitle">どの2×2にも、石は1つまで</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:2;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="blkf et el"></i><i class="blkf et er"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="blkf eb el"></i><i class="blkf eb er"></i><i class="k"></i><i class="h"></i></div><div class="patrows"><span>三</span><span>四</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:2;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k c"></i><i class="k c"></i><i class="k"></i><i class="s c"></i></div><div class="patrows"><span>三</span><span>四</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">三の行の残り1つの石は4三か3三で、どちらも枠の2×2の中。2×2の4マスはお互いに隣り合うので<b>石は1つまで</b>。だから四の行の残り1つの石は、枠の外の<b>1四</b>。</p><p class="small">苔のまわりや隣り合う2行・2列を2×2に区切ると、入る石の上限が数えられる。</p></div>
         <h3 class="patgroup">行（列）と苔</h3>
         <p class="small">片方の石が必ずもう片方の中に入るなら、もう片方の残りの石はそのぶん減り、0になればほかの候補は空きになります。</p>
-        <div class="patrow"><h4 class="pattitle">石がどちらかに入る2マスが同じ行（列）にあれば、その行（列）のほかのマスは空き</h4><p class="small">六間・八間では、1つの行に石は1つだけ。だから<b>「この行の石は、このマスかあのマスのどちらか」と分かれば、その行のほかのマスには石が入らない</b>。列でも同じ。2マスのどちらに入るかまで分からなくても、ほかのマスは空きと決められる。</p><p class="patsub">例1　苔「1」の候補が同じ行に2マス</p><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k h"></i><i class="k h"></i><i></i><i></i><i></i><i></i><i class="m h">1</i><i class="k h"></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="k h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div><div class="patrows"><span>四</span><span>五</span><span>六</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i class="m">1</i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k c"></i><i class="k c"></i><i class="k c"></i></div><div class="patrows"><span>四</span><span>五</span><span>六</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">6五の苔「1」のまわりで石を置けるのは6六と5六だけ。どちらも六の行なので、<b>六の行の石は6六か5六</b>。六の行のほかの<b>3六・2六・1六は空き</b>。</p><p class="patsub">例2　辺の苔「2」</p><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:6;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i class="h"></i><i class="m h">2</i><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i class="k"></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:6;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k c"></i><i></i><i class="m">2</i><i></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i></i><i class="k"></i><i></i><i class="k c"></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">4二はほかの4マスすべてと隣り合うので空き（苔の「2」で片側の3マスが使えない形）。残る候補は、5の列の5一・5二と、3の列の3一・3二。</p><p class="small"><b>列で見ると</b>：同じ列の2マスは隣り合うので、石は1つまで。「2」なので<b>5の列から1つ、3の列から1つ</b>入る。5の列の石は5一か5二なので、<b>5三〜5六は空き</b>。3の列も同じで、<b>3三〜3六は空き</b>。</p><p class="small"><b>行で見ると</b>：5一と3一、5二と3二はそれぞれ同じ行なので、2つ同時には入らない。「2」なので<b>一の行から1つ、二の行から1つ</b>入る。一の行の石は5一か3一なので、<b>6一・2一・1一は空き</b>。二の行も同じで、<b>6二・2二・1二は空き</b>。</p><p class="small">苔と2つの行（列）をまとめて見るので、「難しい」の中では少し手数の多い形。辺の苔「2」でよく出るので、形ごと覚えておくと便利。</p><p class="small">苔の候補を、行ごと・列ごとに分けて数えてみると見つかりやすい。</p></div>
+        <div class="patrow"><h4 class="pattitle">石がどちらかに入る2マスが同じ行（列）にあれば、その行（列）のほかのマスは空き</h4><p class="small">石6つ・石8つでは、1つの行に石は1つだけ。だから<b>「この行の石は、このマスかあのマスのどちらか」と分かれば、その行のほかのマスには石が入らない</b>。列でも同じ。2マスのどちらに入るかまで分からなくても、ほかのマスは空きと決められる。</p><p class="patsub">例1　苔「1」の候補が同じ行に2マス</p><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k h"></i><i class="k h"></i><i></i><i></i><i></i><i></i><i class="m h">1</i><i class="k h"></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="k h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div><div class="patrows"><span>四</span><span>五</span><span>六</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i class="m">1</i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k c"></i><i class="k c"></i><i class="k c"></i></div><div class="patrows"><span>四</span><span>五</span><span>六</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">6五の苔「1」のまわりで石を置けるのは6六と5六だけ。どちらも六の行なので、<b>六の行の石は6六か5六</b>。六の行のほかの<b>3六・2六・1六は空き</b>。</p><p class="patsub">例2　辺の苔「2」</p><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:6;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i class="h"></i><i class="m h">2</i><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i class="k"></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:6;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k c"></i><i></i><i class="m">2</i><i></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i></i><i class="k"></i><i></i><i class="k c"></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">4二はほかの4マスすべてと隣り合うので空き（苔の「2」で片側の3マスが使えない形）。残る候補は、5の列の5一・5二と、3の列の3一・3二。</p><p class="small"><b>列で見ると</b>：同じ列の2マスは隣り合うので、石は1つまで。「2」なので<b>5の列から1つ、3の列から1つ</b>入る。5の列の石は5一か5二なので、<b>5三〜5六は空き</b>。3の列も同じで、<b>3三〜3六は空き</b>。</p><p class="small"><b>行で見ると</b>：5一と3一、5二と3二はそれぞれ同じ行なので、2つ同時には入らない。「2」なので<b>一の行から1つ、二の行から1つ</b>入る。一の行の石は5一か3一なので、<b>6一・2一・1一は空き</b>。二の行も同じで、<b>6二・2二・1二は空き</b>。</p><p class="small">苔と2つの行（列）をまとめて見るので、「難しい」の中では少し手数の多い形。辺の苔「2」でよく出るので、形ごと覚えておくと便利。</p><p class="small">苔の候補を、行ごと・列ごとに分けて数えてみると見つかりやすい。</p></div>
         <div class="patrow"><h4 class="pattitle">行の候補が苔のまわりに収まれば、苔の残りは空き</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i class="m h">1</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k c"></i><i class="m">1</i><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">一の行の候補は6一か5一で、どちらも5二の苔「1」のまわり。「1」は一の行の石で埋まるので、<b>6二・4二・6三・5三・4三は空き</b>。</p></div>
         <div class="patrow"><h4 class="pattitle">はみ出した候補が互いに隣り合えば、行に必ず1つ入る</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i class="k"></i><i class="m h">2</i><i class="blkf et el er"></i><i></i><i></i><i></i><i class="k"></i><i class="blkf et eb el"></i><i class="blkf eb er"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:6"><div class="patcols"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k c"></i><i></i><i></i><i></i><i class="k c"></i><i class="k c"></i><i></i><i class="k"></i><i class="m">2</i><i></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">4二の苔「2」の候補は、一の行の5一・4一・3一と、はみ出した3二・4三・3三（枠）の3行・3列。枠の3マスは互いに隣り合うので、石は1つまで。もう1つは必ず一の行に入るので、<b>6一・2一・1一は空き</b>。</p></div>
         <div class="patrow"><h4 class="pattitle">角の苔「1」は、横2・縦1と横1・縦2離れたマスが空き</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:3"><div class="patcols"><span>6</span><span>5</span><span>4</span></div><div class="pat"><i class="m h">1</i><i class="h"></i><i></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:3"><div class="patcols"><span>6</span><span>5</span><span>4</span></div><div class="pat"><i class="m">1</i><i></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">4二に石があると、苔の石は6二しか残らず、二の行に石が2つ並ぶ（5三も同じく5の列で並ぶ）。苔から横に2つ・縦に1つ（または横に1つ・縦に2つ）離れた<b>2マスは空き</b>。</p></div>
@@ -1711,12 +1713,12 @@ button{touch-action:manipulation}
         <div class="patrow"><h4 class="pattitle">行・列の石が1つの庭で「2」なら、光の外は空き</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw patt" style="--r:5;--c:5"><div class="patcols"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i class="m">1</i><i class="l h"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">2</text></g></svg></i><i class="h"></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw patt" style="--r:5;--c:5"><div class="patcols"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i class="k c"></i><i class="m">1</i><i class="l"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">2</text></g></svg></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">石は行に1つ・列に1つ。「2」なら<b>どちらも光の中</b>なので、5三・3一は空き。</p></div>
       </div>
       <div class="tipsep" aria-hidden="true"></div>
-      <button class="btn tutgo" type="button" data-tutadv>「六間・八間（難しい）」のコツを実践</button>
+      <button class="btn tutgo" type="button" data-tutadv>「石6つ・石8つ（難しい）」のコツを実践</button>
       <div class="adslot" data-ad="tips"><span class="adlabel">広告</span><div class="adbox"></div></div>
     </section>
-    <section data-tab="tips" id="tipHard10" data-tip="十間（難しい）">
-      <h2>解き方のコツ（十間・難しい）</h2>
-      <p class="small">十間の「難しい」の庭で使う形です。1つの行・列・苔だけでは次の一手が決まらないとき、<b>2つの手がかりの置き方の組み合わせを全部考え、どの組み合わせでも同じになるマスを確定</b>します。組み合わせる手がかりの種類ごとに並べています。十間では行・列に石が2つずつ入るので、<b>行の候補の並び方</b>からも、隣の行や苔のまわりが決まります。</p>
+    <section data-tab="tips" id="tipHard10" data-tip="石20（難しい）">
+      <h2>解き方のコツ（石20・難しい）</h2>
+      <p class="small">石20の「難しい」の庭で使う形です。1つの行・列・苔だけでは次の一手が決まらないとき、<b>2つの手がかりの置き方の組み合わせを全部考え、どの組み合わせでも同じになるマスを確定</b>します。組み合わせる手がかりの種類ごとに並べています。石20では行・列に石が2つずつ入るので、<b>行の候補の並び方</b>からも、隣の行や苔のまわりが決まります。</p>
       <div class="pats">
         <h3 class="patgroup">行（列）と行（列）</h3>
         <p class="small">隣り合う2つの行（列）を組み合わせる形です。</p>
@@ -1737,7 +1739,7 @@ button{touch-action:manipulation}
         <div class="patrow"><h4 class="pattitle">横の光が行の端から端まで届くなら、縦の光が空きになることがある</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw patt" style="--r:5;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="l h"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">2</text></g></svg></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw patt" style="--r:5;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">2</text></g></svg></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m">1</i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">行の石は必ず光の中にあり、横の光だけで2つ数える。灯籠の数が「2」なら、<b>縦の光は空き</b>（「3」なら縦の光に1つ入る）。</p></div>
       </div>
       <div class="tipsep" aria-hidden="true"></div>
-      <button class="btn tutgo" type="button" data-tutadv10>「十間（難しい）」のコツを実践</button>
+      <button class="btn tutgo" type="button" data-tutadv10>「石20（難しい）」のコツを実践</button>
       <div class="adslot" data-ad="tips"><span class="adlabel">広告</span><div class="adbox"></div></div>
     </section>
     <section data-tab="chal" id="chalTop">
@@ -1800,15 +1802,86 @@ button{touch-action:manipulation}
       <ul class="readlinks faqfirst"><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul>
       <h3 class="sethead" id="newsTop">お知らせ</h3>
       <p class="small">利用規約やプライバシーポリシーを変更するときは、変更の内容と、変更が効力を生じる日を、事前にここでお知らせします。</p>
-      <div class="news" id="news"><p class="small newsnone">現在、お知らせはありません。</p></div>
+      <div class="news" id="news">
+      <article class="newsitem">
+        <p class="newsdate">2026年12月3日</p>
+        <h4>利用規約とプライバシーポリシーの改定について</h4>
+        <p class="small">2026年12月4日に、利用規約とプライバシーポリシーを改定します。<br>記録の保存、取得する情報および利用目的を、機能ごとではなく、本サービス全体としてまとめて定める書き方に改めます。</p>
+        <p class="small"><em>効力発生日</em>2026年12月4日</p>
+        <details class="newsmore"><summary>改定の内容</summary>
+        <p class="small"><b>利用規約</b></p>
+        <p class="small">第2条（適用）に、次の第4項を加えます。</p>
+        <ol class="small kou" start="4">
+          <li>運営者が本サービス上で個別の機能について示す利用条件（以下「個別規定」といいます。）は、本規約の一部を構成します。本規約と個別規定の内容が異なる場合は、個別規定が優先します。</li>
+        </ol>
+        <p class="small">第4条（ゲームの記録と保存）、第4条の2（記録の引き継ぎ）および第4条の3（今日の庭のみんなの記録）を、次のとおり改めます。</p>
+        <h5>第4条（記録等の保存）</h5>
+        <ol class="small kou">
+          <li>ゲームの進行状況、記録、設定その他本サービスの利用に伴って生じる情報（以下「記録等」といいます。）は、原則として、利用者がお使いのブラウザに保存されます。</li>
+          <li>利用者がログインして利用する機能や、ほかの利用者と記録を比べる機能など、本サービスの一部の機能を利用した場合、運営者は、その機能の提供に必要な範囲で、記録等を運営者のサーバーに保存します。</li>
+          <li>ブラウザのデータを消去すると、ブラウザに保存された記録等も削除されます。運営者のサーバーに保存されていない記録等は、別の端末やブラウザには引き継がれず、運営者は、失われた記録等を復元できません。</li>
+          <li>運営者は、サーバーに保存した記録等を、その機能に必要な期間が経過したとき、またはその機能の提供を終了するときに削除します。</li>
+          <li>運営者は、記録等が失われないことや、記録等を保存する機能が常に利用できることを保証するものではありません。</li>
+        </ol>
+        <h5>第4条の2（外部サービスによるログイン）</h5>
+        <ol class="small kou">
+          <li>利用者は、運営者が定める外部サービスのアカウント（Googleアカウントなど）を使って、本サービスにログインできます。ログインは任意です。</li>
+          <li>外部サービスのアカウントの利用には、その外部サービスの提供者が定める利用規約などが適用されます。</li>
+          <li>利用者は、いつでもログアウトできます。また、本サービスで定める方法により、サーバーに保存された自分の記録等を削除できます。削除した記録等は復元できません。</li>
+        </ol>
+        <h5>第4条の3（ほかの利用者に公開される情報）</h5>
+        <ol class="small kou">
+          <li>本サービスの一部の機能では、利用者が設定した名前、記録その他の情報（以下「公開情報」といいます。）を、ほかの利用者に公開します。公開される情報は、それぞれの機能の画面で示します。</li>
+          <li>利用者が名前を設定しない場合は、本サービスが自動でつけた名前を表示することがあります。</li>
+          <li>利用者は、不適切な名前や、本名・連絡先など個人を特定できる情報を含む名前を設定してはなりません。</li>
+          <li>運営者は、前項に反する名前、不正な手段によると認められる記録その他運営者が不適切と判断した公開情報について、利用者に通知することなく、公開を取りやめ、または当該利用者の公開情報の掲載を停止することがあります。</li>
+        </ol>
+        <p class="small">第5条（禁止事項）第7号を「不正な手段により、本サービスの記録を作成し、または送信する行為」に改めます。</p>
+        <p class="small"><b>プライバシーポリシー</b></p>
+        <p class="small">「1. 取り扱う情報」から「4. 取得した情報の管理・保存期間」までを、次のとおり改めます。</p>
+        <h5>1. 取得する情報</h5>
+        <p class="small">運営者は、本サービスの提供にあたり、次の情報を取得することがあります。</p>
+        <ol class="small go">
+          <li>利用者が入力または送信する情報：お問い合わせの際にご記入いただくお名前・メールアドレス・お問い合わせ内容、本サービスで設定する名前（表示名）など</li>
+          <li>本サービスの利用に伴って生じる情報：ゲームの進行状況・記録・設定、操作の日時、利用状況に関する情報など</li>
+          <li>端末や通信に関する情報：IPアドレス、ブラウザや端末の種類、Cookie などの識別子、アクセスの日時など</li>
+          <li>外部サービスとの連携によって受け取る情報：外部サービスのアカウントでログインした場合の、アカウントを識別するための情報など（受け取る情報は、連携の際に外部サービスの画面で示される範囲に限ります）</li>
+        </ol>
+        <p class="small">ゲームを遊ぶために、氏名やメールアドレスを入力する必要はありません。運営者は、IPアドレスやアカウントの識別子などを保存するときは、必要に応じて、元に戻せない形に変換してから保存します。<br>ゲームの進行状況、記録および設定は、原則としてお使いのブラウザの保存領域（ローカルストレージ）に保存されます。利用者がログインして利用する機能や、ほかの利用者と記録を比べる機能などを利用した場合は、その機能に必要な範囲で運営者のサーバーにも保存します。また、ログイン状態を保つためなどに、Cookie をお使いのブラウザに保存することがあります。</p>
+        <p class="small">未成年の方がお問い合わせをする際は、保護者の同意を得たうえでお送りください。</p>
+        <h5>2. 利用目的</h5>
+        <p class="small">運営者は、取得した情報を次の目的で利用します。</p>
+        <ol class="small go">
+          <li>本サービスを提供・維持するため（記録の保存・引き継ぎや、ほかの利用者と記録を比べる機能の提供を含みます）</li>
+          <li>本サービスの内容や使いやすさを改善し、新しい機能を開発するため</li>
+          <li>本サービスの利用状況を把握し、分析するため</li>
+          <li>不正な利用や不正アクセスを防ぎ、本サービスを安全に提供するため（不正な記録の確認を含みます）</li>
+          <li>お問い合わせに回答し、対応に必要な連絡をするため</li>
+          <li>利用規約に違反する行為に対応するため</li>
+          <li>広告を配信し、その効果を測定するため</li>
+        </ol>
+        <p class="small">運営者は、利用目的を変更する場合、変更前の利用目的と関連性があると合理的に認められる範囲で行い、変更後の利用目的を本サービス上で公表します。</p>
+        <h5>3. 第三者への提供</h5>
+        <p class="small">運営者は、法令で認められる場合を除き、あらかじめご本人の同意を得ずに、取得した個人データを第三者に提供することはありません。<br>なお、本サービスの機能としてほかの利用者に公開される情報（利用者が設定した名前と記録など）は、利用者がその機能を利用することにより、ほかの利用者に表示されます。</p>
+        <h5>4. 取得した情報の管理・保存期間</h5>
+        <ol class="small kou">
+          <li>運営者は、取得した情報を、利用目的の達成に必要な期間に限って保存し、不要になったときは遅滞なく削除します。お問い合わせに関する情報は、そのお問い合わせへの対応を終えた日から1年以内に削除します。</li>
+          <li>運営者は、取得した情報を閲覧できる人を運営者に限定し、管理用のアカウントへの二段階認証の設定、通信の暗号化などの適切な安全管理措置を講じます。</li>
+          <li>本サービスでは、Cloudflare, Inc.、Google LLC など、米国の事業者が提供するクラウドサービス（データベース、メール、フォームなど）を利用しており、取得した情報が米国などの日本国外のサーバーに保存されることがあります。運営者は、保存先の国の個人情報保護制度を把握したうえで、適切な安全管理措置を講じます。</li>
+        </ol>
+        <p class="small">「5. 外部への情報の送信」のうち、Cloudflare Pages の利用目的を「ページの配信と安全な運用、本サービスで取得した情報の保存」に、「Google ログイン（記録の引き継ぎ）」の題名を「Google ログイン」に改めます。</p>
+        <p class="small">「9. 本ポリシーの変更」に、利用目的の変更など重要な変更をするときは本サービス上でお知らせする旨を加えます。</p>
+        </details>
+      </article>
+      </div>
       <h3 class="sethead" id="aboutTop">このサイトについて</h3>
       <dl class="about">
         <dt>名称</dt><dd>石庭ぱずる（せきていぱずる）</dd>
-        <dt>ゲーム内容</dt><dd>苔に書かれた数字を手がかりに、石を置いていく和風ロジックパズルです。</dd>
-        <dt>利用料金</dt><dd>無料です。ゲーム内課金はなく、会員登録をしなくてもすべての機能を利用できます。通信料は利用者の負担となります。</dd>
-        <dt>記録の引き継ぎ</dt><dd>ウェブサイト版では、Googleアカウントでログインすると、記録をほかの端末やブラウザに引き継げます。ログインは任意で、しなくてもすべての機能を利用できます。</dd>
-        <dt>動作環境</dt><dd>スマートフォン・パソコンに対応しています。Chrome、Safari、Edge、Firefox の各最新版で、JavaScript を有効にしてご利用ください。</dd>
-        <dt>広告</dt><dd>本サービスでは、Google AdSense による広告の掲載を予定しています。現在、広告は表示していません。掲載を開始した際は、広告枠に「広告」と明記します。商品やサービスを広告として紹介する場合も、そのことが分かるように表示します。</dd>
+        <dt>ゲーム内容</dt><dd>手がかりをもとに石を置いて枯山水（石庭）を完成させる和風ロジックパズル</dd>
+        <dt>利用料金</dt><dd>無料・課金なし。※通信料は利用者の負担となります。</dd>
+        <dt>会員登録・ログイン</dt><dd>会員登録・ログインしなくても、記録の引き継ぎを除くすべての機能をご利用いただけます。<br>Googleアカウントでログインすると、記録をほかの端末やブラウザに引き継げます。</dd>
+        <dt>動作環境</dt><dd>各種スマートフォン・タブレット・パソコンに対応<br>※ブラウザ（Chrome、Safari、Edge、Firefoxなど）は最新版をご利用ください。<br>※JavaScript を有効にしてご利用ください。</dd>
+        <dt>広告</dt><dd>本サービスでは、Google AdSense による広告の掲載を予定しています。現在、広告は表示していません。掲載を開始した際は、広告枠に「広告」と明記します。商品やサービスを広告として紹介する場合も、その旨を明示します。</dd>
         <dt>特定商取引法</dt><dd>現在、商品の販売や有料サービスの提供は行っていないため、特定商取引法に基づく表記は掲載していません。今後、有料機能などを設ける場合は、申込受付の開始までに必要な事項を掲載します。</dd>
         <dt>お問い合わせ</dt><dd><a href="https://forms.gle/8PzQznwaLtBYLGqs6" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>からご連絡ください。</dd>
       </dl>
@@ -1981,35 +2054,35 @@ button{touch-action:manipulation}
             <p class="small"><em>送信先</em>Cloudflare, Inc.</p>
             <p class="small"><em>送信される主な情報</em>IPアドレス、要求したページのアドレスなどの通信情報</p>
             <p class="small"><em>利用目的</em>ページの配信と安全な運用、記録の引き継ぎの情報および今日の庭の記録の保存</p>
-            <p class="small"><em>取り扱い</em><a href="https://www.cloudflare.com/ja-jp/privacypolicy/" target="_blank" rel="noopener">Cloudflare プライバシーポリシー</a></p></div>
+            <p class="small"><em>取り扱い</em><a href="https://www.cloudflare.com/ja-jp/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare プライバシーポリシー</a></p></div>
           <div class="ext"><b>Google ログイン（記録の引き継ぎ）</b>
             <p class="small"><em>送信先</em>Google LLC</p>
             <p class="small"><em>送信される主な情報</em>「Googleでログイン」を押したときだけ、Google のログイン画面に移ります。その際、IPアドレスなどの通信情報と、本サービスを示す識別子および戻り先のアドレスが送信されます。</p>
             <p class="small"><em>利用目的</em>Googleアカウントによるログイン</p>
-            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a></p></div>
+            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></p></div>
           <div class="ext"><b>Google アナリティクス</b>
             <p class="small"><em>送信先</em>Google LLC</p>
             <p class="small"><em>送信される主な情報</em>閲覧したページ、滞在時間、参照元、おおよその地域、ブラウザや端末の情報、Cookie などの識別子、ゲームの設定や利用状況</p>
             <p class="small"><em>利用目的</em>利用状況の把握と、本サービスの改善</p>
-            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a></p></div>
+            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></p></div>
           <div class="ext"><b>Google AdSense</b>
             <p class="small"><em>送信先</em>Google LLC および Google が認定する第三者配信事業者</p>
             <p class="small"><em>送信される主な情報</em>IPアドレス、閲覧したページのアドレス、ブラウザや端末の情報、Cookie などの識別子、広告の表示・クリックに関する情報</p>
             <p class="small"><em>利用目的</em>広告の配信、利用者の興味に応じた広告の表示、広告の効果測定および不正防止</p>
-            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシーポリシー</a></p></div>
+            <p class="small"><em>取り扱い</em><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a></p></div>
         </div>
 
         <h4>6. 広告の配信</h4>
         <p class="small">本サービスでは、第三者配信の広告サービス「Google AdSense」を利用する予定です（現在、広告は表示していません）。Google などの第三者配信事業者は、Cookie を使用して、利用者が本サービスや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。</p>
         <p class="small">Google は、広告 Cookie を使用することにより、利用者が本サービスや他のウェブサイトにアクセスした際の情報に基づいて、Google やそのパートナーが適切な広告を表示できるようにしています。</p>
-        <p class="small">利用者は、<a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google のマイ アド センター</a>で、パーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> にアクセスすれば、パーソナライズ広告に使われる第三者配信事業者の Cookie を無効にできます。</p>
+        <p class="small">利用者は、<a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google のマイ アド センター</a>で、パーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a> にアクセスすれば、パーソナライズ広告に使われる第三者配信事業者の Cookie を無効にできます。</p>
         <p class="small">欧州経済領域（EEA）、英国およびスイスからのアクセスでは、Google が認定する同意管理の仕組みにより、Cookie の利用について同意をいただいたうえで広告を配信します。</p>
-        <p class="small">Google による情報の取り扱いについては、<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener">Google の広告に関するポリシー</a>をご覧ください。</p>
+        <p class="small">Google による情報の取り扱いについては、<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google の広告に関するポリシー</a>をご覧ください。</p>
         <p class="small">広告から移動した先のウェブサイトで入力した情報は、そのウェブサイトの運営者が取り扱います。</p>
 
         <h4>7. 利用状況の分析</h4>
-        <p class="small">本サービスでは、利用状況を把握してサービスを改善するために、Google LLC のアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは Cookie を使用して、個人を特定しない形で利用状況に関する情報を収集します。収集された情報は、Google のプライバシーポリシーに基づいて管理されます。Google による情報の取り扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
-        <p class="small">利用者は、ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>を利用することで、情報の送信を停止できます。</p>
+        <p class="small">本サービスでは、利用状況を把握してサービスを改善するために、Google LLC のアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは Cookie を使用して、個人を特定しない形で利用状況に関する情報を収集します。収集された情報は、Google のプライバシーポリシーに基づいて管理されます。Google による情報の取り扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。</p>
+        <p class="small">利用者は、ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>を利用することで、情報の送信を停止できます。</p>
 
         <h4>8. 開示等のご請求</h4>
         <p class="small">ご本人は、運営者が保有するご自身の個人データについて、利用目的の通知、開示、訂正・追加・削除、利用停止・消去または第三者への提供の停止を請求できます。第三者への提供に関する記録についても、法令に基づき開示を請求できます。</p>
@@ -2576,7 +2649,7 @@ const Sound=(function(){
 
 <script>
 (function(){
-const SIZES={6:{K:1,name:'六間'},8:{K:1,name:'八間'},10:{K:2,name:'十間'}};
+const SIZES={6:{K:1,name:'石6つ',tsubo:'三十六坪'},8:{K:1,name:'石8つ',tsubo:'六十四坪'},10:{K:2,name:'石20',tsubo:'百坪'}};
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}if(window.sekiteiDirty)window.sekiteiDirty(k);}};
 let loginSigned=false;   // 記録の引き継ぎ: signed in (the 記録 note says where records are kept)
@@ -2601,7 +2674,7 @@ function makePuzzle(N,K,seed,min,cb,toro){
 
 // ---- state ----
 let S=null;          // {N,K,seed,diff,clue,stone,cells,hist,time,hints,done}
-// 解放, step by step: a 六間 garden solved opens 「八間」; a 八間 one opens 「十間」 and 「灯籠あり」; once both a 十間 garden and a
+// 解放, step by step: a 石6つ garden solved opens 「石8つ」; a 石8つ one opens 「石20」 and 「灯籠あり」; once both a 石20 garden and a
 // 灯籠あり garden have been solved (c10, ct), 「難しい」 opens. A wider or harder garden solved (from a link, say) counts for the narrower steps too.
 // Those who played before these locks keep what they played: a garden solved once (done, or ever when played again),
 // or a clear counted in 記録, opens the same as solving it now (a 難しい one opens 「難しい」 too).
@@ -2612,17 +2685,17 @@ const OPEN=(()=>{const q=store.get('sekitei:open'),o={toro:!!(q&&q.toro),hard:!!
   try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i),m=/^sekitei2:(\d+):([01]):\d+(:toro)?$/.exec(key||'');if(!m||!solvedSave(store.get(key)))continue;seen(+m[1],+m[2],!!m[3]);}}catch(e){}
   try{const rec=store.get('sekitei:rec');if(rec&&typeof rec==='object')for(const id in rec){const m=/^(\d+):([01])(:t)?$/.exec(id);if(m&&rec[id]&&rec[id].n>0)seen(+m[1],+m[2],!!m[3]);}}catch(e){}
   openBy(o);store.set('sekitei:open',o);return o;})();
-const LOCK_SIZE={8:'「八間」は、六間の庭を1つ整えると選べるようになります。',10:'「十間」は、八間の庭を1つ整えると選べるようになります。'};
+const LOCK_SIZE={8:'「石8つ」は、石6つの庭を1つ整えると選べるようになります。',10:'「石20」は、石8つの庭を1つ整えると選べるようになります。'};
 // the size note under 広さ・石の数: the next size still locked, if any
 const sizeLock=()=>!OPEN.eight?LOCK_SIZE[8]:!OPEN.ten?LOCK_SIZE[10]:'';
 const sizeOpen=n=>n===6||(n===8?OPEN.eight:OPEN.ten);
-const LOCK_NOTE={toro:'「灯籠あり」は、八間の庭を1つ整えると選べるようになります。',diff:'「難しい」は、十間の庭と灯籠ありの庭をそれぞれ1つ整えると選べるようになります。'};
+const LOCK_NOTE={toro:'「灯籠あり」は、石8つの庭を1つ整えると選べるようになります。',diff:'「難しい」は、石20の庭と灯籠ありの庭をそれぞれ1つ整えると選べるようになります。'};
 // a garden just solved may open the next kind: told once
 function unlockCheck(){const was={...OPEN};openBy(OPEN,S.N,S.diff,!!S.toro);
-  store.set('sekitei:open',OPEN);tenNote();const n=[];if(OPEN.eight&&!was.eight)n.push('「八間」');if(OPEN.ten&&!was.ten)n.push('「十間」');if(OPEN.toro&&!was.toro)n.push('「灯籠あり」');if(OPEN.hard&&!was.hard)n.push('「難しい」');
+  store.set('sekitei:open',OPEN);tenNote();const n=[];if(OPEN.eight&&!was.eight)n.push('「石8つ」');if(OPEN.ten&&!was.ten)n.push('「石20」');if(OPEN.toro&&!was.toro)n.push('「灯籠あり」');if(OPEN.hard&&!was.hard)n.push('「難しい」');
   for(const k of ['eight','ten','toro','hard'])if(OPEN[k]&&!was[k])track('style_unlock',{style:k,...gardenParams()});
   if(n.length)setTimeout(()=>toast(`${n.join('と')}の庭を選べるようになりました`,4000),1200);}
-// 遊び方 says that 十間 takes two stones a line only once 十間 can be chosen
+// 遊び方 says that 石20 takes two stones a line only once 石20 can be chosen
 function tenNote(){document.querySelectorAll('.tennote').forEach(e=>e.hidden=!OPEN.ten);}
 // 追加の決まりごと「灯籠」: chosen in 庭の様式 and remembered (?rule=toro still turns it on)
 let toro=store.get('sekitei:toro')===1;try{if(new URLSearchParams(location.search).get('rule')==='toro')toro=true;}catch(e){}
@@ -2669,15 +2742,15 @@ const gardenHead=()=>(S&&S.chal?`<p class="chalhead">今日の庭 ・ ${DAN_NAME
 
 // そぞろ歩き: 1–90000 (the 今日の庭 numbers are left out). Given the size and difficulty (灯籠 as set now), a garden played lately is not drawn
 const randomSeed=(N,d)=>{const roll=()=>Math.floor(Math.random()*(DAY_BASE-1))+1;if(N===undefined)return roll();
-  // a 六間 garden never has a moss「2」: numbers are drawn until one without it comes (普通 about 1 in 18, 難しい 1 in 5,
+  // a 石6つ garden never has a moss「2」: numbers are drawn until one without it comes (普通 about 1 in 18, 難しい 1 in 5,
   // 灯籠あり 1 in 4 to 1 in 2; a try takes 0.2 ms, or 3 ms for 難しい). Gardens opened by a link or code are as they are
   if(N===6){const P=new Set(playedList());
     for(let n=0;n<400;n++){const s=roll();if(P.has(keyOf(N,s,d))||(S&&s===S.seed&&S.N===N))continue;if(!generate(6,1,s,d===1,!!toro).clue.includes(2))return s;}}
   const P=new Set(playedList());let s=roll();for(let n=0;n<50&&(P.has(keyOf(N,s,d))||(S&&s===S.seed&&S.N===N));n++)s=roll();return s;};
 let pend=null;   // choices made in 庭を変える that are not applied yet (size, diff, toro)
-// a garden's style, as written on the scroll: 「六間（石6）・普通」
-// (no lanterns is the plain garden, so it goes unsaid: 「六間（石6）・普通」)
-const styleParts=(N,t,d)=>[`${SIZES[N].name}（石${N*SIZES[N].K}）`,...(t?['灯籠あり']:[]),d?'難しい':'普通'];
+// a garden's style, as written on the scroll: 「石6つ（三十六坪）・普通」
+// (no lanterns is the plain garden, so it goes unsaid: 「石6つ（三十六坪）・普通」)
+const styleParts=(N,t,d)=>[`${SIZES[N].name}（${SIZES[N].tsubo}）`,...(t?['灯籠あり']:[]),d?'難しい':'普通'];
 const labelText=()=>styleParts(size,S?S.toro:toro,diff).join(' ・ ');
 // fresh: a garden drawn anew (or chosen by code); one already solved starts over from an empty board
 function start(N,d,seed,fresh){
@@ -2696,7 +2769,8 @@ function start(N,d,seed,fresh){
     if(saved&&Array.isArray(saved.cells)&&saved.cells.length===N*N){
       S.cells=saved.cells.map((v,i)=>S.clue[i]>=0?0:int(v,0,2,0));
       S.time=num(saved.time,0,1e7,0);S.hints=int(saved.hints,0,1e6,0);S.done=saved.done===true;
-      S.mistakes=int(saved.m,0,1e6,0);S.undos=int(saved.u,0,1e6,0);S.resets=int(saved.rs,0,1e6,0);}
+      S.mistakes=int(saved.m,0,1e6,0);S.undos=int(saved.u,0,1e6,0);S.resets=int(saved.rs,0,1e6,0);
+      if(typeof saved.t0==='number'&&saved.t0>0&&saved.t0<=Date.now())S.t0=saved.t0;}
     S.ever=ever;S.replay=ever&&!S.done;
     S.chal=chal||chalOf(N,d,!!toro,seed);if(S.chal)S.replay=false;   // 今日の庭: counted for its 段, never a replay   // solved or given up before: this time it is played again, and it does not count in 記録
     store.set('sekitei2:last',{N,d,seed,t:toro?1:0});setMsg('');
@@ -2708,7 +2782,7 @@ function start(N,d,seed,fresh){
 // the three rules, short, for the start cards
 // the start card's small drawings: a row with its stone, two stones that may not touch, a moss mound, a lantern
 const SICON={
-  // a row of three cells with its stones: one in the middle, or two apart (十間)
+  // a row of three cells with its stones: one in the middle, or two apart (石20)
   line:K=>`<svg viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1" fill="#f2efe8" stroke="currentColor" stroke-opacity=".45"/><path d="M8.8 8.5v7M15.2 8.5v7" stroke="currentColor" stroke-opacity=".3"/>${(K===2?[5.65,18.35]:[12]).map(x=>`<circle cx="${x}" cy="12" r="2.3" fill="#3c3b37"/>`).join('')}</svg>`,
   apart:'<svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="3.3" fill="#3c3b37"/><circle cx="17.5" cy="12" r="3.3" fill="#3c3b37"/><path d="M10.6 9.4l2.8 5.2M13.4 9.4l-2.8 5.2" stroke="#b4432d" stroke-width="1.6" stroke-linecap="round"/></svg>',
   // the moss mound and the lantern drawn as on the board
@@ -2733,19 +2807,19 @@ function showGuide(ks){ks.forEach(k=>store.set('sekitei:met:'+k,1));
   const names=ks.map(k=>`「${GUIDE[k].name}」`).join('');
   showVeil(`<p class="vlabel">はじめての${names}</p>
     <div class="small guidetext">${ks.map(k=>`「${GUIDE[k].name}」の庭では、${GUIDE[k].text}`).join('<br>')}<br>先に練習用の庭で、考え方を練習してみませんか。</div>
-    ${ks.map(k=>`<button class="btn primary startgo guidego" type="button" data-guide="${k}">「${GUIDE[k].name}」${k==='adv'?'のコツを実践':'を学ぶ'}</button>`+(k==='adv'&&S.N===10?`<button class="btn startgo guidego" type="button" data-guide="adv10">「十間（難しい）」のコツを実践</button>`:'')).join('')}
+    ${ks.map(k=>`<button class="btn primary startgo guidego" type="button" data-guide="${k}">「${GUIDE[k].name}」${k==='adv'?'のコツを実践':'を学ぶ'}</button>`+(k==='adv'&&S.N===10?`<button class="btn startgo guidego" type="button" data-guide="adv10">「石20（難しい）」のコツを実践</button>`:'')).join('')}
     <button class="btn startgo guidego guideskip" type="button" id="guideSkip">このまま庭に入る</button>`,true);
   $('veilCard').classList.add('start');
   $('veilCard').querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>tutStart(b.dataset.guide));
   $('guideSkip').onclick=showStart;}
-// the first 十間 garden: before its start card, a card saying that each row and column takes two stones here (once).
-// Someone who has played a 十間 garden before is not shown it.
+// the first 石20 garden: before its start card, a card saying that each row and column takes two stones here (once).
+// Someone who has played a 石20 garden before is not shown it.
 const TENFIG='<div class="mini tenmini" style="--c:10"><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>';
 function showTen(){store.set('sekitei:met:ten',1);
-  showVeil(`<p class="vlabel">はじめての「十間」</p>
+  showVeil(`<p class="vlabel">はじめての「石20（百坪）」</p>
     <div class="tenfig">${TENFIG}</div>
-    <p class="tenrule">十間の庭では、どの行にも、どの列にも、<br>石を<b>2個</b>置きます</p>
-    <p class="small tensub">十間は、中級者向けの庭です。<br>盤の端の○も、行・列ごとに2つずつ並んでいます。<br>石どうしが隣り合わないことは、これまでと同じです。</p>
+    <p class="tenrule">石20の庭では、どの行にも、どの列にも、<br>石を<b>2個</b>置きます</p>
+    <p class="small tensub">石20（百坪）は、中級者向けの庭です。<br>盤の端の○も、行・列ごとに2つずつ並んでいます。<br>石どうしが隣り合わないことは、これまでと同じです。</p>
     <button class="btn primary startgo" type="button" id="tenOk">わかりました</button>`,true);
   $('veilCard').classList.add('start');$('tenOk').onclick=showStart;}
 // the first 灯籠あり garden: before anything else about it, a card with the lantern rule (once).
@@ -2771,7 +2845,7 @@ function showStart(){
     ${startRules(S.K,S.toro)}
     <button class="btn primary startgo" id="startBtn" type="button">${resumed?'再開する':'はじめる'}</button>`,true);
   $('veilCard').classList.add('start');
-  $('startBtn').onclick=()=>{if(S&&!S.tut)track('garden_start',gardenParams());S.started=true;backToPick=false;gLabel();hideVeil();$('time').style.visibility='';startClock();};
+  $('startBtn').onclick=()=>{if(S&&!S.tut)track('garden_start',gardenParams());if(S&&S.chal&&!S.done)chalBegin();S.started=true;backToPick=false;gLabel();hideVeil();$('time').style.visibility='';startClock();};
 }
 
 const KAN=['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
@@ -2970,6 +3044,7 @@ function build(){$('resetBtn').hidden=!!(S&&S.tut);
 
 const nbOf=(N,i)=>{const r=(i/N)|0,c=i%N,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=r+dr,cc=c+dc;if((dr||dc)&&rr>=0&&cc>=0&&rr<N&&cc<N)o.push(rr*N+cc);}return o;};
 function render(){
+  {const pb=$('pauseBtn');if(pb)pb.hidden=!!(S&&S.chal);}   // no 休憩 in a 今日の庭 garden
   const {N,K,cells,clue}=S;const bad=new Set();
   const rowC=new Array(N).fill(0),colC=new Array(N).fill(0);
   for(let i=0;i<N*N;i++)if(cells[i]===1){const r=(i/N)|0,c=i%N;rowC[r]++;colC[c]++;
@@ -3019,7 +3094,7 @@ function render(){
   return allOk;
 }
 
-function save(){if(S.tut)return;store.set(keyOf(S.N,S.seed,S.diff,!!S.toro),{cells:S.cells,time:S.time,hints:S.hints,done:S.done,ever:!!(S.ever||S.done),m:S.mistakes|0,u:S.undos|0,rs:S.resets|0});}
+function save(){if(S.tut)return;chalSync();store.set(keyOf(S.N,S.seed,S.diff,!!S.toro),{cells:S.cells,time:S.time,hints:S.hints,done:S.done,ever:!!(S.ever||S.done),m:S.mistakes|0,u:S.undos|0,rs:S.resets|0,...(S.t0?{t0:S.t0}:{})});}
 // a garden that has been solved at least once (ever stays set while it is played again)
 function solvedSave(v){return !!v&&typeof v==='object'&&(v.done===true||v.ever===true);}
 // the gardens played lately (solved, or seen and given up), newest last. Only these stay out of 記録 when played again:
@@ -3129,7 +3204,7 @@ $('modeBtn').onclick=()=>setMode(mode?0:1);
 function undo(){if(!S||S.done||!S.started||!S.hist.length)return;if(!S.tut)S.undos=(S.undos|0)+1;clearFocus();S.hist.pop().forEach(([i,v])=>S.cells[i]=v);render();save();if(S.tut)tutShow();else showErrs();}
 $('undoBtn').onclick=undo;
 function pauseGame(){
-  if(!S||S.done||!S.started||S.tut)return;
+  if(!S||S.done||!S.started||S.tut||S.chal)return;   // 今日の庭 has no 休憩
   S.started=false;stopClock();save();Sound.hold(true);   // the music rests only during 休憩
   showVeil(`<p class="vlabel">休憩中</p>
     <button class="btn primary startgo" id="resumeBtn" type="button">再開する</button>
@@ -3369,7 +3444,7 @@ function gardenHasProgress(){return gardenBusy()&&(S.time>=1||S.hints>0||S.cells
 function clearGarden(){if(!gardenBusy())return;if(gardenHasProgress()){track('garden_abandon',{...gardenParams(),...playParams(),progress:progressPct(),reason:'change_garden'});S.ever=true;S.replay=true;markPlayed(keyOf(S.N,S.seed,S.diff,!!S.toro));
     if(S.chal){chalMark(S.chal,{st:1,done:1,gave:1});track('chal_abandon',{dan:S.chal,seconds:Math.floor(S.time||0)});S.chal=0;chalBtnMark();}}   // 今日の庭: given up, so no second try today
   // seen and given up: from now on a replay, kept out of 記録
-  stopClock();S.cells=S.cells.map(()=>0);S.hist=[];S.time=0;S.hints=0;S.started=false;save();build();setTime();setMsg('');$('time').style.visibility='hidden';showStart();}
+  stopClock();S.cells=S.cells.map(()=>0);S.hist=[];S.time=0;S.t0=0;S.hints=0;S.started=false;save();build();setTime();setMsg('');$('time').style.visibility='hidden';showStart();}
 function changeGarden(){
   if(!gardenHasProgress()){clearGarden();openPick(false);return;}
   $('askTitle').textContent='庭を変える';$('askNo').textContent='やめる';
@@ -3437,7 +3512,7 @@ function toGame(){if(view==='game')return;const n=(viewPushed?1:0)+(tipPushed?1:
 // every width: 遊び方・コツ・記録・設定・規約等 are pages of their own, in place of the garden
 function goSection(id,tab){showView(tab);}
 $('tipsDesk').onclick=()=>{tipUnpush();showTip('',false);goSection('tipsTop','tips');};
-// 解き方のコツ: the table of contents is one page, and each part (六間・八間・十間・灯籠あり・六間・八間（難しい）・十間（難しい）) a page of its own.
+// 解き方のコツ: the table of contents is one page, and each part (石6つ・石8つ・石20・灯籠あり・石6つ・石8つ（難しい）・石20（難しい）) a page of its own.
 // A part opens in place of the contents, with 目次へ戻る at its top and at its foot (above the page's ad).
 // On a phone's tab page, opening a part adds a history entry, so the back button returns to the contents.
 var tipPushed=false,tipSkipPop=false;   // tipSkipPop: the history step back we made ourselves (back to the contents) is not a 戻る to the garden
@@ -3618,7 +3693,7 @@ const TSTEPS=[
   {free:true,lit:()=>[],
    text:'仕上げです。\nこれまでの考え方で、残り3つの石を置いてみましょう。'}];
 // 難しい drill: every kind of step that joins two clues, each on a real position from a garden
-// (the same positions as the コツ pictures, plus No. 97102). One guided move per chapter. The 十間 ones are in DRILL10; DRILLS.adv joins them with the 灯籠 ones.
+// (the same positions as the コツ pictures, plus No. 97102). One guided move per chapter. The 石20 ones are in DRILL10; DRILLS.adv joins them with the 灯籠 ones.
 // st: the board as the chapter opens (digit = moss, a–e = lantern 0–4, O = stone, x = mark, . = empty); stones: the answer.
 function drillCh(c){const k=tKit(c.N),rows=c.st.split('/');c.cells=[];c.clue=[];
   rows.forEach((r,ri)=>[...r].forEach((ch,ci)=>{const i=ri*c.N+ci;c.clue[i]=/\d/.test(ch)?+ch:/[a-e]/.test(ch)?TORO+ch.charCodeAt(0)-97:-1;c.cells[i]=ch==='O'?1:ch==='x'?2:0;}));
@@ -3677,9 +3752,9 @@ const DRILL=[
    focus:'4一の苔「2」と、その候補のマスがある行・列に注目してみましょう。',
    why:'4二は空きなので、苔の候補は5の列の5一・5二と、3の列の3一・3二です。同じ列の2マスは隣り合うので、石は1つまで。「2」なので、5の列から1つ、3の列から1つ入ります。5一と3一、5二と3二はそれぞれ同じ行なので、一の行と二の行にも1つずつ入ります。',
    act:'5の列と3の列の残り（5三〜5六・3三〜3六）と、一の行と二の行の残り（6一・2一・1一・6二・2二・1二）に砂紋を引きましょう。'}].map(drillCh);
-// 難しい・十間 drill: how a row's candidates decide its neighbours and the moss round them (the 十間 コツ), on real positions
+// 難しい・石20 drill: how a row's candidates decide its neighbours and the moss round them (the 石20 コツ), on real positions
 const DRILL10=[
-  {title:'候補が4マス続きなら、上下の4マスずつが空き',idea:'十間で、ある行に置く石があと2つ、石を置けるマスが4マス続きなら、上下の行の同じ4マスにはどれも石が入りません。',
+  {title:'候補が4マス続きなら、上下の4マスずつが空き',idea:'石20で、ある行に置く石があと2つ、石を置けるマスが4マス続きなら、上下の行の同じ4マスにはどれも石が入りません。',
    N:10,K:2,st:'........../........../........../xxx....xxx/........../........../........../........../........../..........',
    stones:[0,8,12,14,20,28,33,36,41,49,54,56,62,69,75,77,81,83,95,97],
    want:{'7三':2,'6三':2,'5三':2,'4三':2,'7五':2,'6五':2,'5五':2,'4五':2},lit1:k=>k.row(3),lit2:(k,c)=>[...k.row(3),...Object.keys(c.want).map(n=>k.idx(n))],
@@ -3787,7 +3862,7 @@ const TDRILL=[
    focus:'3三の灯籠「2」と、三の行・3の列に注目してみましょう。',
    why:'横の光に入る石は三の行の1つまで、縦の光に入る石は3の列の1つまでです。「2」なので、三の行の石も3の列の石も、どちらも光の中に入ります。',
    act:'3の列で光の届かない3一と、三の行で光の届かない6三・5三に砂紋を引きましょう。'}].map(drillCh);
-// 普通: one drill for each 普通 tip, every step explained (苔 first, then 盤面; the 十間 forms from the 4th)
+// 普通: one drill for each 普通 tip, every step explained (苔 first, then 盤面; the 石20 forms from the 4th)
 const NORMAL_L=[
   {title:'苔の候補の数が苔の数と同じなら、候補はすべて石',idea:'苔のまわりの候補が、苔の数と同じだけしか残っていなければ、候補はすべて石です。',
    N:6,K:1,st:'....../..xx../.x2x../.xx.../....../......',stones:[4,7,17,21,24,32],
@@ -3827,7 +3902,7 @@ const NORMAL_L=[
    stones:[7,9,11,15,23,29,30,35,42,47,50,54,62,68,74,76,81,88,93,96],
    want:{'5二':1,'5四':1,'5三':2},lit1:k=>[k.idx('4三'),...k.ring('4三')],lit2:k=>[k.idx('4三'),k.idx('5二'),k.idx('5三'),k.idx('5四')],
    guide:[
-     {kind:'info',lit:k=>[k.idx('4三')],text:'ここからは、十間（行・列に石2つ）の庭で使う形です。\n4三の苔「2」に注目します。'},
+     {kind:'info',lit:k=>[k.idx('4三')],text:'ここからは、石20（行・列に石2つ）の庭で使う形です。\n4三の苔「2」に注目します。'},
      {kind:'info',lit:k=>[k.idx('5二'),k.idx('5三'),k.idx('5四')],text:'石を置けるマス（候補）は、5の列の5二・5三・5四の3マス続きだけです。'},
      {kind:'info',lit:k=>[k.idx('5二'),k.idx('5四')],text:'3マス続きに、隣り合わないように石を2つ置けるのは、両端の5二と5四だけです。\n真ん中の5三は空きになります。'},
      {kind:'do',lit:k=>[k.idx('5二'),k.idx('5三'),k.idx('5四')],text:'5二と5四に石を置き、5三に砂紋を引きましょう。'}],
@@ -3911,7 +3986,7 @@ const NORMAL_L=[
    act:'8三と6三に石を置き、7三に砂紋を引きましょう。'}].map(drillCh);
 // 灯籠あり: the first three, each step explained; the other three join 難しい
 const TORO_L=TDRILL.slice(0,3);
-// 難しい: the forms of every size; those only 十間 has (two stones a row) are DRILL10, a lesson of its own
+// 難しい: the forms of every size; those only 石20 has (two stones a row) are DRILL10, a lesson of its own
 const ADV=[DRILL[4],DRILL[5],   // 行と行
   DRILL[0],DRILL[1],DRILL[3],DRILL[6],DRILL[7],   // 行と苔
   DRILL[2],   // 苔と苔
@@ -3922,18 +3997,18 @@ const LESSONS={
 let tut=null;   // {lesson, back:{N,d,seed}|null, first:bool} while a 練習用の庭 is open
 // the drills: one guided move per chapter
 const DRILLS={
-  normal:{list:NORMAL_L.filter(c=>c.N!==10),short:'練習（六間・八間）',name:'練習用の庭（六間・八間）',seed:880,
+  normal:{list:NORMAL_L.filter(c=>c.N!==10),short:'練習（石6つ・石8つ）',name:'練習用の庭（石6つ・石8つ）',seed:880,
     intro:'1つの苔か1つの行だけで決まる形を、説明に沿って練習します。',
     end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で庭を整えてみてください。'},
-  normal10:{list:NORMAL_L.filter(c=>c.N===10),short:'練習（十間）',name:'練習用の庭（十間）',seed:885,
-    intro:'十間（行・列に石2つ）の庭で、1つの苔か1つの行だけで決まる形を、説明に沿って練習します。',
-    end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で十間の庭を整えてみてください。'},
-  adv:{list:ADV,short:'練習（六間・八間・難しい）',name:'練習用の庭（六間・八間・難しい）',seed:900,
+  normal10:{list:NORMAL_L.filter(c=>c.N===10),short:'練習（石20）',name:'練習用の庭（石20）',seed:885,
+    intro:'石20（行・列に石2つ）の庭で、1つの苔か1つの行だけで決まる形を、説明に沿って練習します。',
+    end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で石20の庭を整えてみてください。'},
+  adv:{list:ADV,short:'練習（石6つ・石8つ・難しい）',name:'練習用の庭（石6つ・石8つ・難しい）',seed:900,
     intro:'2つの手がかりを組み合わせて決まる形を、1問ずつ練習します。',
     end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で庭を整えてみてください。'},
-  adv10:{list:DRILL10,short:'練習（十間・難しい）',name:'練習用の庭（十間・難しい）',seed:920,
-    intro:'十間（行・列に石2つ）だけで使う形を、1問ずつ練習します。',
-    end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で十間の庭を整えてみてください。'},
+  adv10:{list:DRILL10,short:'練習（石20・難しい）',name:'練習用の庭（石20・難しい）',seed:920,
+    intro:'石20（行・列に石2つ）だけで使う形を、1問ずつ練習します。',
+    end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で石20の庭を整えてみてください。'},
   toro:{list:TORO_L,short:'練習（灯籠あり）',name:'練習用の庭（灯籠あり）',seed:950,
     intro:'灯籠の数から石や空きが決まる形を、説明に沿って練習します。',
     end:()=>'これで<b>練習は完了</b>です。次はぜひご自身の手で庭を整えてみてください。'}};
@@ -3971,7 +4046,7 @@ const INTRO_L=[
      {kind:'do',lit:k=>[k.idx('1二')],text:'「石」に切り替えて、1二に石を置きましょう。'}],
    focus:'1一の苔「1」を見てみましょう。',why:'3一の苔「0」のまわりには石が入らないので、1一のまわりで空いているのは1二だけです。',act:'1二に石を置きましょう。'}].map(drillCh);
 DRILLS.intro={list:INTRO_L,short:'はじめての庭',name:'はじめての庭',seed:860,noStart:true,intro:'',
-  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石のまわりに石は置かれない<br>・苔に書いてある数は、まわりにある石の数</span>次は、<b>六間（6×6）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
+  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石のまわりに石は置かれない<br>・苔に書いてある数は、まわりにある石の数</span>次は、<b>石6つ（三十六坪）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
 const DR=()=>tut&&DRILLS[tut.lesson];
 const LS=()=>{const D=DR();return D?{steps:[D.list[tut.ch]],short:D.short,drill:true}:LESSONS[tut?tut.lesson:'basic'];};
 const tDone=st=>st.info?!!(tut&&tut.seen&&tut.seen.has(st)):st.free?false:Object.entries(st.want).every(([i,v])=>(st.stoneDone&&v!==1)||S.cells[i]===v);
@@ -4154,7 +4229,7 @@ function drillWin(again){S.done=true;if(again!==true){Sound.play('clear',.15);tr
   showVeil(`<h3>整いました</h3>
     <p class="tutgoal">${tut.lesson==='intro'?'お見事です！3つの決まりごとを覚えました。':'お見事です！全'+D.list.length+'問、すべて解ききりました。'}<br>${D.end(D.list.length)}</p>
     <div class="winbtns top"><button type="button" class="btn" id="viewBtn">庭を眺める</button></div>
-    <div class="winbtns"><button type="button" class="btn" id="tutAgain">もう一度練習する</button><button type="button" class="btn primary" id="tutEnd">${tut.lesson==='intro'?'六間の庭に行く':'庭に戻る'}</button></div>`);
+    <div class="winbtns"><button type="button" class="btn" id="tutAgain">もう一度練習する</button><button type="button" class="btn primary" id="tutEnd">${tut.lesson==='intro'?'石6つの庭に行く':'庭に戻る'}</button></div>`);
   $('veilCard').classList.add('win');fitCard();
   $('tutAgain').onclick=()=>tutStart(tut.lesson);$('tutEnd').onclick=tutLeave;tutView(()=>drillWin(true));}
 // back to the garden that was open before (the first visit then goes on to 庭の様式)
@@ -4164,7 +4239,7 @@ function tutQuitTrack(reason){if(!tut||tut.quitSent||!S||!S.tut||S.done)return;t
   let step=0;try{step=(DR()?tut.g:tStep())+1;}catch(e){}
   track('tutorial_quit',{lesson:tut.lesson,step,moves:S.cells.filter(v=>v===1).length,reason,...(reason==='page_close'?{transport_type:'beacon'}:{})});}
 function tutLeave(){const t=tut;if(!t)return;const b=t.back;
-  if(b&&t.lesson!=='intro')start(b.N,b.d,b.seed);else start(6,0,randomSeed(6,0));   // after はじめての庭 (and on a first visit): the 六間・普通 garden's card
+  if(b&&t.lesson!=='intro')start(b.N,b.d,b.seed);else start(6,0,randomSeed(6,0));   // after はじめての庭 (and on a first visit): the 石6つ・普通 garden's card
   }
 function tutOff(){if(!tut)return;tut=null;idleHlOff();document.body.classList.remove('tutmode');document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));clearTimeout(nudgeT);clearTimeout(idleT);focusCells([]);drillBlocks(null);$('time').hidden=false;$('tutQuit').hidden=true;}
 $('tutQuit').onclick=()=>{if(!tut)return;if(S&&S.done){tutLeave();return;}
@@ -4268,8 +4343,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
 function fmt(s){s=Math.min(86399,Math.max(0,Math.floor(s)));   // shown up to 23:59:59
   const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');}
 function setTime(){const t=$('time');t.textContent=fmt(S.time);t.classList.toggle('long',t.textContent.length>5);}
-function startClock(){stopClock();lastTs=performance.now();setTime();Sound.hold(false);
-  tick=setInterval(()=>{const now=performance.now(),on=!document.hidden&&!intro.open&&!pick.open&&view==='game';if(on){S.time+=(now-lastTs)/1000;setTime();
+// 今日の庭: the time is now minus the moment the garden was begun (S.t0), so it runs on while the tab is hidden, another page is open or the
+// app is closed; 洞察 moves S.t0 back by 60 seconds. Every other garden counts only the time it is on screen.
+function chalSync(){if(S&&S.chal&&S.t0&&!S.done)S.time=Math.max(0,(Date.now()-S.t0)/1000);}
+// the moment this 段 was begun today, on this device or (through 記録の引き継ぎ) another
+// site only: '' when this device's clock agrees with the server's (within 10 minutes, and not on a later day than today in Japan);
+// 'wait' before the first answer, 'net' when the server cannot be reached, 'clock' when the date or time was moved
+function chalClockBad(){if(!(chalDb&&chalDb.once))return '';
+  if(chalSkew===null)return chalLive==='err'||chalLive==='slow'?'net':'wait';
+  if(Math.abs(chalSkew)>6e5)return 'clock';
+  return chalDay()>new Date(Date.now()+chalSkew+9*36e5).toISOString().slice(0,10)?'clock':'';}
+function chalT0(dan){const q=chalLocal().r[dan];return q&&Number.isInteger(q.t0)&&q.t0>0?q.t0:0;}
+// はじめる in a 今日の庭 garden: the time counts from the first start of the 段 anywhere; the site also tells the server, which keeps its own count
+function chalBegin(){const t=chalT0(S.chal);if(!S.t0)S.t0=Math.round(Date.now()-(S.time||0)*1000);if(t&&t<S.t0)S.t0=t;S.t0=Math.round(S.t0);
+  chalMark(S.chal,{t0:S.t0});if(CHAL_SRV_START&&chalDb&&chalDb.start)chalDb.start(chalDay(),S.chal);}
+// after 記録の引き継ぎ brought an earlier start from another device
+function chalAdopt(){if(!S||!S.chal||S.done||S.tut)return;const t=chalT0(S.chal);if(t&&S.t0&&t<S.t0){S.t0=t;chalSync();setTime();save();}}
+function startClock(){stopClock();lastTs=performance.now();chalSync();setTime();Sound.hold(false);
+  tick=setInterval(()=>{const now=performance.now(),on=!document.hidden&&!intro.open&&!pick.open&&view==='game';
+    if(S.chal&&S.t0){chalSync();if(on)setTime();if(Math.floor(S.time)%5===0)save();lastTs=now;return;}
+    if(on){S.time+=(now-lastTs)/1000;setTime();
     if(Math.floor(S.time)%5===0)save();}lastTs=now;},500);}
 function stopClock(){if(tick)clearInterval(tick);tick=null;}
 
@@ -4340,6 +4433,8 @@ function renderRecords(){
     +[6,8,10].map(N=>`<tr><th>${SIZES[N].name}</th>${cell(rec[N+':0'+t])}${cell(rec[N+':1'+t])}</tr>`).join('')+'</tbody></table></div>';
   $('records').innerHTML=table('','灯籠なし')+table(':t','灯籠あり')
     +`<p class="small recnote">上段：最短クリア時間。下段：解いた庭の数。<br>最近遊んだ庭（途中でやめた庭も含む）をもう一度解いても記録には残りません。<br>${loginSigned?'記録はアカウントにも保存されています。':'記録はこの端末にだけ保存されます。'}</p>`;
+  // 今日の庭 (header button): only for someone who has solved a garden, like the one on the first screen
+  const tc=$('topChal');if(tc)tc.style.display=Object.values(rec).some(r=>r&&r.n>0)?'':'none';
 }
 
 // ---- 今日の庭 (test) ----
@@ -4349,14 +4444,14 @@ function renderRecords(){
 const DAN=[null,{N:6,t:0,d:0},{N:8,t:0,d:0},{N:8,t:1,d:0},{N:10,t:1,d:0},{N:8,t:1,d:1},{N:10,t:1,d:1}];
 const DAN_NAME=['','一段','二段','三段','四段','五段','六段'];
 const WD='日月火水木金土';
-const DAN_SHORT=['','六間','八間','八間・灯籠','十間・灯籠','八間・難しい','十間・難しい'];
+const DAN_SHORT=['','石6つ','石8つ','石8つ・灯籠','石20・灯籠','石8つ・難しい','石20・難しい'];
 let chalNext=0;   // the 段 the next start() opens
 const chalDate=(off=0)=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()-off);return t;};
 const chalKey=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const chalDay=(off=0)=>chalKey(chalDate(off));
 const chalDayLabel=(off=0)=>{const t=chalDate(off);return `${t.getMonth()+1}月${t.getDate()}日（${WD[t.getDay()]}）`;};
 const chalSeeds={};
-// each 段 its own number from today's; 一段 (六間) skips numbers whose garden has a moss「2」, as そぞろ歩き does
+// each 段 its own number from today's; 一段 (石6つ) skips numbers whose garden has a moss「2」, as そぞろ歩き does
 function chalSeed(dan){const k=chalDay()+':'+dan;if(chalSeeds[k])return chalSeeds[k];
   const D=DAN[dan],b=daySeed()-DAY_BASE;let s=DAY_BASE;
   for(let j=0;j<400;j++){s=DAY_BASE+(b+dan*1237+j*3301)%DAY_SPAN;if(D.N!==6||!generate(6,1,s,false,false).clue.includes(2))break;}
@@ -4423,6 +4518,11 @@ let chalOwner=false,chalNameOpen=false;
 let chalDb=null,chalUid=null,chalRows=[],chalLive='wait',chalUnsub=null,chalSubDay='',chalTimer=0,chalSel=1,chalWin=null;
 // みんなの記録の 今日／昨日 の切り替え。昨日の分は開いたときに一度だけ読む
 let chalView='t',chalY={day:'',rows:[],live:'off'};
+// site only: server clock minus this device's clock (from the Date header of /api/chal), to catch a device whose date or time was moved
+let chalSkew=null;
+// site only: tell the server when each 段 is begun, so that it checks the time with its own clock. Off until the privacy policy says so
+// (it adds the start time to what the server keeps); the server side is ready (/api/chal/start, and h with each record)
+const CHAL_SRV_START=false;
 // ウェブサイト版: the same calls go to the site's /api/chal (Cloudflare Pages Functions + D1). The player is told apart by a
 // random key made on this device (sekitei:chalKey); the server keeps only a hash of it, and the first 24 hex of that hash is
 // the player's id in the lists (this device works it out the same way). The owner: ?chaladmin=<ADMIN_TOKEN> once on a device.
@@ -4432,7 +4532,9 @@ const chalOnSite=()=>{const h=location.hostname;return h==='puzzle-sekitei.jp'||
 function chalSiteDb(key){
   const hdr=()=>{const h={'Content-Type':'application/json','X-Chal-Key':key},t=store.get('sekitei:chalAdmin');if(typeof t==='string'&&t)h['X-Admin-Token']=t;return h;};
   const listeners=new Set();let rows=[],day='',pollT=0;
-  const fetchDay=async d=>{const r=await fetch('/api/chal?day='+d,{cache:'no-store',headers:hdr()});if(!r.ok)throw {code:r.status};
+  const fetchDay=async d=>{const r=await fetch('/api/chal?day='+d,{cache:'no-store',headers:hdr()});
+    {const t=Date.parse(r.headers.get('Date')||'');if(t)chalSkew=t-Date.now();}
+    if(!r.ok)throw {code:r.status};
     const j=await r.json();chalOwner=j.admin===true;
     return (Array.isArray(j.rows)?j.rows:[]).filter(x=>x&&typeof x.id==='string').map(x=>({id:x.id,v:{day:d,name:typeof x.name==='string'?x.name:'',t:x.t&&typeof x.t==='object'?x.t:{},hidden:x.hidden===true}}));};
   const get=async d=>{rows=await fetchDay(d);};
@@ -4441,11 +4543,11 @@ function chalSiteDb(key){
   // every 30 seconds while the 今日の庭 page is in front
   const loop=()=>{clearTimeout(pollT);pollT=setTimeout(async()=>{if(!listeners.size)return;if(!document.hidden&&view==='chal')await refresh();loop();},30000);};
   const post=(p,body)=>fetch('/api/chal'+p,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw {code:r.status};return r.json();});
-  return {refresh,once:fetchDay,collection:()=>({
+  return {refresh,once:fetchDay,start:(d,dan)=>post('/start',{day:d,dan}).catch(()=>null),collection:()=>({
     where:(f,op,d)=>({onSnapshot:(ok,ng)=>{day=d;const l={ok,ng:ng||(()=>{})};listeners.add(l);refresh();loop();return ()=>listeners.delete(l);}}),
     doc:id=>({
       get:async()=>{const d=chalDay();if(day!==d){day=d;await get(d);}const r=rows.find(x=>x.id===id);return {exists:!!r,data:()=>r?r.v:null};},
-      set:async o=>{await post('',{day:o.day,name:o.name,t:o.t});await refresh();},
+      set:async o=>{await post('',{day:o.day,name:o.name,t:o.t,h:o.h});await refresh();},
       update:async o=>{if('hidden' in o)await post('/hide',{id,hidden:!!o.hidden});else await post('/name',{day:chalDay(),name:o.name});await refresh();}})})};}
 const chalReady=(async()=>{try{const c=window.claude;
   if(c&&typeof c.use==='function'){
@@ -4508,6 +4610,7 @@ async function chalSend(dan,sec){await chalReady;if(!chalDb||!chalUid)return fal
       const t=v&&v.day===day&&v.t&&typeof v.t==='object'?{...v.t}:{};
       if(typeof t[dan]==='number')return true;t[dan]=sec;
       const o={day,name:chalHandle()||chalName(chalUid),t,at:Date.now()};if(v&&v.hidden===true)o.hidden=true;
+      if(CHAL_SRV_START&&chalDb.once){o.h={};for(const k in t){const x=chalRec(day,+k);o.h[k]=x&&x.h|0;}}   // the site: 洞察 counts, so that the server can check the time against its own clock
       await ref.set(o);return true;}
     catch(e){if(e&&e.code==='unavailable'&&k===0){await new Promise(r=>setTimeout(r,400+Math.random()*600));continue;}return false;}}
   return false;}
@@ -4522,7 +4625,7 @@ async function chalHide(id,on){if(!chalOwner||!chalDb)return;
 // 洞察 in a 今日の庭 garden: 60 seconds on the clock each time (shown at once), in place of leaving the record out
 const CHAL_PENALTY=60;
 function chalPenalty(){if(!S||S.tut||S.done)return;   // every garden but practice: 60 s on the clock for each 洞察
-  S.time+=CHAL_PENALTY;setTime();save();toast(`洞察：経過時間に${CHAL_PENALTY}秒を加えました`,2200);}
+  S.time+=CHAL_PENALTY;if(S.chal&&S.t0){S.t0-=CHAL_PENALTY*1000;chalMark(S.chal,{t0:S.t0});}setTime();save();toast(`洞察：経過時間に${CHAL_PENALTY}秒を加えました`,2200);}
 function chalDone(){const dan=S.chal,sec=Math.min(86399,Math.max(1,Math.floor(S.time))),h=S.hints|0;   // a day or more counts as 23:59:59
   chalMark(dan,{st:1,done:1});chalHistSet(chalDay(),dan,{sec,h});chalBtnMark();track('chal_clear',{dan,seconds:sec,hints:h});
   chalSend(dan,sec).then(ok=>{if(!ok&&chalDb)toast('記録を送れませんでした。この端末には残っています。',4000);});}
@@ -4530,7 +4633,7 @@ function chalDone(){const dan=S.chal,sec=Math.min(86399,Math.max(1,Math.floor(S.
 function chalWinHtml(){const dan=S.chal,b=chalBadges(dan),r=S.hints?null:chalRank(dan);
   return `<p class="chalwin">${r?`今日の${DAN_NAME[dan]}で ${r.rank}位 / ${r.n}人（上位${r.pct}%）`:'みんなの記録に載せました。'}${S.hints?`<br>洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含みます`:''}</p>`
     +(b.length?`<div class="winbadges">${b.map(([t,c])=>`<span class="chalbadge ${c}">${t}</span>`).join('')}</div>`:'');}
-// a 段 can be played once its style is open in 庭の様式 (八間・十間・灯籠あり・難しい, opened step by step as gardens are solved)
+// a 段 can be played once its style is open in 庭の様式 (石8つ・石20・灯籠あり・難しい, opened step by step as gardens are solved)
 const chalOpen=dan=>{const D=DAN[dan];return sizeOpen(D.N)&&(!D.t||OPEN.toro)&&(!D.d||OPEN.hard);};
 const chalLockNote=dan=>{const D=DAN[dan];return !sizeOpen(D.N)?LOCK_SIZE[D.N]:D.t&&!OPEN.toro?LOCK_NOTE.toro:D.d&&!OPEN.hard?LOCK_NOTE.diff:'';};
 // someone who has not solved a garden yet: the first screen does not offer 今日の庭
@@ -4560,8 +4663,10 @@ function chalRender(){
   const go=$('chalGo'),note=$('chalNote');
   if(!chalOpen(dan)){go.disabled=true;go.textContent='まだ挑戦できません';note.textContent=chalLockNote(dan);}
   else if(att.done){go.disabled=true;go.textContent='本日は挑戦済み';note.textContent=mine?`今日の記録 ${fmt(mine.sec)}${mine.h?`（洞察${mine.h}回を含む）`:''} ・ 明日、新しい庭が用意されます。`:att.gave?'途中でやめたため、今日はもう挑戦できません。明日、新しい庭が用意されます。':'明日、新しい庭が用意されます。';}
-  else if(att.st){go.disabled=false;go.textContent='続きから挑戦する';note.textContent='途中の庭は、今日のうちならいつでも続けられます。';}
-  else{go.disabled=false;go.textContent='挑戦する';note.textContent='整えた時間がみんなの記録に載ります。洞察を使うと、1回につき60秒が加わります。';}
+  else if(chalClockBad()){const w=chalClockBad();go.disabled=true;go.textContent=w==='wait'?'確認しています…':'今は挑戦できません';
+    note.textContent=w==='wait'?'サーバーの時刻を確かめています。':w==='net'?'サーバーに接続できないため、今は挑戦できません。通信できる場所で、もう一度お試しください。':'この端末の日付または時刻がずれているため、挑戦できません。端末の設定で、日付と時刻を「自動」に戻してください。';}
+  else if(att.st){go.disabled=false;go.textContent='続きから挑戦する';note.textContent='途中の庭は、今日のうちならいつでも続けられます。ただし、時間は挑戦を始めたときから進み続けます（ほかの画面に移ったり、アプリを閉じたりしても止まりません）。';}
+  else{go.disabled=false;go.textContent='挑戦する';note.textContent='整えた時間がみんなの記録に載ります。洞察を使うと、1回につき60秒が加わります。時間は始めてから整えるまでの時間で、途中でほかの画面に移ったり、アプリを閉じたりしても止まりません（「休憩」も使えません）。';}
   // みんなの記録: 1位, the middle of everyone, me today; then 1–10位
   const box=$('chalRec');box.textContent='';
   const Y=chalView==='y'&&!!chalDb;if(Y)chalSubY();
@@ -4653,7 +4758,7 @@ function chalNameRender(){const box=$('chalName'),ed=$('chalNameEdit');box.textC
     chalNameOpen=false;chalRender();toast('お名前を保存しました',2000);};
   inp.oninput=()=>{err.textContent='';};
   ed.appendChild(f);}   // the form opens under the heading; the お名前 pill stays where it was
-$('chalGo').onclick=()=>{const dan=chalSel,D=DAN[dan],q=chalLocal().r[dan];if(q&&q.done||!chalOpen(dan))return;
+$('chalGo').onclick=()=>{const dan=chalSel,D=DAN[dan],q=chalLocal().r[dan];if(q&&q.done||!chalOpen(dan)||chalClockBad())return;
   if(!(q&&q.st))track('chal_start',{dan});chalMark(dan,{st:1});toGame();
   const seed=chalSeed(dan);
   if(S&&!S.tut&&S.chal===dan&&S.seed===seed&&!S.done){if(!S.started)showStart();return;}   // already open behind
@@ -4696,6 +4801,7 @@ const Login=(()=>{
     if(!ok(a))return ok(b)?b:null;if(!ok(b)||a.day>b.day)return a;if(b.day>a.day)return b;
     const r={};for(const k of ['1','2','3','4','5','6']){const x=obj(a.r[k]),y=obj(b.r[k]);if(!x&&!y)continue;
       r[k]={st:(x&&x.st)||(y&&y.st)?1:0,done:(x&&x.done)||(y&&y.done)?1:0};
+      {const t=[x&&x.t0,y&&y.t0].filter(v=>Number.isInteger(v)&&v>0);if(t.length)r[k].t0=Math.min(...t);}   // begun on either device: the earlier
       if(r[k].done&&!((x&&x.done&&!x.gave)||(y&&y.done&&!y.gave)))r[k].gave=1;}
     return {day:a.day,r};}
   // 今日の庭, the past: every day from both; one 段 on both sides keeps the faster time (the last 60 days)
@@ -4713,7 +4819,7 @@ const Login=(()=>{
     try{store.set('sekitei:rec',d.rec);store.set('sekitei:open',d.open);if(d.chal)store.set('sekitei:chal',d.chal);
       store.set('sekitei:chalHist',d.chalHist);store.set('sekitei:chalName',d.chalName);}finally{quiet=false;}
     for(const k in d.open)if(d.open[k])OPEN[k]=true;   // a style opened on another device can be chosen here at once
-    renderRecords();if(typeof chalRender==='function'&&view==='chal')chalRender();}
+    renderRecords();chalAdopt();if(typeof chalRender==='function'&&view==='chal')chalRender();}
   // read the server's, put both together here, and send the result back (one at a time; a change meanwhile runs it again)
   async function sync(){if(!loginSigned&&box.dataset.state!=='load')return;clearTimeout(pushT);
     if(running){again=true;return running;}
@@ -4776,7 +4882,7 @@ function openGate(){
   {const show=chalReadyToPlay();$('gateChal').style.display=show?'':'none';document.querySelector('.gate-sep2').style.display=show?'':'none';}
   setTimeout(()=>{if(!g.hidden)(info?$('gateCont'):$('gateNew')).focus({preventScroll:true});},1600);
 }
-// the first visit: the same garden fading in, then はじめての方へ (the guided lesson, then a 六間・普通 garden)
+// the first visit: the same garden fading in, then はじめての方へ (the guided lesson, then a 石6つ・普通 garden)
 // or すぐに遊ぶ (that garden straight away, on its card). はじめの説明 is not shown by itself; 遊び方を読む opens it.
 function openFirst(){
   $('gateMenu').hidden=true;$('gateFirst').hidden=false;
@@ -4807,14 +4913,14 @@ const VISIT=(()=>{const today=new Date();today.setHours(0,0,0,0);let v=store.get
 track('visit_start',{...VISIT,entry:shared?'shared_link':adminTut?'lesson_link':firstVisit?'first_screen':'title_screen'});
 if(shared){setToro(shared.t);start(shared.N,shared.d,shared.sd);if(firstVisit)openIntro();}
 else{
-  // the garden left last time opens again (a new visitor gets a new 六間・普通 garden)
+  // the garden left last time opens again (a new visitor gets a new 石6つ・普通 garden)
   if(last&&typeof last==='object'&&SIZES[last.N]){if(last.t===1&&!toro)setToro(true);start(last.N,last.d,last.seed);}else start(6,0,randomSeed(6,0));
   // then the choice of garden: straight away, or after はじめの説明 on a first visit
   if(adminTut)tutStart(adminTut);
   else if(firstVisit)openFirst();else openGate();}   // the first visit opens on two doors
 })();
 
-// ---- the first screen: the drawing is a 六間 garden (mosses 0 and 1 only, like every 六間 garden) solved one move at a time, over and over ----
+// ---- the first screen: the drawing is a 石6つ garden (mosses 0 and 1 only, like every 石6つ garden) solved one move at a time, over and over ----
 // It plays only while the first screen is shown; with reduced motion, the solved garden stands still.
 (function gateAnim(){
   const g=document.getElementById('gateBoard');if(!g)return;

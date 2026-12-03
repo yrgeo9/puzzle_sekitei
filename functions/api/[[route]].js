@@ -129,7 +129,9 @@ export function cleanData(d) {
   const c = d.chal;
   if (c && typeof c === 'object' && typeof c.day === 'string' && DAY.test(c.day) && c.r && typeof c.r === 'object') {
     const r = {};
-    for (const k of DANS) { const v = c.r[k]; if (v && typeof v === 'object') { r[k] = { st: v.st ? 1 : 0, done: v.done ? 1 : 0 }; if (v.gave && v.done) r[k].gave = 1; } }
+    for (const k of DANS) { const v = c.r[k]; if (v && typeof v === 'object') { r[k] = { st: v.st ? 1 : 0, done: v.done ? 1 : 0 }; if (v.gave && v.done) r[k].gave = 1;
+        // 今日の庭: when the 段 was begun (the time counts from it on every device)
+        if (Number.isInteger(v.t0) && v.t0 > 1.6e12 && v.t0 < Date.now() + 864e5) r[k].t0 = v.t0; } }
     out.chal = { day: c.day, r };
   }
   if (d.chalHist && typeof d.chalHist === 'object') {

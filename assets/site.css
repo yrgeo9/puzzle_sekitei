@@ -196,6 +196,8 @@ body{word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
 .topbtns{display:flex;gap:8px;align-items:center}
 aside .seg{display:flex;width:100%;box-sizing:border-box;border-bottom:1px solid var(--line)}
 aside .seg button{flex:1;padding:9px 2px;font-size:13px;margin-bottom:-1px;white-space:nowrap;letter-spacing:0}
+.sizeSeg .szl{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.sizeSeg .szl small{font-size:11px;font-weight:500;letter-spacing:0;opacity:.8}
 /* sub-headings inside 庭の種類: quiet labels, no seal mark */
 .sublabel{margin:30px 0 0;font-size:12px;color:var(--muted);letter-spacing:.14em}
 .segnote{margin-top:8px!important}
@@ -1248,7 +1250,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 /* the four buttons share the row by what they hold ([石｜砂紋] and 教えを乞う need more than 休憩), and none is
    ever narrower than its own words; on narrow phones the type steps down with the screen */
 .tools,.stage .tools{grid-template-columns:minmax(min-content,1.35fr) minmax(min-content,1fr) minmax(min-content,.85fr) minmax(min-content,.85fr) minmax(min-content,.85fr)}
-.tools:has(#resetBtn[hidden]),.stage .tools:has(#resetBtn[hidden]){grid-template-columns:minmax(min-content,1.35fr) minmax(min-content,1fr) minmax(min-content,.85fr) minmax(min-content,.85fr)}
+.tools:has(#resetBtn[hidden]),.stage .tools:has(#resetBtn[hidden]),.tools:has(#pauseBtn[hidden]),.stage .tools:has(#pauseBtn[hidden]){grid-template-columns:minmax(min-content,1.35fr) minmax(min-content,1fr) minmax(min-content,.85fr) minmax(min-content,.85fr)}
 /* 均す: the one button that clears the board, set apart in red */
 .tools .btn.danger{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 70%,var(--line))}
 .tools .btn.danger small{color:color-mix(in srgb,var(--shu) 50%,var(--muted));opacity:.85}
@@ -1340,7 +1342,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 #sameBtn,#nextBtn{white-space:normal;line-height:1.35;padding:8px 6px}   /* a long style name (with 灯籠あり) may take two lines */
 
 
-/* the first 十間 garden: two stones in every row and column */
+/* the first 石20 garden: two stones in every row and column */
 .tenfig{display:flex;justify-content:center;margin:2px 0}
 .mini.tenmini{grid-template-columns:repeat(10,13px);border-width:2px}
 .tenrule{margin:2px 0 0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.6;text-align:center;color:var(--ink)}
@@ -1350,7 +1352,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (max-width:820px){.tenrule{font-size:14px}.mini.tenmini{grid-template-columns:repeat(10,12px)}}
 .torofig .mini.toro{grid-template-columns:repeat(4,30px)}
 
-/* the first screen: a 六間 garden solved one move at a time */
+/* the first screen: a 石6つ garden solved one move at a time */
 #gateBoard .gb-cell{fill:var(--sand);stroke:color-mix(in srgb,var(--curb-dk) 55%,transparent);stroke-width:.6}
 #gateBoard .gb-frame{fill:none;stroke:var(--curb);stroke-width:3}
 #gateBoard .gb-lit{fill:var(--hl);opacity:0;transition:opacity .35s}

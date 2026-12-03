@@ -7,7 +7,10 @@
 //   ADMIN_TOKEN  （任意）管理用の合言葉。16文字以上。これを知っている人だけが記録を除外できる
 //
 //   GET  /api/chal?day=YYYY-MM-DD   {day, rows:[{id, name, t:{段:秒}, hidden?}], admin}   その日の記録
-//   POST /api/chal                  {day, name, t:{段:秒}}   自分の記録（段ごとに最初の1回だけ受け付ける）
+//   POST /api/chal                  {day, name, t:{段:秒}, h:{段:洞察の回数}}   自分の記録（段ごとに最初の1回だけ受け付ける）
+//        始めた時刻が届いている段は、「サーバーの時刻で数えた経過時間＋洞察1回につき60秒」より短い時間にはしない
+//        （端末の時計を戻して時間を縮めることはできない）
+//   POST /api/chal/start            {day, dan}                その段を始めた（サーバーの時刻で、最初の1回だけ覚える）
 //   POST /api/chal/name             {day, name}               お名前を変える（その日の記録があるとき）
 //   POST /api/chal/hide             {id, hidden}              管理: その人を除外する／戻す（X-Admin-Token）
 
@@ -30,6 +33,10 @@ const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
 const daysNow = (now = Date.now()) => [dayOf(now - 864e5), dayOf(now), dayOf(now + 864e5)];
 // 読むだけなら昨日のランキング用にもう1日前まで（端末の日付が日本時間でも、UTCで2日前になることがある）
 const daysRead = (now = Date.now()) => [dayOf(now - 2 * 864e5), ...daysNow(now)];
+// 書き込みは日本時間の今日まで（端末の日付やタイムゾーンを進めて、明日の庭の記録を先に作ることはできない）
+const canWrite = (day, now = Date.now()) => daysNow(now).includes(day) && day <= dayOf(now + 9 * 36e5);
+// 洞察の回数: 段ごとに 0〜999 の整数
+const cleanHints = h => { const o = {}; if (h && typeof h === 'object') for (const k of ['1', '2', '3', '4', '5', '6']) if (Number.isInteger(h[k]) && h[k] >= 0 && h[k] < 1000) o[k] = h[k]; return o; };
 
 // ---- お名前の点検（ゲーム側の chalNameCheck と同じ考え方）。だめなら '' にして、ゲーム側が自動の名前を出す
 const NG = ['しね', 'ころす', 'ころせ', 'きちがい', 'ちんこ', 'ちんぽ', 'まんこ', 'おっぱい', 'せっくす', 'えろ', 'ふぇら', 'れいぷ', 'やりまん', 'やりちん',
@@ -70,6 +77,7 @@ async function db(env) {
       D.prepare('CREATE TABLE IF NOT EXISTS chal (day TEXT NOT NULL, pid TEXT NOT NULL, name TEXT NOT NULL, t TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, pid))'),
       D.prepare('CREATE TABLE IF NOT EXISTS chal_ban (pid TEXT PRIMARY KEY, at INTEGER NOT NULL)'),
       D.prepare('CREATE TABLE IF NOT EXISTS chal_rate (k TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL)'),
+      D.prepare('CREATE TABLE IF NOT EXISTS chal_start (day TEXT NOT NULL, pid TEXT NOT NULL, dan TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, pid, dan))'),
     ]);
     ready = true;
   }
@@ -129,22 +137,32 @@ export async function onRequest({ request, env }) {
       return json({ ok: true });
     }
 
-    if ((route === '' || route === 'name') && m === 'POST') {
+    if ((route === '' || route === 'name' || route === 'start') && m === 'POST') {
       const pid = await pidOf(request.headers.get('X-Chal-Key'));
       if (!pid) return json({ error: 'key' }, 400);
       const b = await readJson(request);
-      if (!b || !DAY.test(b.day || '') || !daysNow().includes(b.day)) return json({ error: 'day' }, 400);
+      if (!b || !DAY.test(b.day || '') || !canWrite(b.day)) return json({ error: 'day' }, 400);
       const ip = request.headers.get('CF-Connecting-IP') || '';
       const ipk = 'ip:' + (await sha(today + ':' + ip + ':' + (env.ADMIN_TOKEN || 'sekitei'))).slice(0, 32);
       if (await overLimit(D, today, [['key:' + pid, PER_KEY], [ipk, PER_IP]])) return json({ error: 'limit' }, 429);
       const name = cleanName(b.name), now = Date.now();
+      if (route === 'start') {
+        const dan = String(b.dan);
+        if (!/^[1-6]$/.test(dan)) return json({ error: 'dan' }, 400);
+        await D.prepare('INSERT INTO chal_start (day, pid, dan, at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(day, pid, dan) DO NOTHING').bind(b.day, pid, dan, now).run();
+        const r = await D.prepare('SELECT at FROM chal_start WHERE day = ?1 AND pid = ?2 AND dan = ?3').bind(b.day, pid, dan).first();
+        return json({ ok: true, at: r ? r.at : now, now });
+      }
       const row = await D.prepare('SELECT t FROM chal WHERE day = ?1 AND pid = ?2').bind(b.day, pid).first();
       if (route === 'name') {
         if (row) await D.prepare('UPDATE chal SET name = ?3 WHERE day = ?1 AND pid = ?2').bind(b.day, pid, name).run();
         return json({ ok: true, id: pid });
       }
       // 段ごとに最初の記録だけ（あとから速い時間で上書きはできない）
-      const t = { ...(row ? JSON.parse(row.t) : {}) }, add = cleanTimes(b.t);
+      const t = { ...(row ? JSON.parse(row.t) : {}) }, add = cleanTimes(b.t), hints = cleanHints(b.h);
+      // the server's own count from the start it was told of: the time is never shorter than that (plus 60 s for each 洞察)
+      const st = await D.prepare('SELECT dan, at FROM chal_start WHERE day = ?1 AND pid = ?2').bind(b.day, pid).all();
+      for (const r of st.results || []) if (r.dan in add) add[r.dan] = Math.min(86399, Math.max(add[r.dan], Math.floor((now - r.at) / 1000) + 60 * (hints[r.dan] || 0)));
       for (const k in add) if (!(k in t)) t[k] = add[k];
       if (!Object.keys(t).length) return json({ error: 'times' }, 400);
       await D.prepare('INSERT INTO chal (day, pid, name, t, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(day, pid) DO UPDATE SET name = excluded.name, t = excluded.t')
@@ -154,6 +172,7 @@ export async function onRequest({ request, env }) {
         await D.batch([
           D.prepare('DELETE FROM chal WHERE day < ?1').bind(dayOf(now - KEEP_DAYS * 864e5)),
           D.prepare('DELETE FROM chal_rate WHERE day < ?1').bind(dayOf(now - 2 * 864e5)),
+          D.prepare('DELETE FROM chal_start WHERE day < ?1').bind(dayOf(now - 3 * 864e5)),
         ]);
       }
       return json({ ok: true, id: pid, t });
