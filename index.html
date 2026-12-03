@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-yigYbd9ChuWmL2dnyzxA0Q4WjYbOiD/Mzr9g7cR02/0=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-oC9uVwpg9fI79iCO1gENzKr4HnLo7R3ze785MfeRiOE=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -1633,7 +1633,7 @@ button{touch-action:manipulation}
       </div>
       <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
     </section>
-    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/"><b>解き方のコツ</b><span>庭の様式ごとに、よく出る形と考え方を紹介しています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つ（6×6マス）の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
+    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つ（6×6マス）の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
     <section data-tab="tips" id="tipsTop" class="tipsnav">
       <h2>解き方のコツ</h2>
       <ul class="readlinks exfirst"><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つ（6×6マス）の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li></ul><ol class="tipnav" id="tipNav" aria-label="解き方のコツの目次"></ol>
@@ -3255,11 +3255,25 @@ function pauseGame(){
   $('resumeBtn').onclick=()=>{S.started=true;hideVeil();startClock();};
 }
 $('pauseBtn').onclick=pauseGame;
-// the name at the top left: from 遊び方・コツ・記録… (or 庭を変える) back to the garden; on the garden itself it does nothing
+// the name at the top left: from 遊び方・コツ・記録… (or 庭を変える) back to the garden; on the garden itself, after a question, back to the title screen
 $('brandHome').addEventListener('click',e=>{e.preventDefault();
   if(!$('gate').hidden)return;
   if(pick.open){Sound.play('tap');closePick();return;}
-  if(view!=='game'){Sound.play('tap');toGame();}});
+  if(view!=='game'){Sound.play('tap');toGame();return;}
+  askTitleScreen();});
+function askTitleScreen(){
+  $('askTitle').textContent='タイトルに戻る';$('askNo').textContent='やめる';phrase($('askText'),'タイトル画面に戻りますか？');
+  $('askYes').textContent='戻る';
+  $('askNote').textContent=tut?'練習の進み具合は記録されません。次に練習するときは、はじめからになります。'
+    :S&&S.chal&&!S.done&&S.started?'今日の庭のタイマーは止まりません。「続きから」で庭に戻れます。'
+    :S&&!S.done&&(S.started||S.time>0||S.cells.some(v=>v))?'いまの庭は保存され、「続きから」で同じところに戻れます。':'';
+  askDo=toTitleScreen;
+  try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}Sound.play('tap');}
+function toTitleScreen(){
+  if(tut){tutQuitTrack('title');tutLeave();   // the garden from before the lesson (or a new 石6つ・普通 one) waits behind, on its card
+    const ready=()=>{if(S&&!S.tut)openGate();else setTimeout(ready,60);};ready();return;}   // the title screen reads that garden, once it is made
+  if(S&&!S.done&&S.started&&!S.chal){S.started=false;stopClock();save();showStart();}   // like 休憩: the garden waits on its 再開する card; 今日の庭's time runs on
+  openGate();}
 
 let msgTimer=null;
 // a line may break after 、。！？： — a <wbr> goes after each (CSS keeps the rest of a phrase together)
@@ -3569,7 +3583,9 @@ const PHONE=matchMedia('(max-width:820px)');
 var view='game',viewPushed=false;
 var backToPick=false;   // left 庭を変える for 遊び方・設定…: the garden button reads 庭を変える and opens it again
 function gLabel(){const t=document.getElementById('pick').open?'庭へ戻る':backToPick?'いつもの庭':view!=='game'?'庭へ戻る':'いつもの庭';
-  document.querySelectorAll('#gardenBtn,[data-open="garden"]').forEach(b=>b.textContent=t);fitHeader();fitTitle();}   // 庭へ戻る / 庭を変える differ in width: the title fits again
+  document.querySelectorAll('#gardenBtn,[data-open="garden"]').forEach(b=>b.textContent=t);
+  $('brandHome').title=document.getElementById('pick').open||view!=='game'?'庭へ戻る':'タイトルに戻る';   // what the name at the top left does
+  fitHeader();fitTitle();}   // 庭へ戻る / 庭を変える differ in width: the title fits again
 // back to 庭を変える (from a tab page, after its history entry has gone)
 function reopenPick(){backToPick=false;if(view==='game'){openPick(false);return;}
   const pushed=viewPushed;let t=null;const go=()=>{removeEventListener('popstate',go);clearTimeout(t);openPick(false);};
@@ -4942,6 +4958,7 @@ addEventListener('pagehide',gateLeaveTrack);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')gateLeaveTrack();});   // phones often switch away rather than close
 // 再訪: a return visit opens with a small garden fading in, then 続きから (the garden left half done) or 新しい庭へ.
 function openGate(){
+  const last=store.get('sekitei2:last');   // read again: the title screen is also opened from the garden (the name at the top left)
   let info=null;
   if(last&&typeof last==='object'&&SIZES[last.N]){const d=last.d===1?1:0,v=store.get(keyOf(last.N,last.seed,d));
     if(v&&typeof v==='object'&&v.done!==true){const t=num(v.time,0,1e7,0);

@@ -1461,7 +1461,7 @@ body.docpage{display:block!important;max-width:1032px;margin:0 auto!important;bo
 .doc .policy{margin-top:0}
 .doc .policy p{margin:0 0 6px}
 .doc a.btn{text-decoration:none;display:inline-flex}
-.doccta{text-align:center;margin:40px 0 0}
+.doc .doccta{text-align:center;margin:40px 0 0}
 .doccta .btn{padding:12px 30px;font-size:15px;letter-spacing:.14em}
 .doccta .ctanote{display:block;margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.04em}
 .doc .readmore{border-top:1px solid var(--line);padding-top:30px;margin-top:36px}
