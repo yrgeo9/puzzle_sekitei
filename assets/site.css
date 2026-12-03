@@ -561,7 +561,9 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--shu)}
 .chalwin{margin:2px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 .winbadges{display:flex;flex-direction:column;gap:5px;align-items:center;margin:4px 0 2px}
-.gate-chal{padding:12px;font-size:15px;letter-spacing:.14em}
+.gate-chal{padding:12px;font-size:15px;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);box-shadow:none}   /* like the header's 今日の庭 */
+.gate-chal:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu);border-color:color-mix(in srgb,var(--shu) 55%,transparent)}
+.gate-chal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
 .chaltabs button.locked{background:transparent;color:var(--muted);border-style:dashed}
 .chaltabs button.gave b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}   /* given up today */
 .chaltabs button.locked b{opacity:.6}
@@ -1390,7 +1392,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (min-width:600px){.readlinks.two{grid-template-columns:1fr 1fr}}
 .readlinks.exfirst{margin:0 0 14px}
 .readlinks.faqfirst{margin:16px 0 0}
-/* the site's first screen: the three guides (遊び方ガイド・ゲームモード・特長), added by build_seo.py */
+/* the site's first screen: the three guides (石庭ぱずるとは・特長・ゲームモード), added by build_seo.py */
 .gate-guide{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-top:22px;border-top:1px solid var(--line);animation:gateMenu .8s ease-out 1.8s both}
 .gate-guide a{display:block;padding:9px 14px 10px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);text-decoration:none;text-align:left}
 .gate-guide a:hover{border-color:var(--ink)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-vVVxvNLtFYsuzKlZ0IYT0Hycm7lRuIMuH+HqTiJ+q5E=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-hYf+9VUCjvrtuatSFBGePiKr3bgPMg5K0voYUlIu0X4=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -593,7 +593,9 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--shu)}
 .chalwin{margin:2px 0 0;font-size:12px;text-align:center;color:var(--muted)}
 .winbadges{display:flex;flex-direction:column;gap:5px;align-items:center;margin:4px 0 2px}
-.gate-chal{padding:12px;font-size:15px;letter-spacing:.14em}
+.gate-chal{padding:12px;font-size:15px;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);box-shadow:none}   /* like the header's 今日の庭 */
+.gate-chal:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu);border-color:color-mix(in srgb,var(--shu) 55%,transparent)}
+.gate-chal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
 .chaltabs button.locked{background:transparent;color:var(--muted);border-style:dashed}
 .chaltabs button.gave b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}   /* given up today */
 .chaltabs button.locked b{opacity:.6}
@@ -1422,7 +1424,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (min-width:600px){.readlinks.two{grid-template-columns:1fr 1fr}}
 .readlinks.exfirst{margin:0 0 14px}
 .readlinks.faqfirst{margin:16px 0 0}
-/* the site's first screen: the three guides (遊び方ガイド・ゲームモード・特長), added by build_seo.py */
+/* the site's first screen: the three guides (石庭ぱずるとは・特長・ゲームモード), added by build_seo.py */
 .gate-guide{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px;padding-top:22px;border-top:1px solid var(--line);animation:gateMenu .8s ease-out 1.8s both}
 .gate-guide a{display:block;padding:9px 14px 10px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);text-decoration:none;text-align:left}
 .gate-guide a:hover{border-color:var(--ink)}
@@ -1631,7 +1633,7 @@ button{touch-action:manipulation}
       </div>
       <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
     </section>
-    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="features/"><b>石庭ぱずるの特長</b><span>静かに没頭できる、推理だけで解けるなど、石庭ぱずるが届けたい楽しさです。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
+    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="rules/"><b>遊び方ガイド</b><span>3つの決まりごとと、石・砂紋の置き方、画面の使い方です。</span></a></li><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="features/"><b>石庭ぱずるの特長</b><span>静かに没頭できる、推理だけで解けるなど、石庭ぱずるが届けたい楽しさです。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/"><b>解き方のコツ</b><span>庭の様式ごとに、よく出る形と考え方を紹介しています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
     <section data-tab="tips" id="tipsTop" class="tipsnav">
       <h2>解き方のコツ</h2>
       <ul class="readlinks exfirst"><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li></ul><ol class="tipnav" id="tipNav" aria-label="解き方のコツの目次"></ol>
@@ -2121,7 +2123,7 @@ button{touch-action:manipulation}
       <hr class="gate-sep" id="gateSep">
       <button type="button" class="btn gate-new" id="gateNew">新しい庭へ</button>
       <hr class="gate-sep gate-sep2">
-      <button type="button" class="btn gate-chal" id="gateChal">今日の庭</button>
+      <button type="button" class="btn gate-chal" id="gateChal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button>
     </div>
     <div class="gate-menu" id="gateFirst" hidden>
       <button type="button" class="btn primary gf-b" id="gateLearn"><span class="gc-h">はじめる</span><span class="gc-s">小さな庭で、遊び方を1つずつ覚えます（約1分）</span></button>
@@ -2155,18 +2157,6 @@ button{touch-action:manipulation}
         </ol>
       </section>
       <section>
-        <h2>所作</h2>
-        <div class="legend">
-          <div class="sw"><div class="s"></div></div><span>「石」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>して石を置く・取る</span>
-          <div class="sw"><div class="d"></div></div><span>「砂紋」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>（または右クリック）で「石なし」のマスに砂紋を引く・消す<br><span class="w-touch">なぞる</span><span class="w-pc">ドラッグする</span>と続けて引いたり消したりできます</span>
-          <span class="pm-mode" aria-hidden="true"><span class="mopt on"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt"><i class="modeicon ring"></i>砂紋</span></span><span>押すたびに、「石」モードと「砂紋」モードが切り替わります</span>
-          <span class="minibtn" aria-hidden="true">一手戻す</span><span>直前の操作を元に戻せます</span>
-          <span class="minibtn" aria-hidden="true">休憩</span><span>タイマーを一時停止できます</span>
-          <span class="minibtn" aria-hidden="true">洞察</span><span>次の一手とその理由を示します</span>
-          <span class="minibtn" aria-hidden="true">均す</span><span>置いた石と砂紋をすべて取り除きます</span>
-        </div>
-      </section>
-      <section>
         <div class="basics">
           <p class="basicshead">もし迷ったら</p>
           <p class="basicslead">石を置く場所に迷ったときに見るとよいところを、3つに絞ってお伝えします。</p>
@@ -2176,12 +2166,10 @@ button{touch-action:manipulation}
             <li><b>苔のまわりに、石が入るマスはないか</b><span>苔のまわりで空いているマスの数が、苔の数と同じなら、そのマスに石が入ります。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i></div><figcaption>空きが1マス・苔は「1」</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
           </ol>
         </div>
-        <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
       </section>
     </div>
     <!-- /gate-learn -->
-    <nav class="gate-guide" data-site="1" aria-label="石庭ぱずるの案内"><a href="rules/" data-go="rules"><b>遊び方ガイド</b><span>3つの決まりごとと、石・砂紋の置き方</span></a><a href="modes/" data-go="modes"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度、12種類の庭の違い</span></a><a href="features/" data-go="features"><b>石庭ぱずるの特長</b><span>静かに考える時間を楽しむ、推理のパズル</span></a></nav>
-    <nav class="gate-reads" aria-label="読みもの"><a href="intro/">石庭ぱずるとは</a><a href="tips/example/">例題で学ぶ解き方</a><a href="faq/">よくある質問</a></nav>
+    <nav class="gate-guide" data-site="1" aria-label="石庭ぱずるの案内"><a href="intro/" data-go="intro"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと楽しみ方</span></a><a href="features/" data-go="features"><b>石庭ぱずるの特長</b><span>静かに考える時間を楽しむ、推理のパズル</span></a><a href="modes/" data-go="modes"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度、12種類の庭の違い</span></a></nav>
     <footer class="gate-foot"><nav aria-label="規約"><a href="about/" data-doc="aboutTop">このサイトについて</a><a href="terms/" data-doc="terms">利用規約</a><a href="privacy/" data-doc="policy">プライバシーポリシー</a></nav><div>© 石庭ぱずる</div></footer>
   </div>
   </div>
@@ -2397,6 +2385,7 @@ const Sound=(function(){
   const vol=(v,d)=>{v=Number(v);return Number.isFinite(v)&&v>=0&&v<=1?v:d;};
   // every slider starts at 70%; the K factors make that the right loudness (master .7 × BGM .7 × BGM_K = the old .35, × SE .7 × SE_K = the old .7)
   const BGM_K=.35/.49,SE_K=.7/.49;
+  const MASTER_K=.7;   // the whole game 30% quieter than before (v3.0.4), the 音量 slider still reads the same
   let prefs={bgm:true,se:true,bgmVol:.7,seVol:.7,mute:false,vol:.7,v:3};
   try{const p=JSON.parse(localStorage.getItem(PREF_KEY));
     // volumes saved before the 70% scale (no v:3) are left behind; on/off and 消音 are kept
@@ -2419,7 +2408,7 @@ const Sound=(function(){
     if(ctx&&(ctx.state==='closed'||ctx.state==='interrupted'))teardown();
     if(!ctx){
       try{ctx=new AC();}catch(e){return false;}
-      master=ctx.createGain();master.gain.value=prefs.mute?0:prefs.vol;master.connect(ctx.destination);   // 消音 and the overall volume
+      master=ctx.createGain();master.gain.value=prefs.mute?0:prefs.vol*MASTER_K;master.connect(ctx.destination);   // 消音 and the overall volume
       seBus=ctx.createGain();seBus.gain.value=prefs.seVol*SE_K;seBus.connect(master);
       bgmBus=ctx.createGain();bgmBus.gain.value=0;bgmBus.connect(master);
       bgmDry=ctx.createGain();bgmDry.gain.value=1;bgmDry.connect(bgmBus);
@@ -2688,7 +2677,7 @@ const Sound=(function(){
     else if(k==='se'){prefs.se=!!v;}
     else if(k==='bgmVol'){prefs.bgmVol=vol(v,prefs.bgmVol);if(ctx&&bgmOn){const t=ctx.currentTime;bgmBus.gain.cancelScheduledValues(t);bgmBus.gain.setTargetAtTime(prefs.bgmVol*BGM_K,t,.05);}}
     else if(k==='seVol'){prefs.seVol=vol(v,prefs.seVol);if(ctx)seBus.gain.setTargetAtTime(prefs.seVol*SE_K,ctx.currentTime,.03);}
-    else if(k==='mute'||k==='vol'){if(k==='mute')prefs.mute=!!v;else prefs.vol=vol(v,prefs.vol);if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);if(prefs.mute||k==='vol'){master.gain.setTargetAtTime(prefs.mute?0:prefs.vol,t,.03);if(prefs.mute)master.gain.setValueAtTime(0,t);}else master.gain.setValueAtTime(prefs.vol,t);}}   // 消音 cuts at once, so the press itself is silent; turning sound back on is heard at once, at the usual volume
+    else if(k==='mute'||k==='vol'){if(k==='mute')prefs.mute=!!v;else prefs.vol=vol(v,prefs.vol);if(ctx){const t=ctx.currentTime;master.gain.cancelScheduledValues(t);if(prefs.mute||k==='vol'){master.gain.setTargetAtTime(prefs.mute?0:prefs.vol*MASTER_K,t,.03);if(prefs.mute)master.gain.setValueAtTime(0,t);}else master.gain.setValueAtTime(prefs.vol*MASTER_K,t);}}   // 消音 cuts at once, so the press itself is silent; turning sound back on is heard at once, at the usual volume
     savePrefs();
   }
   // hold(true) fades the music out without touching the BGM setting; hold(false) brings it back if BGM is on
@@ -4917,7 +4906,6 @@ function gateLeaveTrack(){if(!GATE||GATE.done||$('gate').hidden)return;GATE.done
   track('gate_leave',{screen:GATE.screen,seconds:secSince(GATE.t),ready_ms:GATE.ready_ms,transport_type:'beacon'});}
 addEventListener('pagehide',gateLeaveTrack);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')gateLeaveTrack();});   // phones often switch away rather than close
-const gateLearnBtns=f=>document.querySelectorAll('.gate-learn [data-tut]').forEach(b=>b.onclick=f);
 // 再訪: a return visit opens with a small garden fading in, then 続きから (the garden left half done) or 新しい庭へ.
 function openGate(){
   let info=null;
@@ -4932,7 +4920,6 @@ function openGate(){
   $('gateCont').onclick=()=>{gateChoice('continue');leave();};   // the garden is already open behind, on its card (再開する)
   $('gateNew').onclick=()=>{gateChoice('new_garden');leave();openPick(true);};
   $('gateChal').onclick=()=>{gateChoice('challenge');leave();openChal();};
-  gateLearnBtns(()=>{gateChoice('learn');leave();tutStart('intro');});   // 基本を学ぶ in the 遊び方 shown on the first screen
   {const show=chalReadyToPlay();$('gateChal').style.display=show?'':'none';document.querySelector('.gate-sep2').style.display=show?'':'none';}
   setTimeout(()=>{if(!g.hidden)(info?$('gateCont'):$('gateNew')).focus({preventScroll:true});},1600);
 }
@@ -4944,7 +4931,6 @@ function openFirst(){
   const leave=()=>{store.set('sekitei:intro',1);Sound.hold(false);g.classList.add('leave');setTimeout(()=>{g.hidden=true;g.classList.remove('leave');},420);};
   $('gateLearn').onclick=()=>{gateChoice('learn');leave();introThenPick=true;tutStart('intro');};   // first: its card says 庭へ向かう, and leads to the garden
   $('gatePlay').onclick=()=>{gateChoice('play_now');leave();openPick(true);};   // straight to 庭の様式
-  gateLearnBtns(()=>{gateChoice('learn');leave();introThenPick=true;tutStart('intro');});
   setTimeout(()=>{if(!g.hidden)$('gateLearn').focus({preventScroll:true});},1600);
 }
 // a shared link (?n=&d=&g=, or the older ?s= with the number) opens exactly that garden; every value is range-checked
