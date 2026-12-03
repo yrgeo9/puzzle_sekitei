@@ -1398,6 +1398,16 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-guide b{font-family:var(--display);font-size:14.5px;letter-spacing:.1em}
 .gate-guide span{display:block;font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:1px;letter-spacing:.02em}
 .gate-guide+.gate-reads{margin-top:-10px}
+/* the first screen also shows 遊び方 (「石庭ぱずる」とは・決まりごと・所作・もし迷ったら), copied from the side panel by build_terms.py */
+.gate-learn{width:100%;text-align:left;display:flex;flex-direction:column;gap:26px;padding-top:24px;border-top:1px solid var(--line);animation:gateMenu .8s ease-out 1.8s both}
+.gate-learn section+section{border-top:1px solid var(--line);padding-top:24px}
+.gate-learn h2{font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.gate-learn h2::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
+.gate-learn ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.gate-learn p{margin:0}
+.gate-learn .intro-rules{margin:0 0 8px;padding-left:0}
+.gate-learn .basics{margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){.gate-learn{animation:none}}
 .gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
 .gate-foot a{color:inherit;text-underline-offset:3px}
 .gate-foot a+a::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line);text-decoration:none}
@@ -1486,3 +1496,14 @@ body.docpage{display:block!important;max-width:1032px;margin:0 auto!important;bo
 .doc .lead a{color:var(--ink);text-underline-offset:3px}
 @media (max-width:480px){.doc .modetab{font-size:12.5px}.doc .modetab th,.doc .modetab td{padding:6px 7px}}
 @media (max-width:480px){.docpage .brandname{font-size:20px;letter-spacing:.12em}.doc h1{font-size:21px}}
+
+.doc .shots{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:16px 0 8px}
+.doc .shots img{display:block;box-sizing:border-box;max-width:100%;height:auto;border:1px solid var(--line);border-radius:3px;background:var(--paper,#fbfaf7)}
+.doc .shots.one img{width:340px}
+.doc .shots.two img{width:calc((100% - 12px) / 2);max-width:300px}
+.doc .shots.three img{width:calc((100% - 24px) / 3);max-width:220px}
+.doc .figrules{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:16px 34px;margin:16px 0 8px}
+.doc .figrules .mini{grid-template-columns:repeat(var(--c),20px)}
+.doc .figrules .cntfig .mini{grid-template-columns:repeat(5,20px)}
+@media (max-width:480px){.doc .shots.three{gap:6px}.doc .shots.three img{width:calc((100% - 12px) / 3)}
+  .doc .figrules{gap:12px 18px}.doc .figrules .mini,.doc .figrules .cntfig .mini{grid-template-columns:repeat(5,15px)}}

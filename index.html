@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-nZ9f3hrgJ4/d3eNpf3FRZRx7e0GN/lD4D6Fw5LHEIIc=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-0HQHrlFFb1pxlCjSlZzjyMqU4ML0Y9BTAXcwUdHU2is=' 'sha256-vVVxvNLtFYsuzKlZ0IYT0Hycm7lRuIMuH+HqTiJ+q5E=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -1430,6 +1430,16 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-guide b{font-family:var(--display);font-size:14.5px;letter-spacing:.1em}
 .gate-guide span{display:block;font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:1px;letter-spacing:.02em}
 .gate-guide+.gate-reads{margin-top:-10px}
+/* the first screen also shows 遊び方 (「石庭ぱずる」とは・決まりごと・所作・もし迷ったら), copied from the side panel by build_terms.py */
+.gate-learn{width:100%;text-align:left;display:flex;flex-direction:column;gap:26px;padding-top:24px;border-top:1px solid var(--line);animation:gateMenu .8s ease-out 1.8s both}
+.gate-learn section+section{border-top:1px solid var(--line);padding-top:24px}
+.gate-learn h2{font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.gate-learn h2::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
+.gate-learn ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.gate-learn p{margin:0}
+.gate-learn .intro-rules{margin:0 0 8px;padding-left:0}
+.gate-learn .basics{margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){.gate-learn{animation:none}}
 .gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
 .gate-foot a{color:inherit;text-underline-offset:3px}
 .gate-foot a+a::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line);text-decoration:none}
@@ -1479,7 +1489,7 @@ button{touch-action:manipulation}
 {"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"石庭ぱずる","alternateName":["石庭パズル","せきていぱずる"],"url":"https://puzzle-sekitei.jp/",
  "description":"ブラウザで遊べる無料の和風パズルゲーム。苔の数字を手がかりに、枯山水の庭へ石を置くロジックパズル（論理パズル）です。どの庭も推理だけで解けます。",
  "inLanguage":"ja","genre":["パズル","パズルゲーム","ロジックパズル","論理パズル","ペンシルパズル","推理パズル"],
- "keywords":"パズル, 無料パズル, パズルゲーム, ロジックパズル, 論理パズル, ペンシルパズル, 推理パズル, 頭の体操, 和風, 枯山水","applicationCategory":"GameApplication","operatingSystem":"Any",
+ "applicationCategory":"GameApplication","operatingSystem":"Any",
  "gamePlatform":["Web browser"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
 </script>
 <script type="application/ld+json">
@@ -1596,19 +1606,6 @@ button{touch-action:manipulation}
         </li>
 
       </ol>
-      <!-- 遊び方から外した決まりごと（石20の石2個・灯籠）。別ページで再掲載するときのために残しています。<template> の中は画面に出ません（灯籠の最初のカードは、ここの図を使います）。 -->
-      <template id="laterRules">
-      <p class="tennote">（石20の庭では、石を2個ずつ置きます。）</p>
-      <div class="addrule">
-        <p class="addlabel">追加の決まりごと（灯籠ありの庭）</p>
-        <ol class="intro-rules">
-        <li class="torule">
-          <div class="mini toro plain" style="--c:4" aria-hidden="true"><i></i><i class="s r"></i><i></i><i></i><i class="r k"></i><i class="l"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">1</text></g></svg></i><i class="m">1</i><i></i><i></i><i class="r k"></i><i></i><i></i></div>
-          <div><b>灯籠に書いてある数は、光の中にある石の数です</b><span>光は上下左右へまっすぐ伸び、苔や灯籠で止まります。</span><span class="tonote">灯籠は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。光は石<i class="ico-stone" aria-hidden="true"></i>では止まりません。<br>灯籠を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、光の届くマスが見えます。</span></div>
-        </li>
-        </ol>
-      </div>
-      </template>
     </section>
     <section data-tab="rules">
       <h2>所作</h2>
@@ -2130,6 +2127,59 @@ button{touch-action:manipulation}
       <button type="button" class="btn primary gf-b" id="gateLearn"><span class="gc-h">はじめる</span><span class="gc-s">小さな庭で、遊び方を1つずつ覚えます（約1分）</span></button>
       <button type="button" class="gate-link gf-skip" id="gatePlay">ルールを知っている方は、すぐに遊ぶ</button>
     </div>
+    <!-- gate-learn: 遊び方の「石庭ぱずる」とは・決まりごと・所作・もし迷ったら の写し（build_terms.py が遊び方から作り直します。ここは直接直さないでください） -->
+    <div class="gate-learn" aria-label="遊び方">
+      <section>
+        <h2>「石庭ぱずる」とは</h2>
+        <p class="goalnote">庭に石を置いていくパズルです。<br>3つの<b>決まりごと</b>を守って、石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>
+        <div class="goalfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
+        <div class="tiprow"><p class="goaltip">石が入らないマスに「砂紋」を引きましょう。<br>次の一手が見えやすくなります。</p>
+        <div class="goalfig rkfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を置く</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>砂紋を引く</figcaption></figure></div></div>
+      </section>
+      <section>
+        <h2>決まりごと</h2>
+        <ol class="intro-rules">
+          <li>
+            <div class="cntfig" aria-hidden="true"><div class="cf-c"><div>5<i class="pip"></i></div><div>4<i class="pip"></i></div><div>3<i class="pip on"></i></div><div>2<i class="pip"></i></div><div>1<i class="pip"></i></div></div><div class="mini plain" style="--c:5"><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i></div><div class="cf-r"><div><i class="pip"></i>一</div><div><i class="pip"></i>二</div><div><i class="pip on"></i>三</div><div><i class="pip"></i>四</div><div><i class="pip"></i>五</div></div></div>
+            <div><b>どの行にも、どの列にも、石を1個置きます</b><span>盤の端の○の数が、その行・列に置く石の数です。</span></div>
+          </li>
+          <li>
+            <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div><b>石のまわりに石は置かれません</b></div>
+          </li>
+          <li>
+            <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div><b>苔に書いてある数は、まわりにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
+          </li>
+
+        </ol>
+      </section>
+      <section>
+        <h2>所作</h2>
+        <div class="legend">
+          <div class="sw"><div class="s"></div></div><span>「石」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>して石を置く・取る</span>
+          <div class="sw"><div class="d"></div></div><span>「砂紋」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>（または右クリック）で「石なし」のマスに砂紋を引く・消す<br><span class="w-touch">なぞる</span><span class="w-pc">ドラッグする</span>と続けて引いたり消したりできます</span>
+          <span class="pm-mode" aria-hidden="true"><span class="mopt on"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt"><i class="modeicon ring"></i>砂紋</span></span><span>押すたびに、「石」モードと「砂紋」モードが切り替わります</span>
+          <span class="minibtn" aria-hidden="true">一手戻す</span><span>直前の操作を元に戻せます</span>
+          <span class="minibtn" aria-hidden="true">休憩</span><span>タイマーを一時停止できます</span>
+          <span class="minibtn" aria-hidden="true">洞察</span><span>次の一手とその理由を示します</span>
+          <span class="minibtn" aria-hidden="true">均す</span><span>置いた石と砂紋をすべて取り除きます</span>
+        </div>
+      </section>
+      <section>
+        <div class="basics">
+          <p class="basicshead">もし迷ったら</p>
+          <p class="basicslead">石を置く場所に迷ったときに見るとよいところを、3つに絞ってお伝えします。</p>
+          <ol>
+            <li><b>石のまわりと、揃った行・列に砂紋を引く</b><span>石を置いたら、まわりの8マスと、石が揃った行・列の残りに砂紋を引きます。置けるマスが絞られて、次の一手が見えてきます。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>石を1つ置く</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i></div><figcaption>まわりと行・列に砂紋</figcaption></figure></div></li>
+            <li><b>石を置けるマスが1つしかない行・列はないか</b><span>石を置けるマスが1つしかなければ、そのマスに石が入ります。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>空きは1マスだけ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:6"><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
+            <li><b>苔のまわりに、石が入るマスはないか</b><span>苔のまわりで空いているマスの数が、苔の数と同じなら、そのマスに石が入ります。</span><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i></div><figcaption>空きが1マス・苔は「1」</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><figcaption>そのマスに石</figcaption></figure></div></li>
+          </ol>
+        </div>
+        <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
+      </section>
+    </div>
+    <!-- /gate-learn -->
     <nav class="gate-guide" data-site="1" aria-label="石庭ぱずるの案内"><a href="rules/" data-go="rules"><b>遊び方ガイド</b><span>3つの決まりごとと、石・砂紋の置き方</span></a><a href="modes/" data-go="modes"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度、12種類の庭の違い</span></a><a href="features/" data-go="features"><b>石庭ぱずるの特長</b><span>静かに考える時間を楽しむ、推理のパズル</span></a></nav>
     <nav class="gate-reads" aria-label="読みもの"><a href="intro/">石庭ぱずるとは</a><a href="tips/example/">例題で学ぶ解き方</a><a href="faq/">よくある質問</a></nav>
     <footer class="gate-foot"><nav aria-label="規約"><a href="about/" data-doc="aboutTop">このサイトについて</a><a href="terms/" data-doc="terms">利用規約</a><a href="privacy/" data-doc="policy">プライバシーポリシー</a></nav><div>© 石庭ぱずる</div></footer>
@@ -2822,10 +2872,12 @@ function showTen(){store.set('sekitei:met:ten',1);
     <p class="small tensub">石20（百坪）は、中級者向けの庭です。<br>盤の端の○も、行・列ごとに2つずつ並んでいます。<br>石どうしが隣り合わないことは、これまでと同じです。</p>
     <button class="btn primary startgo" type="button" id="tenOk">わかりました</button>`,true);
   $('veilCard').classList.add('start');$('tenOk').onclick=showStart;}
+// the lantern figure on that card (a row of the board, with the light of a lantern 「1」)
+const TORO_FIG=`<div class="mini toro plain" style="--c:4" aria-hidden="true"><i></i><i class="s r"></i><i></i><i></i><i class="r k"></i><i class="l"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">1</text></g></svg></i><i class="m">1</i><i></i><i></i><i class="r k"></i><i></i><i></i></div>`;
 // the first 灯籠あり garden: before anything else about it, a card with the lantern rule (once).
 // Someone who has played a 灯籠あり garden before is not shown it.
 function showToroRule(){store.set('sekitei:met:torocard',1);
-  const li=document.querySelector('#rulesList li.torule')||$('laterRules')?.content.querySelector('li.torule'),fig=li?li.firstElementChild.outerHTML:'';
+  const li=document.querySelector('#rulesList li.torule'),fig=li?li.firstElementChild.outerHTML:TORO_FIG;
   showVeil(`<p class="vlabel">追加の決まりごと「灯籠」</p>
     <div class="tenfig torofig">${fig}</div>
     <p class="tenrule">灯籠に書いてある数は、<br>光の中にある<b>石の数</b>です</p>
@@ -4865,6 +4917,7 @@ function gateLeaveTrack(){if(!GATE||GATE.done||$('gate').hidden)return;GATE.done
   track('gate_leave',{screen:GATE.screen,seconds:secSince(GATE.t),ready_ms:GATE.ready_ms,transport_type:'beacon'});}
 addEventListener('pagehide',gateLeaveTrack);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')gateLeaveTrack();});   // phones often switch away rather than close
+const gateLearnBtns=f=>document.querySelectorAll('.gate-learn [data-tut]').forEach(b=>b.onclick=f);
 // 再訪: a return visit opens with a small garden fading in, then 続きから (the garden left half done) or 新しい庭へ.
 function openGate(){
   let info=null;
@@ -4879,6 +4932,7 @@ function openGate(){
   $('gateCont').onclick=()=>{gateChoice('continue');leave();};   // the garden is already open behind, on its card (再開する)
   $('gateNew').onclick=()=>{gateChoice('new_garden');leave();openPick(true);};
   $('gateChal').onclick=()=>{gateChoice('challenge');leave();openChal();};
+  gateLearnBtns(()=>{gateChoice('learn');leave();tutStart('intro');});   // 基本を学ぶ in the 遊び方 shown on the first screen
   {const show=chalReadyToPlay();$('gateChal').style.display=show?'':'none';document.querySelector('.gate-sep2').style.display=show?'':'none';}
   setTimeout(()=>{if(!g.hidden)(info?$('gateCont'):$('gateNew')).focus({preventScroll:true});},1600);
 }
@@ -4890,6 +4944,7 @@ function openFirst(){
   const leave=()=>{store.set('sekitei:intro',1);Sound.hold(false);g.classList.add('leave');setTimeout(()=>{g.hidden=true;g.classList.remove('leave');},420);};
   $('gateLearn').onclick=()=>{gateChoice('learn');leave();introThenPick=true;tutStart('intro');};   // first: its card says 庭へ向かう, and leads to the garden
   $('gatePlay').onclick=()=>{gateChoice('play_now');leave();openPick(true);};   // straight to 庭の様式
+  gateLearnBtns(()=>{gateChoice('learn');leave();introThenPick=true;tutStart('intro');});
   setTimeout(()=>{if(!g.hidden)$('gateLearn').focus({preventScroll:true});},1600);
 }
 // a shared link (?n=&d=&g=, or the older ?s= with the number) opens exactly that garden; every value is range-checked
