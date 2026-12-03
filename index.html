@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-hYf+9VUCjvrtuatSFBGePiKr3bgPMg5K0voYUlIu0X4=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-yigYbd9ChuWmL2dnyzxA0Q4WjYbOiD/Mzr9g7cR02/0=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -847,11 +847,11 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 /* the waves run on from row to row (6 lines a cell, so each cell ends where the next begins) and from column to column
    (a wave spans two cells: the middle column of a 3-cell figure shows its second half) */
 .intro-rules .mini.plain i.k.k{background-size:200% calc(100% / 6)}
-.intro-rules .mini.plain[style*="--c:3"] i.k.k:nth-child(n){background-position:0 0}
-.intro-rules .mini.plain[style*="--c:3"] i.k.k:nth-child(3n+2){background-position:100% 0}
-/* 5×5 決まりごと figures: columns 2 and 4 show the second half of each wave */
-.intro-rules .mini.plain[style*="--c:5"] i.k.k:nth-child(n){background-position:0 0}
-.intro-rules .mini.plain[style*="--c:5"] i.k.k:is(:nth-child(5n+2),:nth-child(5n+4)){background-position:100% 0}
+.mini.plain[style*="--c:3"] i.k.k:nth-child(n){background-position:0 0}
+.mini.plain[style*="--c:3"] i.k.k:nth-child(3n+2){background-position:100% 0}
+/* 5-column figures (決まりごと and the rest): columns 2 and 4 show the second half of each wave */
+.mini.plain[style*="--c:5"] i.k.k:nth-child(n){background-position:0 0}
+.mini.plain[style*="--c:5"] i.k.k:is(:nth-child(5n+2),:nth-child(5n+4)){background-position:100% 0}
 .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,16px)}
 .intro-rules .mini[style*="--c:5"] i.m{font-size:11px;line-height:1}
 .intro-rules li:has(.mini[style*="--c:5"]){grid-template-columns:104px minmax(0,1fr)}
@@ -1512,9 +1512,9 @@ button{touch-action:manipulation}
     <div>
       <p class="sublabel">広さ・石の数</p>
       <div class="seg sizeSeg" role="group" aria-label="広さ・石の数">
-        <button data-size="6" aria-pressed="false"><span class="szl">石6つ<small>三十六坪</small></span></button>
-        <button data-size="8" aria-pressed="true"><span class="szl">石8つ<small>六十四坪</small></span></button>
-        <button data-size="10" aria-pressed="false"><span class="szl">石20<small>百坪</small></span></button>
+        <button data-size="6" aria-pressed="false"><span class="szl">石6つ<small>6×6マス</small></span></button>
+        <button data-size="8" aria-pressed="true"><span class="szl">石8つ<small>8×8マス</small></span></button>
+        <button data-size="10" aria-pressed="false"><span class="szl">石20<small>10×10マス</small></span></button>
       </div>
       <p class="small segnote" data-note="size"></p>
       <p class="sublabel">追加の決まりごと</p>
@@ -1633,10 +1633,10 @@ button{touch-action:manipulation}
       </div>
       <button class="btn tutgo" type="button" data-tut>基本を学ぶ</button>
     </section>
-    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="rules/"><b>遊び方ガイド</b><span>3つの決まりごとと、石・砂紋の置き方、画面の使い方です。</span></a></li><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="features/"><b>石庭ぱずるの特長</b><span>静かに没頭できる、推理だけで解けるなど、石庭ぱずるが届けたい楽しさです。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/"><b>解き方のコツ</b><span>庭の様式ごとに、よく出る形と考え方を紹介しています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
+    <section data-tab="rules" class="readmore"><h2>もっと知りたい方へ</h2><ul class="readlinks"><li><a href="modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="intro/"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと特徴、楽しみ方をまとめています。</span></a></li><li><a href="tips/"><b>解き方のコツ</b><span>庭の様式ごとに、よく出る形と考え方を紹介しています。</span></a></li><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つ（6×6マス）の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
     <section data-tab="tips" id="tipsTop" class="tipsnav">
       <h2>解き方のコツ</h2>
-      <ul class="readlinks exfirst"><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li></ul><ol class="tipnav" id="tipNav" aria-label="解き方のコツの目次"></ol>
+      <ul class="readlinks exfirst"><li><a href="tips/example/"><b>例題で学ぶ解き方</b><span>石6つ（6×6マス）の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li></ul><ol class="tipnav" id="tipNav" aria-label="解き方のコツの目次"></ol>
     </section>
     <section data-tab="tips" id="tipNormal" data-tip="石6つ・石8つ">
       <h2>解き方のコツ（石6つ・石8つ）</h2>
@@ -2169,7 +2169,7 @@ button{touch-action:manipulation}
       </section>
     </div>
     <!-- /gate-learn -->
-    <nav class="gate-guide" data-site="1" aria-label="石庭ぱずるの案内"><a href="intro/" data-go="intro"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと楽しみ方</span></a><a href="features/" data-go="features"><b>石庭ぱずるの特長</b><span>静かに考える時間を楽しむ、推理のパズル</span></a><a href="modes/" data-go="modes"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度、12種類の庭の違い</span></a></nav>
+    <nav class="gate-guide" data-site="1" aria-label="石庭ぱずるの案内"><a href="intro/" data-go="intro"><b>石庭ぱずるとは</b><span>どんなパズルか、ルールと楽しみ方</span></a><a href="modes/" data-go="modes"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度、12種類の庭の違い</span></a></nav>
     <footer class="gate-foot"><nav aria-label="規約"><a href="about/" data-doc="aboutTop">このサイトについて</a><a href="terms/" data-doc="terms">利用規約</a><a href="privacy/" data-doc="policy">プライバシーポリシー</a></nav><div>© 石庭ぱずる</div></footer>
   </div>
   </div>
@@ -2688,7 +2688,7 @@ const Sound=(function(){
 
 <script>
 (function(){
-const SIZES={6:{K:1,name:'石6つ',tsubo:'三十六坪'},8:{K:1,name:'石8つ',tsubo:'六十四坪'},10:{K:2,name:'石20',tsubo:'百坪'}};
+const SIZES={6:{K:1,name:'石6つ',grid:'6×6マス'},8:{K:1,name:'石8つ',grid:'8×8マス'},10:{K:2,name:'石20',grid:'10×10マス'}};
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}if(window.sekiteiDirty)window.sekiteiDirty(k);}};
 let loginSigned=false;   // 記録の引き継ぎ: signed in (the 記録 note says where records are kept)
@@ -2787,9 +2787,9 @@ const randomSeed=(N,d)=>{const roll=()=>Math.floor(Math.random()*(DAY_BASE-1))+1
     for(let n=0;n<400;n++){const s=roll();if(P.has(keyOf(N,s,d))||(S&&s===S.seed&&S.N===N))continue;if(!generate(6,1,s,d===1,!!toro).clue.includes(2))return s;}}
   const P=new Set(playedList());let s=roll();for(let n=0;n<50&&(P.has(keyOf(N,s,d))||(S&&s===S.seed&&S.N===N));n++)s=roll();return s;};
 let pend=null;   // choices made in 庭を変える that are not applied yet (size, diff, toro)
-// a garden's style, as written on the scroll: 「石6つ（三十六坪）・普通」
-// (no lanterns is the plain garden, so it goes unsaid: 「石6つ（三十六坪）・普通」)
-const styleParts=(N,t,d)=>[`${SIZES[N].name}（${SIZES[N].tsubo}）`,...(t?['灯籠あり']:[]),d?'難しい':'普通'];
+// a garden's style, as written on the scroll: 「石6つ（6×6マス）・普通」
+// (no lanterns is the plain garden, so it goes unsaid: 「石6つ（6×6マス）・普通」)
+const styleParts=(N,t,d)=>[`${SIZES[N].name}（${SIZES[N].grid}）`,...(t?['灯籠あり']:[]),d?'難しい':'普通'];
 const labelText=()=>styleParts(size,S?S.toro:toro,diff).join(' ・ ');
 // fresh: a garden drawn anew (or chosen by code); one already solved starts over from an empty board
 function start(N,d,seed,fresh){
@@ -2842,37 +2842,39 @@ function guideKinds(){const cur=keyOf(S.N,S.seed,S.diff,S.toro),out=[];
   for(const k of ['toro','adv'])if((k==='toro'?S.toro:S.diff)&&!store.get('sekitei:met:'+k)){
     if(playedKind(k,cur))store.set('sekitei:met:'+k,1);else out.push(k);}
   return out;}
-function showGuide(ks){ks.forEach(k=>store.set('sekitei:met:'+k,1));
+// a first-time card counts as seen only once its button is pressed: a card that was covered (the first screen over a garden
+// opened behind it, a shared link) or left by another way comes back the next time
+function showGuide(ks){const seen=()=>ks.forEach(k=>store.set('sekitei:met:'+k,1));
   const names=ks.map(k=>`「${GUIDE[k].name}」`).join('');
   showVeil(`<p class="vlabel">はじめての${names}</p>
     <div class="small guidetext">${ks.map(k=>`「${GUIDE[k].name}」の庭では、${GUIDE[k].text}`).join('<br>')}<br>先に練習用の庭で、考え方を練習してみませんか。</div>
     ${ks.map(k=>`<button class="btn primary startgo guidego" type="button" data-guide="${k}">「${GUIDE[k].name}」${k==='adv'?'のコツを実践':'を学ぶ'}</button>`+(k==='adv'&&S.N===10?`<button class="btn startgo guidego" type="button" data-guide="adv10">「石20（難しい）」のコツを実践</button>`:'')).join('')}
     <button class="btn startgo guidego guideskip" type="button" id="guideSkip">このまま庭に入る</button>`,true);
   $('veilCard').classList.add('start');
-  $('veilCard').querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>tutStart(b.dataset.guide));
-  $('guideSkip').onclick=showStart;}
+  $('veilCard').querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{seen();tutStart(b.dataset.guide);});
+  $('guideSkip').onclick=()=>{seen();showStart();};}
 // the first 石20 garden: before its start card, a card saying that each row and column takes two stones here (once).
 // Someone who has played a 石20 garden before is not shown it.
 const TENFIG='<div class="mini tenmini" style="--c:10"><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>';
-function showTen(){store.set('sekitei:met:ten',1);
-  showVeil(`<p class="vlabel">はじめての「石20（百坪）」</p>
+function showTen(){
+  showVeil(`<p class="vlabel">はじめての「石20（10×10マス）」</p>
     <div class="tenfig">${TENFIG}</div>
     <p class="tenrule">石20の庭では、どの行にも、どの列にも、<br>石を<b>2個</b>置きます</p>
-    <p class="small tensub">石20（百坪）は、中級者向けの庭です。<br>盤の端の○も、行・列ごとに2つずつ並んでいます。<br>石どうしが隣り合わないことは、これまでと同じです。</p>
+    <p class="small tensub">石20（10×10マス）は、中級者向けの庭です。<br>盤の端の○も、行・列ごとに2つずつ並んでいます。<br>石どうしが隣り合わないことは、これまでと同じです。</p>
     <button class="btn primary startgo" type="button" id="tenOk">わかりました</button>`,true);
-  $('veilCard').classList.add('start');$('tenOk').onclick=showStart;}
+  $('veilCard').classList.add('start');$('tenOk').onclick=()=>{store.set('sekitei:met:ten',1);showStart();};}
 // the lantern figure on that card (a row of the board, with the light of a lantern 「1」)
 const TORO_FIG=`<div class="mini toro plain" style="--c:4" aria-hidden="true"><i></i><i class="s r"></i><i></i><i></i><i class="r k"></i><i class="l"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">1</text></g></svg></i><i class="m">1</i><i></i><i></i><i class="r k"></i><i></i><i></i></div>`;
 // the first 灯籠あり garden: before anything else about it, a card with the lantern rule (once).
 // Someone who has played a 灯籠あり garden before is not shown it.
-function showToroRule(){store.set('sekitei:met:torocard',1);
+function showToroRule(){
   const li=document.querySelector('#rulesList li.torule'),fig=li?li.firstElementChild.outerHTML:TORO_FIG;
   showVeil(`<p class="vlabel">追加の決まりごと「灯籠」</p>
     <div class="tenfig torofig">${fig}</div>
     <p class="tenrule">灯籠に書いてある数は、<br>光の中にある<b>石の数</b>です</p>
     <p class="small tensub">光は上下左右へまっすぐ伸び、苔や灯籠で止まります。<br>灯籠は、石としては数えません。<br>灯籠をタップすると、光の届くマスが見えます。</p>
     <button class="btn primary startgo" type="button" id="toroOk">わかりました</button>`,true);
-  $('veilCard').classList.add('start');$('toroOk').onclick=showStart;}
+  $('veilCard').classList.add('start');$('toroOk').onclick=()=>{store.set('sekitei:met:torocard',1);showStart();};}
 function showStart(){
   const resumed=S.time>0||S.cells.some(v=>v);
   if(!resumed&&!S.tut&&S.N===10&&!store.get('sekitei:met:ten')){
@@ -3347,10 +3349,40 @@ function pairReason(w,i,v,st){
     let ad=false;for(const x of p){for(const y of q)if(isAdj(N,x,y)){ad=true;break;}if(ad)break;}
     if(ad)adjN++;}
   const LX=unitLabel(X),LY=unitLabel(Y),n=EY.need;
+  if(adjN&&!cntN&&!v){const r=roomReason(N,i,EY,Y,LX,LY,EX.need);if(r)return lead+'、'+r;}
+  if(adjN&&!cntN&&v)return lead+'、'+roomReasonEmpty(N,PX,EY,Y,LX,LY);
   if(adjN&&!cntN)return v?`${lead}${LX}の石がほかに入り、${LY}の残り${n}つの石がどこに置いてもそれと隣り合うので`
     :`${lead}${LY}の残り${n}つの石がどこに置いてもこの石と隣り合うので`;
   if(cntN&&!adjN)return `${v?'ここを空けると、':'ここに石を置くと、'}両方の条件を同時に満たせなくなるので`;
   return `${lead}${LY}の残り${n}つの石を置ける場所がなくなるので`;}
+// A stone here would leave the other unit (Y) no room for its stones. Say how: Y has too few cells left,
+// the cells left touch each other, or (X takes two or more stones) X's other stone does it, not this one.
+// When Y needs one stone and every cell of it touches this one, the plain sentence (どこに置いても隣り合う) is kept (returns '').
+function roomReason(N,i,EY,Y,LX,LY,needX){
+  const place=Y.kind==='clue'?LY+'のまわりで':Y.kind==='toro'?LY+'の光の中で':LY+'で';
+  const fits=(cells,k)=>{const cur=[];
+    const rec=(s,k)=>{if(!k)return true;for(let a=s;a<=cells.length-k;a++){const c=cells[a];if(cur.some(x=>isAdj(N,x,c)))continue;cur.push(c);if(rec(a+1,k-1))return true;cur.pop();}return false;};
+    return rec(0,k);};
+  const need=EY.need,free=EY.unk.filter(c=>!isAdj(N,i,c));   // Y's cells still open beside a stone here
+  if(fits(free,need))return needX>=2?`${LX}の${needX===2?'もう1つの':'ほかの'}石と合わせて、${place}石を置ける場所がなくなるので`:'';
+  if(need===1)return '';
+  if(free.length<need)return free.length?`${place}石を置けるマスが残り${free.length}つになり、${need}つの石が入りきらないので`:`${place}石を置けるマスがなくなるので`;
+  return `${place}残るマスが隣り合っていて、${need}つの石を離して置けないので`;}
+// The other way round: with this cell left empty, X's stones go elsewhere (PX: every way they can), and then Y has no room.
+// Say where X's stone goes when there is only one way, and how Y runs out, if every way runs out the same way.
+function roomReasonEmpty(N,PX,EY,Y,LX,LY){
+  const place=Y.kind==='clue'?LY+'のまわりで':Y.kind==='toro'?LY+'の光の中で':LY+'で';
+  const where=PX.length===1?`${LX}の石が${PX[0].map(cellName).join('・')}に入り、`:`${LX}の石がほかに入り、`;
+  const ways=PX.map(p=>{const need=EY.need-p.filter(c=>EY.unk.indexOf(c)>=0).length,
+    free=EY.unk.filter(c=>p.indexOf(c)<0&&!p.some(x=>isAdj(N,x,c)));
+    return {kind:need===1&&!free.length?'one':free.length<need?'few':'touch',need,m:free.length};});
+  const w0=ways[0],same=k=>ways.every(w=>w.kind===k&&w.need===w0.need);
+  if(same('one'))return `${where}${LY}の残り1つの石がどこに置いても${PX[0].length>1?'どちらかの石':'その石'}と隣り合うので`;
+  if(same('few'))return ways.every(w=>w.m===w0.m)
+    ?(w0.m?`${where}${place}石を置けるマスが残り${w0.m}つになり、${w0.need}つの石が入りきらないので`:`${where}${place}石を置けるマスがなくなるので`)
+    :`${where}${place}石を置けるマスが足りなくなるので`;
+  if(same('touch'))return `${where}${place}残るマスが隣り合っていて、${w0.need}つの石を離して置けないので`;
+  return `${where}${place}石を置ける場所がなくなるので`;}
 function explain(d,v,st){
   const w=d.why,what=v?'石が入ります':'石は置けません',i=d.set[0][0];
   if(w.kind==='adj')return `石のまわりには、ほかの石を置けません。`;
@@ -4087,14 +4119,16 @@ const INTRO_L=[
      {kind:'do',lit:k=>[k.idx('1二')],text:'「石」に切り替えて、1二に石を置きましょう。'}],
    focus:'1一の苔「1」を見てみましょう。',why:'3一の苔「0」のまわりには石が入らないので、1一のまわりで空いているのは1二だけです。',act:'1二に石を置きましょう。'}].map(drillCh);
 DRILLS.intro={list:INTRO_L,short:'はじめての庭',name:'はじめての庭',seed:860,noStart:true,intro:'',
-  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石のまわりに石は置かれない<br>・苔に書いてある数は、まわりにある石の数</span>次は、<b>石6つ（三十六坪）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
+  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石のまわりに石は置かれない<br>・苔に書いてある数は、まわりにある石の数</span>次は、<b>石6つ（6×6マス）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
 const DR=()=>tut&&DRILLS[tut.lesson];
 const LS=()=>{const D=DR();return D?{steps:[D.list[tut.ch]],short:D.short,drill:true}:LESSONS[tut?tut.lesson:'basic'];};
 const tDone=st=>st.info?!!(tut&&tut.seen&&tut.seen.has(st)):st.free?false:Object.entries(st.want).every(([i,v])=>(st.stoneDone&&v!==1)||S.cells[i]===v);
 const tStep=()=>{const T=LS().steps;let k=0;while(k<T.length-1&&tDone(T[k]))k++;return k;};
 function tutAllow(i,target){const st=LS().steps[tStep()];if(st.info)return false;if(st.solve&&tut.g==null)return true;{const g=tutG();if(g&&g.kind!=='do')return false;if(g&&g.want)return g.want[i]===target;}if(st.free)return true;if(st.opt&&st.opt.has(i)&&target!==1)return true;if(st.okStone&&st.okStone.has(i)&&target!==2)return true;return st.want[i]===target;}
 const DRILL_START='この盤面で、次に決まる一手を探してみましょう。';
-function drillMsg(c){const h=tut.hint;return h===0?DRILL_START:h===1?c.focus:h===2?c.focus+c.why:c.why+c.act;}
+// while 洞察 still has more to tell (the first two of its three hints), say so under the hint
+const DRILL_MORE='\nもっとヒントが欲しい場合はもう一度「洞察」を押してください。';
+function drillMsg(c){const h=tut.hint;return h===0?DRILL_START:h===1?c.focus+DRILL_MORE:h===2?c.focus+c.why+DRILL_MORE:c.why+c.act;}
 // a drill's 2×2 blocks, tinted and framed once the hint explains them
 function drillBlocks(st){cellEls.forEach(e=>e.classList.remove('blk','blkf','et','eb','el','er'));if(!st||!st.blocks||!tut||tut.hint<2)return;
   const N=S.N;st.blocks.forEach(b=>b.forEach(i=>{const e=cellEls[i];if(!e)return;const has=j=>b.includes(j),c=i%N;

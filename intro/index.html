@@ -29,7 +29,7 @@
 
 <header class="top">
   <a class="brand" href="../"><span class="seal" aria-hidden="true">石</span><span class="brandname"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</span></a>
-  <nav class="topbtns" aria-label="メニュー"><a class="btn" href="../rules/">遊び方</a><a class="btn" href="../tips/">コツ</a><a class="btn em" href="../">遊ぶ</a></nav>
+  <nav class="topbtns" aria-label="メニュー"><a class="btn" href="../intro/">遊び方</a><a class="btn" href="../tips/">コツ</a><a class="btn em" href="../">遊ぶ</a></nav>
 </header>
 <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">石庭ぱずる</a></li><li aria-current="page">石庭ぱずるとは</li></ol></nav>
 <main class="doc">
@@ -37,7 +37,7 @@
 <p class="lead">手がかりをもとに石を置いて枯山水（石庭）を完成させるロジックパズルです。「石庭ぱずる」がどんなパズルゲームなのかを、はじめての方向けにまとめました。</p>
 
 <section><h2>会員登録や料金は必要なし</h2>
-<p>まず最初に、石庭ぱずるでは会員登録も料金もいりません。ブラウザで開くだけですぐに遊べます。また、スマホでも PC でも、同じように遊べます。</p>
+<p>まず最初に、石庭ぱずるでは会員登録も料金もいりません。ブラウザで開くだけですぐに遊べて、アプリのインストールもいりません。また、スマホでもタブレットでも PC でも、同じように遊べます。メールアドレスなどの個人情報を入れる場面もありません（今日の庭のお名前は、本名でなくニックネームで設定できます）。</p>
 </section>
 <section><h2>石を置いて枯山水（石庭）を完成させるロジックパズル</h2>
 <p>石庭ぱずるとは、枯山水をテーマにしたパズルゲームです。石庭ぱずるでは、縦横にマス目状に区切られた庭があり、以下の3つの決まりごとに従って石を置いていきます。</p>
@@ -46,59 +46,51 @@
 <li>石どうしは、縦・横・斜めのどの向きにも隣り合いません。</li>
 <li>苔の数字は、そのまわり8マスにある石の数です。苔の上には石を置けません。</li>
 </ul>
-<div class="figrules" aria-hidden="true"><div><div class="cntfig"><div class="cf-c"><div>5<i class="pip"></i></div><div>4<i class="pip"></i></div><div>3<i class="pip on"></i></div><div>2<i class="pip"></i></div><div>1<i class="pip"></i></div></div><div class="mini plain" style="--c:5"><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i></i><i></i><i></i><i></i><i class="r k"></i><i></i><i></i></div><div class="cf-r"><div><i class="pip"></i>一</div><div><i class="pip"></i>二</div><div><i class="pip on"></i>三</div><div><i class="pip"></i>四</div><div><i class="pip"></i>五</div></div></div></div><div><div class="mini plain" style="--c:5"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><div class="mini plain" style="--c:5"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 <p>手がかりになるのは、庭のところどころにある「苔」の数字と、行・列ごとに置く石の数だけです。</p>
-<figure class="shots two"><img src="../assets/img/playboard.webp" width="380" height="378" alt="解いている途中の庭（石6つ）" loading="lazy" decoding="async"><img src="../assets/img/solved6.webp" width="380" height="378" alt="石6つの庭が整ったところ" loading="lazy" decoding="async"></figure>
+<figure class="shots two"><img src="../assets/img/playboard.webp" width="380" height="378" alt="解いている途中の石6つ（6×6マス）の庭" loading="lazy" decoding="async"><img src="../assets/img/solved6.webp" width="380" height="378" alt="石6つ（6×6マス）の庭が整ったところ" loading="lazy" decoding="async"></figure>
 </section>
 <section><h2>推理だけで解けるパズル</h2>
-<p>どの庭も、答えはちょうど1通りになります。手がかりから「ここには必ず石が入る」「ここには絶対に石は入らない」と確かめていけば、必ず最後までたどり着けます。</p>
+<p>どの庭も、答えはちょうど1通りになります。手がかりから「ここには必ず石が入る」「ここには絶対に石は入らない」と確かめていけば、必ず最後までたどり着けます。出題時には、当てずっぽうに石を置かなくても解けることを確かめています。</p>
 <p>石が入らないと分かったマスには「砂紋」を引いて印にできます。あまり目立ちませんが、この「砂紋」がとても重要です。ここには入らない、ここにも入らないと砂紋をどんどん引いていくと、不思議と見つからなかった石を置くべき場所が自然に浮かび上がってきます。</p>
-<figure class="shots one"><img src="../assets/img/play.webp" width="390" height="520" alt="石を置き、砂紋を引きながら解いている途中の庭（石6つ）" loading="lazy" decoding="async"></figure>
-<p>とはいえ、解くのがなかなか難しいときもあります。そんなときは庭の下にある「洞察」ボタンを押せば、次に決まるマスとその理由を説明します。</p>
+<figure class="shots one"><img src="../assets/img/play.webp" width="390" height="520" alt="石を置き、砂紋を引きながら解いている途中の石6つ（6×6マス）の庭" loading="lazy" decoding="async"></figure>
+<p>「ここには石は入らない」「だからここには石が入る」と1マスずつ確かめ、最後の石までつながったときの快感が、石庭ぱずるのいちばんの楽しさです。</p>
+<p>とはいえ、解くのがなかなか難しいときもあります。そんなときは庭の下にある「洞察」ボタンを押せば、次に決まるマスとその理由を説明します。答えを教わって終わりではなく、次の庭で使える考え方として身につきます。苔や灯籠を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると手がかりの届くマスが光り、決まりごとに合わない置き方をすると画面の下で知らせるので、数え間違いや見落としにもすぐ気づけます。</p>
 <figure class="shots one"><img src="../assets/img/insight.webp" width="380" height="448" alt="洞察で、次に決まるマスとその理由が示されたところ" loading="lazy" decoding="async"></figure>
 </section>
-<section><h2>庭の様式</h2>
-<p>庭の様式は、「石の数（広さ）」×「灯籠」×「難易度」で決まります。</p>
-<p>石の数については、以下の3つです。石の数に応じて、庭の大きさも変わります。</p>
-<figure class="shots three"><img src="../assets/img/solved6.webp" width="380" height="378" alt="石6つの庭が整ったところ" loading="lazy" decoding="async"><img src="../assets/img/play8.webp" width="380" height="378" alt="石8つ（六十四坪）の庭" loading="lazy" decoding="async"><img src="../assets/img/play10.webp" width="370" height="368" alt="石20（百坪）の庭" loading="lazy" decoding="async"></figure>
-<ul class="plain">
-<li><b>石6つ（三十六坪）</b>：1つの庭に石を6つ置きます。マスの数は6×6＝36マスあります。</li>
-<li><b>石8つ（六十四坪）</b>：1つの庭に石を8つ置きます。マスの数は8×8＝64マスあります。</li>
-<li><b>石20（百坪）</b>：1つの庭に石を20個置きます。マスの数は10×10＝100マスあります。他の庭と違い、1つの行・列に石を2個置きます。</li>
-</ul>
-<p>灯籠は「あり」と「なし」の2種類から選びます。灯籠ありにすると、苔に加えて、新たな手がかりとして灯籠が置かれるようになります。灯籠に書いてある数は、上下左右へ伸びる光の中にある石の数の合計です。光は苔や他の灯籠に遮られるので、ちょっとくせがある手がかりになります。</p>
-<figure class="shots one"><img src="../assets/img/toro.webp" width="380" height="378" alt="灯籠ありの庭" loading="lazy" decoding="async"></figure>
-<p>難易度は「普通」と「難しい」の2つあります。「難しい」の庭では、2つの手がかりを組み合わせて考える一手が必要になります。また、手がかりの数もかなり絞っているので、解きごたえのある庭になっています。</p>
-<p>庭の様式は、庭を整えていくと徐々に選べる種類が増えていきます。</p>
-<figure class="shots one"><img src="../assets/img/pick.webp" width="380" height="446" alt="庭の様式を選ぶ画面（広さ・灯籠・難易度）" loading="lazy" decoding="async"></figure>
-<ul class="plain">
-<li>「石6つ」の庭を整える→「石8つ」が解放</li>
-<li>「石8つ」の庭を整える→「石20」と「灯籠あり」が解放</li>
-<li>「石20」と「灯籠あり」の庭をそれぞれ整える→「難しい」が解放</li>
-</ul>
-<p>是非たくさん遊んで、ご自身のお好きな難易度で何度も挑戦してみてください。</p>
+<section><h2>枯山水の庭で、静かに没頭できる</h2>
+<p>画面に広がるのは、白砂と苔と石だけの落ち着いた石庭です。石を置く音や砂紋を引く音、静かな BGM が、ゆったりとした時間を演出します。いつもの庭では、時間制限や派手な演出で急かされることはありません。休憩したいときや寝る前など、気持ちを落ち着けたいタイミングで、ご自身のペースでパズルに没頭できます。</p>
+<figure class="shots one"><img src="../assets/img/calm.webp" width="390" height="472" alt="整った石6つ（6×6マス）の庭のゲーム画面" loading="lazy" decoding="async"></figure>
 </section>
 <section><h2>似ているパズル</h2>
 <p>石庭ぱずるは、ナンプレ（ナンバープレース）やお絵かきロジックなどと同じように、紙と鉛筆で解ける「ペンシルパズル」の仲間です。ナンプレが数字を、お絵かきロジックがマスの塗り分けを推理するのに対して、石庭ぱずるでは石を置けるマスと置けないマスを推理します。</p>
 <p>行・列ごとに決まった数だけ置き、置いたものどうしを隣り合わせないという決まりは、ペンシルパズルではよく知られた形です。石庭ぱずるでは、そこに「まわり8マスにある石の数」を示す苔や、「上下左右に伸びる光の中の石の数」を示す灯籠が加わり、よりいろいろな方法で次の一手を考える楽しみが増えています。数字から周囲の様子を推理していく推理パズルの楽しさを、皆さんも実際に遊んで感じてみてください。</p>
 </section>
 <section><h2>頭の体操や暇つぶしに</h2>
-<p>計算も特別な知識もいらず、決まりごとと手がかりだけで考えるパズルなので、頭の体操にぴったりです。石6つの庭なら数分ほどで1つ整えられるので、通勤・通学・家事のすき間時間などの暇つぶしにも向いています。じっくり考えたいときは、「石20」や「難しい」の庭で手応えのあるパズルにも挑戦できます。</p>
+<p>計算も特別な知識もいらず、決まりごとと手がかりだけで考えるパズルなので、頭の体操にぴったりです。消去法で候補を絞る、2つの場合を比べて共通点を見つける、といった考え方を、遊びながら自然に繰り返せます。小さなお子さんからご高齢の方まで楽しめます。石6つ（6×6マス）の庭なら数分ほどで1つ整えられるので、通勤・通学・家事のすき間時間などの暇つぶしにも向いています。「いつもの庭」では、途中でやめても「続きから」で同じところに戻れますので安心です。じっくり考えたいときは、「石20（10×10マス）」や「難しい」の庭で手応えのあるパズルにも挑戦できます。</p>
 <p>ナンプレ（ナンバープレース）やお絵かきロジックなどのペンシルパズルが好きな方、数字を手がかりに推理していくパズルゲームを探している方には特におすすめです。</p>
-</section>
-<section><h2>それぞれのモードの楽しみ方</h2>
+<p>ほかにも、こんな方におすすめです。</p>
 <ul class="plain">
-<li><b>いつもの庭</b>：遊びたい様式を選べば、お好みのルール・難易度で、数万通り以上ある庭の中から新しい庭が選ばれます。お好きな方法で遊んでみてください。</li>
-<li><b>今日の庭</b>：「一段」～「六段」までの決まった様式から、みんなで同じ庭を解きます。他のプレイヤーと、どれだけ早く解けたか時間を競うもよし、過去の自分を超えるもよし。</li>
-<li><b>練習用の庭</b>：説明に沿って1手ずつ進める練習で、基本の考え方やコツを身につけられます。</li>
+<li>寝る前や休憩時間に、静かに没頭できるゲームを探している方</li>
+<li>自分の推理力で解き切る達成感を味わいたい方</li>
+<li>和の雰囲気や、枯山水・石庭が好きな方</li>
 </ul>
-<figure class="shots two"><img src="../assets/img/today.webp" width="462" height="358" alt="今日の庭の画面（一段〜六段）" loading="lazy" decoding="async"><img src="../assets/img/tut.webp" width="370" height="465" alt="練習用の庭で、説明に沿って進めているところ" loading="lazy" decoding="async"></figure>
+</section>
+<section><h2>いろいろな庭</h2>
+<ul class="plain">
+<li><b>いつもの庭</b>：遊びたい様式を選べば、お好みのルール・難易度で、数万通り以上ある庭の中から新しい庭が選ばれます。お好きな方法で遊んでみてください。
+<figure class="shots one"><img src="../assets/img/pick.webp" width="380" height="446" alt="庭の様式を選ぶ画面（広さ・灯籠・難易度）" loading="lazy" decoding="async"></figure></li>
+<li><b>今日の庭</b>：「一段」～「六段」までの決まった様式から、みんなで同じ庭を解きます。他のプレイヤーと、どれだけ早く解けたか時間を競うもよし、過去の自分を超えるもよし。
+<figure class="shots one"><img src="../assets/img/today.webp" width="462" height="358" alt="今日の庭の画面（一段〜六段）" loading="lazy" decoding="async"></figure></li>
+<li><b>練習用の庭</b>：説明に沿って1手ずつ進める練習で、基本の考え方やコツを身につけられます。
+<figure class="shots one"><img src="../assets/img/tut.webp" width="370" height="465" alt="練習用の庭で、説明に沿って進めているところ" loading="lazy" decoding="async"></figure></li>
+</ul>
+<p>庭の広さ・灯籠・難易度の違いや、選べるようになる順番は、<a href="../modes/">ゲームモードの説明</a>にまとめています。</p>
 </section>
 <section><h2>初めての方におすすめ</h2>
-<p><a href="../tips/example/">例題で学ぶ解き方</a>：石6つの例題をもとに、最初の一手から最後の石までの考え方を丁寧に説明します。<a href="../tips/">解き方のコツ</a>：決まり手や、解くときの考え方をまとめて紹介しています。</p>
+<p><a href="../tips/example/">例題で学ぶ解き方</a>：石6つ（6×6マス）の例題をもとに、最初の一手から最後の石までの考え方を丁寧に説明します。<a href="../tips/">解き方のコツ</a>：決まり手や、解くときの考え方をまとめて紹介しています。</p>
 </section>
 
-<section class="readmore"><h2>あわせて読みたい</h2><ul class="readlinks two"><li><a href="../rules/"><b>遊び方ガイド</b><span>3つの決まりごとと、石・砂紋の置き方、画面の使い方です。</span></a></li><li><a href="../modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="../features/"><b>石庭ぱずるの特長</b><span>静かに没頭できる、推理だけで解けるなど、石庭ぱずるが届けたい楽しさです。</span></a></li><li><a href="../tips/"><b>解き方のコツ</b><span>庭の様式ごとに、よく出る形と考え方を紹介しています。</span></a></li><li><a href="../tips/example/"><b>例題で学ぶ解き方</b><span>石6つの庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="../faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
+<section class="readmore"><h2>あわせて読みたい</h2><ul class="readlinks two"><li><a href="../modes/"><b>ゲームモードの説明</b><span>広さ・灯籠・難易度を組み合わせた12種類の庭の違いと、選べるようになる順番です。</span></a></li><li><a href="../tips/"><b>解き方のコツ</b><span>庭の様式ごとに、よく出る形と考え方を紹介しています。</span></a></li><li><a href="../tips/example/"><b>例題で学ぶ解き方</b><span>石6つ（6×6マス）の庭を1つ、最初の一手から最後の石まで解いていきます。</span></a></li><li><a href="../faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul></section>
 <p class="doccta"><a class="btn em" href="../">石庭ぱずるで遊ぶ</a><span class="ctanote">無料・登録不要。遊びかけの庭は「続きから」で戻れます。</span></p>
 </main>
 <footer class="sitefoot"><nav class="footnav" aria-label="規約"><a href="../about/">このサイトについて</a><a href="../terms/">利用規約</a><a href="../privacy/">プライバシーポリシー</a></nav><div style="margin-top:8px">© 石庭ぱずる</div></footer>

@@ -815,11 +815,11 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 /* the waves run on from row to row (6 lines a cell, so each cell ends where the next begins) and from column to column
    (a wave spans two cells: the middle column of a 3-cell figure shows its second half) */
 .intro-rules .mini.plain i.k.k{background-size:200% calc(100% / 6)}
-.intro-rules .mini.plain[style*="--c:3"] i.k.k:nth-child(n){background-position:0 0}
-.intro-rules .mini.plain[style*="--c:3"] i.k.k:nth-child(3n+2){background-position:100% 0}
-/* 5×5 決まりごと figures: columns 2 and 4 show the second half of each wave */
-.intro-rules .mini.plain[style*="--c:5"] i.k.k:nth-child(n){background-position:0 0}
-.intro-rules .mini.plain[style*="--c:5"] i.k.k:is(:nth-child(5n+2),:nth-child(5n+4)){background-position:100% 0}
+.mini.plain[style*="--c:3"] i.k.k:nth-child(n){background-position:0 0}
+.mini.plain[style*="--c:3"] i.k.k:nth-child(3n+2){background-position:100% 0}
+/* 5-column figures (決まりごと and the rest): columns 2 and 4 show the second half of each wave */
+.mini.plain[style*="--c:5"] i.k.k:nth-child(n){background-position:0 0}
+.mini.plain[style*="--c:5"] i.k.k:is(:nth-child(5n+2),:nth-child(5n+4)){background-position:100% 0}
 .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,16px)}
 .intro-rules .mini[style*="--c:5"] i.m{font-size:11px;line-height:1}
 .intro-rules li:has(.mini[style*="--c:5"]){grid-template-columns:104px minmax(0,1fr)}
@@ -1493,7 +1493,7 @@ body.docpage{display:block!important;max-width:1032px;margin:0 auto!important;bo
 .doc .modetab th,.doc .modetab td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .doc .modetab thead th{background:var(--panel);font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
 .doc .modetab tbody th{font-family:var(--display);white-space:nowrap}
-.doc .modetab td:nth-child(2),.doc .modetab td:nth-child(3){white-space:nowrap}
+.doc .modetab td:nth-child(2){white-space:nowrap}
 .doc .modetab small{color:var(--muted);font-size:11.5px}
 .doc .lead a{color:var(--ink);text-underline-offset:3px}
 @media (max-width:480px){.doc .modetab{font-size:12.5px}.doc .modetab th,.doc .modetab td{padding:6px 7px}}
