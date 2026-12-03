@@ -641,7 +641,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .askbtns .btn{justify-content:center;padding:11px;font-size:14px;letter-spacing:.14em}
 .pats{display:flex;flex-direction:column;gap:12px;margin-top:16px;counter-reset:tip}
 .basics{margin:14px 0 22px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}   /* the same card as 今日の庭's */
-.basics .basicshead{margin:0;font-size:14px;font-weight:700;letter-spacing:.06em}
+.basics .basicshead{margin:0;font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:.1em}
 .basics .basicslead{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:1.4em}
 .basics li{margin:8px 0 0;font-size:13px;line-height:1.6}
@@ -1400,7 +1400,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-guide b{font-family:var(--display);font-size:14.5px;letter-spacing:.1em}
 .gate-guide span{display:block;font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:1px;letter-spacing:.02em}
 .gate-guide+.gate-reads{margin-top:-10px}
-/* the first screen also shows 遊び方 (「石庭ぱずる」とは・決まりごと・所作・もし迷ったら), copied from the side panel by build_terms.py */
+/* the first screen also shows 遊び方 (「石庭ぱずる」とは・決まりごと・所作・迷ったときは), copied from the side panel by build_terms.py */
 .gate-learn{width:100%;text-align:left;display:flex;flex-direction:column;gap:26px;padding-top:24px;border-top:1px solid var(--line);animation:gateMenu .8s ease-out 1.8s both}
 .gate-learn section+section{border-top:1px solid var(--line);padding-top:24px}
 .gate-learn h2{font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
