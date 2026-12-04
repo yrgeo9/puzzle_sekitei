@@ -28,7 +28,7 @@
 [hidden]{display:none!important}
 html,body{background:var(--paper);color:var(--ink)}
 html{scrollbar-gutter:stable}   /* the same width with or without a scrollbar, so the header stays put from page to page */
-body{margin:0;font-family:var(--body);font-size:15px;line-height:1.75;
+body{margin:0;font-family:var(--body);font-size:16.5px;line-height:1.75;
   background-image:radial-gradient(rgba(60,50,30,.035) .6px,transparent .8px);background-size:4px 4px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
 /* one column on every screen: header, then the garden, then the reference sections below it */
@@ -42,11 +42,11 @@ header.top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justi
   font-family:var(--display);font-weight:700;font-size:17px;line-height:1;border-radius:4px;
   box-shadow:inset 0 0 0 2px var(--shu),inset 0 0 0 3px rgba(255,255,255,.55)}
 .brand h1{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;margin:0;letter-spacing:.2em}
-.brand p{margin:0;color:var(--muted);font-size:13px;letter-spacing:.08em}
+.brand p{margin:0;color:var(--muted);font-size:14.5px;letter-spacing:.08em}
 
 /* segmented choice: plain words, the chosen one underlined in sumi */
 .seg{display:inline-flex;gap:2px}
-.seg button{border:0;background:transparent;color:var(--muted);font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.04em;
+.seg button{border:0;background:transparent;color:var(--muted);font-family:var(--display);font-weight:500;font-size:15.5px;letter-spacing:.04em;
   padding:6px 10px;border-bottom:1.5px solid transparent;cursor:pointer}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
@@ -54,12 +54,12 @@ header.top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justi
 
 /* ---- status line ---- */
 main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
-.status{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);letter-spacing:.06em}
-#label{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);letter-spacing:.14em}
+.status{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+#label{font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--ink);letter-spacing:.14em}
 /* the puzzle number is bookkeeping: tiny and pale in the bottom-right corner */
 .tutgo2{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
-.tutgo2 small{font-size:11px;letter-spacing:.06em;opacity:.75;font-weight:400}
-.seedno{grid-column:1;grid-row:3;justify-self:end;align-self:start;margin:5px 1px 0;font-size:11px;line-height:1;color:#b3aea3;letter-spacing:.08em;font-variant-numeric:tabular-nums;user-select:all}
+.tutgo2 small{font-size:12.5px;letter-spacing:.06em;opacity:.75;font-weight:400}
+.seedno{grid-column:1;grid-row:3;justify-self:end;align-self:start;margin:5px 1px 0;font-size:12.5px;line-height:1;color:#b3aea3;letter-spacing:.08em;font-variant-numeric:tabular-nums;user-select:all}
 /* shogi-style coordinates: column numbers on top (counted from the right), kanji row numbers on the right */
 .boardwrap{display:grid;grid-template-columns:minmax(0,1fr) 38px;grid-template-rows:30px auto auto;column-gap:4px;width:100%;max-width:602px}
 .coords{display:grid;font-family:var(--display);font-size:11px;color:var(--muted);line-height:1}
@@ -159,7 +159,7 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 .ph span{display:inline-block}
 /* 改行: Japanese text breaks only between phrases (auto-phrase where the browser has it) or after 、。 (the <wbr> added by addWbr) */
 body{word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
-.hintmsg{margin:0;min-height:1.75em;width:100%;max-width:560px;text-align:center;font-size:14px;color:var(--ink);letter-spacing:.04em}
+.hintmsg{margin:0;min-height:1.75em;width:100%;max-width:560px;text-align:center;font-size:15.5px;color:var(--ink);letter-spacing:.04em}
 @keyframes hint{50%{background-color:rgba(111,154,74,.46)}}
 .pips{display:flex;align-items:center;justify-content:center;gap:3px}
 .pipmore{display:block;width:6px;height:6px;position:relative;font-style:normal;color:var(--stone)}
@@ -175,7 +175,7 @@ body{word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
 .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:602px}
 .tools .btn{justify-content:center;min-width:0}
 .tools .btn{padding-inline:12px;white-space:nowrap}
-.btn{font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.06em;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+.btn{font-family:var(--display);font-weight:500;font-size:15.5px;letter-spacing:.06em;border:1px solid var(--line);background:var(--panel);color:var(--ink);
   border-radius:2px;padding:9px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:border-color .15s,background .15s}
 .btn:hover{border-color:var(--ink)}
 .btn:active{background:var(--sand)}
@@ -190,16 +190,16 @@ body{word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
 .msep{width:1px;height:14px;background:var(--line);margin:0 9px;flex-shrink:0}
 /* two-line button: action word + what it does */
 .btn.two{flex-direction:column;gap:1px;line-height:1.25;padding-block:6px}
-.btn.two small{font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:0;font-weight:400}
+.btn.two small{font-family:var(--body);font-size:12.5px;color:var(--muted);letter-spacing:0;font-weight:400}
 .btn.em{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.em:hover{background:#34342f}
 .topbtns{display:flex;gap:8px;align-items:center}
 aside .seg{display:flex;width:100%;box-sizing:border-box;border-bottom:1px solid var(--line)}
-aside .seg button{flex:1;padding:9px 2px;font-size:13px;margin-bottom:-1px;white-space:nowrap;letter-spacing:0}
+aside .seg button{flex:1;padding:9px 2px;font-size:14.5px;margin-bottom:-1px;white-space:nowrap;letter-spacing:0}
 .sizeSeg .szl{display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.sizeSeg .szl small{font-size:11px;font-weight:500;letter-spacing:0;opacity:.8}
+.sizeSeg .szl small{font-size:12.5px;font-weight:500;letter-spacing:0;opacity:.8}
 /* sub-headings inside 庭の種類: quiet labels, no seal mark */
-.sublabel{margin:30px 0 0;font-size:12px;color:var(--muted);letter-spacing:.14em}
+.sublabel{margin:30px 0 0;font-size:13.5px;color:var(--muted);letter-spacing:.14em}
 .segnote{margin-top:8px!important}
 
 /* ---- side panel ---- */
@@ -209,23 +209,23 @@ aside{min-width:0;width:100%;max-width:582px;justify-self:center;display:flex;fl
 @media (min-width:821px){aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,#termsTop){border-top:4px double var(--curb-dk);padding-top:38px;margin-top:8px}}
 aside :is(section,.adslot) + section{border-top:1px solid var(--line);padding-top:30px}
 /* the lantern rule: what its light reaches, and how it counts, each on its own line */
-.intro-rules span.tonote{margin-top:2px;font-size:12px;opacity:.85}
+.intro-rules span.tonote{margin-top:2px;font-size:13.5px;opacity:.85}
 
 /* the lantern to tap in the first 灯籠 lesson: a gentle pulse */
 .cell.tapme svg{animation:tapme 1.2s ease-in-out infinite}
 @keyframes tapme{50%{transform:scale(1.14)}}
-aside h2{font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+aside h2{font-family:var(--display);font-weight:700;font-size:18px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
 aside h2::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
 /* 解き方のコツ: table of contents */
 .tipnav{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}
 .tipnav li{border-bottom:1px solid var(--line)}
-.tipnav button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:12px;padding:11px 4px;cursor:pointer;color:var(--ink);font-size:14px;letter-spacing:.06em}
+.tipnav button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:12px;padding:11px 4px;cursor:pointer;color:var(--ink);font-size:15.5px;letter-spacing:.06em}
 .tipnav button:hover .tt,.tipnav button:focus-visible .tt{color:var(--shu)}
 .tipnav button:focus-visible{outline:2px solid var(--shu);outline-offset:-2px}
 .tipnav .tn{font-family:var(--display);color:var(--shu);width:1.4em;text-align:center}
 .tipnav .tt{flex:1;font-family:var(--display);font-weight:700}
-.tipnav .tc{font-size:12px;color:var(--muted)}
-.tipnav .tc::after{content:"›";margin-left:8px;font-size:15px}
+.tipnav .tc{font-size:13.5px;color:var(--muted)}
+.tipnav .tc::after{content:"›";margin-left:8px;font-size:16.5px}
 /* 解き方のコツ: the table of contents and each part are pages of their own; the one not shown carries [hidden] */
 aside section[data-tab="tips"][hidden][hidden][hidden]{display:none!important}
 /* a コツ page has its own ad at its foot: the menu pages' shared ad stays out (one ad per page) */
@@ -233,13 +233,13 @@ aside.tippage .adslot[data-ad="sheet"]{display:none!important}
 .tippager{display:flex}
 .tippager.top{margin:0 0 10px}
 .tippager.foot{justify-content:center;margin:24px 0 0}
-.tippager .up{all:unset;cursor:pointer;font-size:12px;color:var(--muted);letter-spacing:.06em;padding:6px 2px}
+.tippager .up{all:unset;cursor:pointer;font-size:13.5px;color:var(--muted);letter-spacing:.06em;padding:6px 2px}
 .tippager .up::before{content:"‹ "}
 .tippager .up:hover,.tippager .up:focus-visible{color:var(--shu);text-decoration:underline;text-underline-offset:3px}
 aside ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
 aside p{margin:0}
-.small{font-size:13px;color:var(--muted);line-height:1.7}
-.legend{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:13px}
+.small{font-size:14.5px;color:var(--muted);line-height:1.7}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:14.5px}
 .legend .sw{justify-self:center}
 .minibtn{justify-self:stretch;text-align:center;font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.04em;white-space:nowrap;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:5px 7px;line-height:1.2}
 .sw{width:28px;height:28px;position:relative;background:var(--sand);background-image:repeating-linear-gradient(0deg,transparent 0 5px,var(--rake) 5px 6px);
@@ -252,12 +252,12 @@ aside p{margin:0}
   border:1.5px solid rgba(110,98,76,.58);box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 rgba(255,255,255,.85),0 0 0 3px var(--sand)}
 .records{display:flex;flex-direction:column;gap:16px}
 .rectab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
-.rectab thead th.cap{text-align:left;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--ink);white-space:nowrap}
+.rectab thead th.cap{text-align:left;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.08em;color:var(--ink);white-space:nowrap}
 .rectab th,.rectab td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;line-height:1.3}
-.rectab thead th{font-weight:400;font-size:12px;color:var(--muted);letter-spacing:.06em;border-bottom-color:var(--curb)}
-.rectab tbody th{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-align:left;width:22%}
-.rectab td b{display:block;font-family:var(--display);font-weight:700;font-size:15px}
-.rectab td small{font-size:11px;color:var(--muted)}
+.rectab thead th{font-weight:400;font-size:13.5px;color:var(--muted);letter-spacing:.06em;border-bottom-color:var(--curb)}
+.rectab tbody th{font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:.08em;text-align:left;width:22%}
+.rectab td b{display:block;font-family:var(--display);font-weight:700;font-size:16.5px}
+.rectab td small{font-size:12.5px;color:var(--muted)}
 .rectab td.none{color:var(--muted)}.rectab tbody tr{height:44px}
 .recnote{margin:0}
 
@@ -269,32 +269,32 @@ aside p{margin:0}
 .veil h3::after{content:"";display:block;width:20px;height:20px;margin:10px auto 0;background:var(--shu);border-radius:2px;
   box-shadow:inset 0 0 0 2px var(--shu),inset 0 0 0 3px rgba(255,255,255,.55)}
 .veil.solid{inset:9px;background:var(--sand);backdrop-filter:none}   /* the garden before it starts is plain sand */
-.vlabel{margin:0;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em;white-space:nowrap}
-.startgo{padding:12px 36px;font-size:16px;letter-spacing:.3em;margin-top:4px}
+.vlabel{margin:0;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:.04em;white-space:nowrap}
+.startgo{padding:12px 36px;font-size:17px;letter-spacing:.3em;margin-top:4px}
 /* solved card: compact so it fits even the smallest garden on a phone */
 .card.win{padding:16px 16px 14px;gap:9px;width:min(316px,calc(100vw - 32px));max-width:316px;box-sizing:border-box}
 .card.win h3{font-size:24px;letter-spacing:.2em;padding-left:.2em}
 .card.win h3::after{content:none}
 .card.win .winmeta{line-height:1.7}
-.card.win .small{font-size:12px;line-height:1.5}
+.card.win .small{font-size:13.5px;line-height:1.5}
 .card .guidetext{text-align:left;line-height:1.7;margin:2px 0 4px}
-.card.start .startgo.guidego{align-self:stretch;justify-content:center;padding:10px 12px;font-size:14px;letter-spacing:.08em}.card .guideskip{margin-top:-2px}
+.card.start .startgo.guidego{align-self:stretch;justify-content:center;padding:10px 12px;font-size:15.5px;letter-spacing:.08em}.card .guideskip{margin-top:-2px}
 .winbtns{width:100%;display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;padding-top:11px;margin-top:2px;border-top:1px solid var(--line)}
 .winbtns.top{padding-top:0;margin-top:4px;border-top:0}
-.winbtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:13px;letter-spacing:.04em;justify-content:center;white-space:nowrap}
+.winbtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:14.5px;letter-spacing:.04em;justify-content:center;white-space:nowrap}
 .spinner{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);border-top-color:var(--ink);animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---- sound settings ---- */
 .snd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center}
-.toggle{font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.06em;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-width:104px;
+.toggle{font-family:var(--display);font-weight:500;font-size:15.5px;letter-spacing:.06em;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-width:104px;
   border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:2px;padding:6px 7px 6px 12px;cursor:pointer}
-.toggle b{font-weight:700;font-size:12px;min-width:24px;text-align:center;border-radius:2px;padding:1px 6px;background:var(--sand);color:var(--muted)}
+.toggle b{font-weight:700;font-size:13.5px;min-width:24px;text-align:center;border-radius:2px;padding:1px 6px;background:var(--sand);color:var(--muted)}
 .toggle[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .toggle[aria-pressed="true"] b{background:var(--ink);color:var(--paper)}
 .snd input[type=range]{width:100%;accent-color:var(--ink)}
 /* 設定: 音 and 盤面, each under a small heading */
-.sethead{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.14em;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.sethead{font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:.14em;margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line);color:var(--ink)}
 .sethead:first-of-type{margin-top:6px}
 .opts{display:grid;gap:14px}
 .optrow .toggle{min-width:180px}
@@ -309,7 +309,7 @@ html.ads .adslot,html.adtest .adslot{display:block}
 .adslot .adbox{display:grid;place-items:center;min-height:var(--adh,100px);max-width:var(--adw,336px);margin:0 auto;overflow:hidden}
 .adslot.wide{--adw:728px;--adh:90px}
 html.adtest .adslot .adbox{border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(120,110,90,.05) 9px 10px);
-  color:var(--muted);font-size:12px;line-height:1.5}
+  color:var(--muted);font-size:13.5px;line-height:1.5}
 @media (max-width:820px){.adslot.wide{display:none!important}}
 body.picking .adslot.wide{display:none!important}
 /* the garden screen on a phone: a 320×50 banner under the buttons, kept well apart from them (no stray taps); the garden shrinks to make room (wider screens use the slot below the garden) */
@@ -322,7 +322,7 @@ body.picking .adslot.wide{display:none!important}
   body.tutmode .adslot.gardenad{display:none!important}   /* not during practice */
 }
 /* site footer: about / privacy */
-.sitefoot{grid-column:1/-1;margin-top:36px;padding:18px 0 4px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.sitefoot{grid-column:1/-1;margin-top:36px;padding:18px 0 4px;border-top:1px solid var(--line);text-align:center;font-size:14.5px;color:var(--muted);letter-spacing:.06em}
 .sitefoot a{color:inherit;text-underline-offset:3px}
 .footnav{display:block}
 /* 規約等 is held back until ads are shown (TERMS_ON in the script) */
@@ -332,7 +332,7 @@ html.noterms :is([data-jump="termsTop"],#termsTop,#footAbout,.footnav[aria-label
 body.picking .sitefoot{display:none}
 /* the garden page: the site map is one small block under the garden, so the whole page fits on one screen */
 html:not(.tabview):not(.doc) body{padding-bottom:10px}
-html:not(.tabview):not(.doc) .sitefoot{margin-top:0;padding:7px 0 0;font-size:11px;line-height:1.55;letter-spacing:.02em}
+html:not(.tabview):not(.doc) .sitefoot{margin-top:0;padding:7px 0 0;font-size:12.5px;line-height:1.55;letter-spacing:.02em}
 html:not(.tabview):not(.doc) .sitefoot a+a::before{margin:0 6px}
 html:not(.tabview):not(.doc) .sitefoot .footnav{display:inline}
 html:not(.tabview):not(.doc) .sitefoot .footnav+.footnav{margin:0}
@@ -349,7 +349,7 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
   .adslot.wide .adlabel{font-size:9px;margin-bottom:1px;line-height:1.2}
 }
 .policy{margin-top:36px;scroll-margin-top:64px}   /* separate documents: a wider gap between them; the scroll margin clears the phone header */
-.policy h4{scroll-margin-top:64px;font-family:var(--display);font-size:14px;margin:16px 0 4px;letter-spacing:.08em}
+.policy h4{scroll-margin-top:64px;font-family:var(--display);font-size:15.5px;margin:16px 0 4px;letter-spacing:.08em}
 .policy p{margin:0 0 6px}
 
 .policy a,.about a{color:var(--ink);text-underline-offset:3px}
@@ -357,24 +357,24 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 .docdate{margin-top:14px!important}
 /* 規約等: the contents row right under the heading */
 .termsnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-.termsnav a{font-size:12px;letter-spacing:.06em;line-height:1.4;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:#fff}
+.termsnav a{font-size:13.5px;letter-spacing:.06em;line-height:1.4;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:#fff}
 .termsnav a:hover{border-color:var(--ink)}
 #aboutTop{scroll-margin-top:64px}
 .termsnav+.sethead{margin-top:30px}
 .news{border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 16px;margin:4px 0 6px}
 .news .newsnone{margin:0;color:var(--muted)}
-.newsitem h4{margin:2px 0 8px;font-size:14px}
-.newsitem .newsdate{margin:0;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.newsitem h4{margin:2px 0 8px;font-size:15.5px}
+.newsitem .newsdate{margin:0;font-size:13px;color:var(--muted);letter-spacing:.04em}
 .newsitem p{margin:0 0 8px}
 .newsmore{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
-.newsmore summary{cursor:pointer;font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.newsmore summary{cursor:pointer;font-size:14.5px;letter-spacing:.04em;color:var(--ink)}
 .newsmore[open] summary{margin-bottom:10px}
-.newsmore h5{margin:10px 0 6px;font-size:13px}
-.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:13px;line-height:1.7}
+.newsmore h5{margin:10px 0 6px;font-size:14.5px}
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:14.5px;line-height:1.7}
 .about dt{font-weight:700;white-space:nowrap}.about dd{margin:0;color:var(--muted)}
 .extlist{display:grid;gap:10px;margin:6px 0 8px}
 .ext{border:1px solid var(--line);border-radius:4px;padding:8px 12px}
-.ext>b{font-size:13px;letter-spacing:.04em}
+.ext>b{font-size:14.5px;letter-spacing:.04em}
 
 .ext p{margin:3px 0 0}
 
@@ -394,13 +394,13 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 .intro-x:hover{color:var(--ink)}
 .intro::backdrop{background:rgba(40,36,28,.35)}
 .intro-body{padding:20px 22px 20px;display:flex;flex-direction:column;gap:12px}
-.intro-eyebrow{margin:0;font-size:12px;letter-spacing:.2em;color:var(--shu)}
+.intro-eyebrow{margin:0;font-size:13.5px;letter-spacing:.2em;color:var(--shu)}
 .intro h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2;margin:0;letter-spacing:.14em}
-.intro-lead{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.intro-lead{margin:0;color:var(--muted);font-size:15.5px;line-height:1.75}
 
 aside .intro-rules{margin:0 0 8px}
 .ipagetabs{display:flex;border-bottom:1px solid var(--line);margin-top:2px}
-.ipagetabs button{flex:1 1 0;font-family:var(--display);font-weight:500;font-size:14px;border:0;background:transparent;color:var(--muted);padding:8px 0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.ipagetabs button{flex:1 1 0;font-family:var(--display);font-weight:500;font-size:15.5px;border:0;background:transparent;color:var(--muted);padding:8px 0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
 .ipagetabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--shu)}
 /* every page sits in the same cell, so the popup keeps the height of the tallest one */
 .ipages{display:grid}
@@ -416,24 +416,24 @@ aside .intro-rules{margin:0 0 8px}
 @media (max-width:820px){
   #intro .intro-body{padding:16px 18px 16px;gap:8px}
   #intro h2{font-size:22px}
-  #intro .intro-eyebrow{font-size:11px}
-  #intro .intro-lead{font-size:13px;line-height:1.6}
+  #intro .intro-eyebrow{font-size:12.5px}
+  #intro .intro-lead{font-size:14.5px;line-height:1.6}
   #intro .intro-x{top:10px}
   .ipage .intro-rules{gap:10px;padding:4px 0}
   .ipage .intro-rules li{grid-template-columns:58px minmax(0,1fr);gap:12px}
   .ipage .intro-rules .mini{grid-template-columns:repeat(var(--c),calc(54px / var(--c)))}
   .ipage .intro-rules .mini.toro{grid-template-columns:repeat(var(--c),18px)}
   .ipage .intro-rules li.torule{grid-template-columns:72px minmax(0,1fr)}
-  .ipage .intro-rules b{font-size:14px;line-height:1.45}
-  .ipage .intro-rules span{font-size:12px;line-height:1.5}
-  .ipage .legend{font-size:13px}
+  .ipage .intro-rules b{font-size:15.5px;line-height:1.45}
+  .ipage .intro-rules span{font-size:13.5px;line-height:1.5}
+  .ipage .legend{font-size:14.5px}
 }
 .intro-rules{list-style:none;margin:4px 0;padding:6px 0;display:flex;flex-direction:column;gap:14px}
 .addrule{border-top:1px dashed var(--line);margin:6px 0 8px;padding-top:12px}
-.addlabel{margin:0 0 2px;font-size:12px;color:var(--muted);letter-spacing:.14em}
+.addlabel{margin:0 0 2px;font-size:13.5px;color:var(--muted);letter-spacing:.14em}
 .intro-rules li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
-.intro-rules b{display:block;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.5;letter-spacing:.04em}
-.intro-rules span{display:block;font-size:13px;color:var(--muted);line-height:1.65}
+.intro-rules b{display:block;font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.5;letter-spacing:.04em}
+.intro-rules span{display:block;font-size:14.5px;color:var(--muted);line-height:1.65}
 .mini{display:grid;grid-template-columns:repeat(var(--c),calc(66px / var(--c)));justify-self:center;
   background:var(--sand);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='5' viewBox='0 0 44 5' preserveAspectRatio='none'%3E%3Cpath d='M0 -10.5Q11 -16 22 -10.5T44 -10.5M0 -5.5Q11 -11 22 -5.5T44 -5.5M0 -0.5Q11 -6 22 -0.5T44 -0.5M0 4.5Q11 -1 22 4.5T44 4.5M0 9.5Q11 4 22 9.5T44 9.5M0 14.5Q11 9 22 14.5T44 14.5M0 19.5Q11 14 22 19.5T44 19.5' fill='none' stroke='%23e2ddd1' stroke-width='1'/%3E%3C/svg%3E");background-size:44px 5px;
   border:3px solid var(--curb);border-radius:2px}
@@ -470,14 +470,14 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 /* the head: date, title, one line on the rules; the handle at the right */
 .chalhero{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .chalhero h2{margin:2px 0 0;font-size:24px;letter-spacing:.18em}
-.chaleyebrow{margin:0;font-size:12px;letter-spacing:.14em;color:var(--shu);font-weight:700}
-.challead{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+.chaleyebrow{margin:0;font-size:13.5px;letter-spacing:.14em;color:var(--shu);font-weight:700}
+.challead{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
 /* 段: six tabs, each with its style in small letters */
 .chaltabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 @media (max-width:560px){.chaltabs{grid-template-columns:repeat(3,1fr)}}
 .chaltabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 2px 8px;border-radius:4px;cursor:pointer;transition:border-color .15s,background .15s}
-.chaltabs button b{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.14em;padding-left:.14em}
-.chaltabs button small{font-size:10px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.chaltabs button b{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.14em;padding-left:.14em}
+.chaltabs button small{font-size:11.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
 .chaltabs button:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
 .chaltabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chaltabs button[aria-pressed="true"] small{color:color-mix(in srgb,var(--paper) 75%,transparent)}
@@ -485,67 +485,67 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chaltabs button:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
 /* cards */
 .chalcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
-.chalcard h3{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.14em}
+.chalcard h3{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.14em}
 .chalcard h3::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
-.chalcard h3 em{margin-left:auto;font-style:normal;font-family:var(--body);font-weight:400;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.chalcard h3 em{margin-left:auto;font-style:normal;font-family:var(--body);font-weight:400;font-size:13.5px;letter-spacing:.04em;color:var(--muted)}
 .chalsel{align-items:center;text-align:center;border-top:3px solid var(--ink)}
 .chalselname{margin:0;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.2em;padding-left:.2em}
 .chalsel #chalStyle{margin-top:-8px}
 .chalbadges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .chalbadges:empty{display:none}
-.chalbadge{font-size:12px;letter-spacing:.06em;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--moss) 14%,transparent);color:var(--moss);font-weight:700}
+.chalbadge{font-size:13.5px;letter-spacing:.06em;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--moss) 14%,transparent);color:var(--moss);font-weight:700}
 .chalbadge.shu{background:color-mix(in srgb,var(--shu) 11%,transparent);color:var(--shu)}
-.chalgo{justify-content:center;padding:14px;font-size:17px;letter-spacing:.2em;width:100%;max-width:360px}
+.chalgo{justify-content:center;padding:14px;font-size:18px;letter-spacing:.2em;width:100%;max-width:360px}
 .chalgo:disabled{opacity:1;background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default;box-shadow:none}
-.chalnote{margin:-6px 0 0;color:var(--muted);line-height:1.6;font-size:12px}
+.chalnote{margin:-6px 0 0;color:var(--muted);line-height:1.6;font-size:13.5px}
 /* stat tiles */
 .chaltiles{display:grid;gap:8px}
 .chaltiles.three{grid-template-columns:repeat(3,1fr)}
 .chaltiles.two{grid-template-columns:repeat(2,1fr)}
 .chaltile{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:12px 6px 10px;border-radius:4px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
-.chaltile small{font-size:11px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.chaltile small{font-size:12.5px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
 .chaltile b{font-family:var(--display);font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.chaltile em{font-style:normal;font-size:11px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chaltile em{font-style:normal;font-size:12.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chaltile.top b{color:var(--shu)}
 .chaltile.me{background:color-mix(in srgb,var(--moss) 11%,transparent)}
 .chaltile.me b{color:var(--moss)}
-@media (max-width:420px){.chaltile b{font-size:20px}.chaltile small{font-size:10px;letter-spacing:0}}
+@media (max-width:420px){.chaltile b{font-size:20px}.chaltile small{font-size:11.5px;letter-spacing:0}}
 /* 1–10位 */
-.chaltop{list-style:none;margin:0;padding:0;font-size:14px;display:flex;flex-direction:column}
+.chaltop{list-style:none;margin:0;padding:0;font-size:15.5px;display:flex;flex-direction:column}
 .chaltop li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:7px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .chaltop li:last-child{border-bottom:0}
 .chaltop li.me{background:color-mix(in srgb,var(--moss) 11%,transparent);border-radius:4px;font-weight:700}
-.chaltop .rk{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-family:var(--display);font-weight:700;font-size:12px;color:var(--muted)}
+.chaltop .rk{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--muted)}
 .chaltop .rk.r1{background:var(--shu);color:var(--paper)}
 .chaltop .rk.r2{background:var(--ink);color:var(--paper)}
 .chaltop .rk.r3{background:color-mix(in srgb,var(--ink) 55%,transparent);color:var(--paper)}
 .chaltop .nm{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chaltop .you{font-style:normal;font-size:10px;font-weight:700;color:var(--paper);background:var(--moss);border-radius:2px;padding:1px 5px;letter-spacing:.06em;flex-shrink:0}
+.chaltop .you{font-style:normal;font-size:11.5px;font-weight:700;color:var(--paper);background:var(--moss);border-radius:2px;padding:1px 5px;letter-spacing:.06em;flex-shrink:0}
 .chaltop .tm{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:700}
 .chaltop li.hid{opacity:.45}
 .chaltop li.hid .nm{text-decoration:line-through}
 .chaltop li:has(.chalhide){grid-template-columns:26px 1fr auto auto}
-.chalhide{background:none;border:1px solid var(--line);border-radius:2px;font-size:11px;padding:1px 6px;color:var(--shu);cursor:pointer}
-.chalfoot{margin:0;font-size:12px;color:var(--muted);text-align:center}
-.chalempty{color:var(--muted);font-size:13px;margin:4px 0;text-align:center;line-height:1.8;white-space:pre-line}
-.chalwarn{color:var(--shu);font-size:12px;margin:0;text-align:center}
+.chalhide{background:none;border:1px solid var(--line);border-radius:2px;font-size:12.5px;padding:1px 6px;color:var(--shu);cursor:pointer}
+.chalfoot{margin:0;font-size:13.5px;color:var(--muted);text-align:center}
+.chalempty{color:var(--muted);font-size:14.5px;margin:4px 0;text-align:center;line-height:1.8;white-space:pre-line}
+.chalwarn{color:var(--shu);font-size:13.5px;margin:0;text-align:center}
 #chalRec,#chalMine{display:flex;flex-direction:column;gap:14px}
 /* あなたの記録 */
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
-.chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
-.chalsub em{font-style:normal;font-weight:700;font-size:12px;color:var(--shu);letter-spacing:.02em}
+.chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;letter-spacing:.06em}
+.chalsub em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--shu);letter-spacing:.02em}
 .chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 0;text-align:center;align-items:center}
 .chalweek .head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:2px}
-.chalweek small{font-size:11px;color:var(--muted)}
+.chalweek small{font-size:12.5px;color:var(--muted)}
 .chalweek .sun small{color:var(--shu)}
-.chalweek i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px dashed var(--line);box-sizing:border-box;font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chalweek i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px dashed var(--line);box-sizing:border-box;font-style:normal;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .chalweek .on i{background:var(--moss);border:0;color:var(--paper);font-weight:700}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
 /* a row of the matrix: the 段 name and its 7 times, all the same height; the chosen 段 is one band across the row */
 .chalweek .dan,.chalweek b{box-sizing:border-box;height:28px;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
-.chalweek .dan{appearance:none;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px 0 0 6px;white-space:nowrap}
+.chalweek .dan{appearance:none;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px 0 0 6px;white-space:nowrap}
 .chalweek .dan.sel{color:var(--ink);background:var(--sand)}
 .chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(8.5px,2.45vw,11.5px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .chalweek b.sel{background:var(--sand)}
@@ -554,14 +554,14 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek b.gave{color:var(--shu);font-size:clamp(8.5px,2.3vw,11px)}
 .chalweek b.best{color:var(--moss)}
 .chalseg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
-.chalseg button{appearance:none;border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 4px;border-radius:999px;cursor:pointer}
+.chalseg button{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:6px 4px;border-radius:999px;cursor:pointer}
 .chalseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.chalweeknote{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.chalweeknote{margin:2px 0 0;font-size:13px;color:var(--muted)}
 /* the cards of a 今日の庭 garden */
-.chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--shu)}
-.chalwin{margin:2px 0 0;font-size:12px;text-align:center;color:var(--muted)}
+.chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.16em;color:var(--shu)}
+.chalwin{margin:2px 0 0;font-size:13.5px;text-align:center;color:var(--muted)}
 .winbadges{display:flex;flex-direction:column;gap:5px;align-items:center;margin:4px 0 2px}
-.gate-chal{padding:12px;font-size:15px;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);box-shadow:none}   /* like the header's 今日の庭 */
+.gate-chal{padding:12px;font-size:16.5px;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);box-shadow:none}   /* like the header's 今日の庭 */
 .gate-chal:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu);border-color:color-mix(in srgb,var(--shu) 55%,transparent)}
 .gate-chal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
 .chaltabs button.locked{background:transparent;color:var(--muted);border-style:dashed}
@@ -570,26 +570,26 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chaltabs button.locked[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);border-color:var(--ink);border-style:dashed}
 .chaltabs button.locked[aria-pressed="true"] small{color:var(--muted)}
 .chaltabs button.locked::before{content:"";position:absolute;top:6px;right:6px;width:11px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12'%3E%3Crect x='1' y='5' width='9' height='6.5' rx='1.2' fill='%238a857a'/%3E%3Cpath d='M3 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%238a857a' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
-#gateSep{display:none!important}   /* 続きから and 新しい庭へ stand together; the line comes before 今日の庭 */
+#gateSep{display:none!important}   /* つづきから and はじめから stand together; the line comes before 今日の庭 */
 /* お名前 */
 .chalname{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .chalnameedit{margin-top:14px}
-.chalnameline{margin:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
-.chalnameline > span:first-child{color:var(--muted);font-size:12px}
+.chalnameline{margin:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:14.5px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+.chalnameline > span:first-child{color:var(--muted);font-size:13.5px}
 .chalnameline b{font-weight:700}
-.chalauto{color:var(--muted);font-size:11px}
-.chalnamebtn{margin-left:6px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer}
+.chalauto{color:var(--muted);font-size:12.5px}
+.chalnamebtn{margin-left:6px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:3px 11px;font-size:13.5px;cursor:pointer}
 .chalnameform{width:100%;box-sizing:border-box;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
 .chalnamerow{display:flex;gap:6px}
-.chalnamerow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink)}
+.chalnamerow input{flex:1;min-width:0;font:inherit;font-size:17px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink)}
 .chalnamerow input:focus-visible{outline:2px solid var(--moss);outline-offset:1px}
 .chalnamerow .btn{padding:8px 16px;justify-content:center}
-.chalnameerr{margin:0;color:var(--shu);font-size:12px}
+.chalnameerr{margin:0;color:var(--shu);font-size:13.5px}
 .chalnameerr:empty{display:none}
-.chalnamewarn{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.6;color:var(--muted)}
+.chalnamewarn{display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.6;color:var(--muted)}
 .chalnamewarn p{margin:0}
 .chalnamewarn .chalpii{color:var(--shu);font-weight:700}
-.chalmore{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 0 0;align-self:center}
+.chalmore{background:none;border:0;color:var(--muted);font-size:13.5px;text-decoration:underline;cursor:pointer;padding:4px 0 0;align-self:center}
 /* the header buttons: 今日の庭, 庭を変える and ☰ stand at one height */
 .topbtns .btn.em,.topbtns .btn.chalbtn{height:34px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding-block:0;line-height:1;white-space:nowrap}
 .topbtns .menubtn{box-sizing:border-box}
@@ -607,7 +607,7 @@ header.top.compact.menuopen .menubtn i:nth-child(2){opacity:0}
 header.top.compact.menuopen .menubtn i:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
 header.top.compact .topmenu{display:none;position:absolute;top:calc(100% + 2px);right:0;min-width:180px;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 28px rgba(40,32,20,.18);padding:4px 0;z-index:5}
 header.top.compact.menuopen .topmenu{display:flex;animation:menuin .16s ease-out}
-header.top.compact .topbtns .topmenu .btn{display:block;width:100%;text-align:left;padding:13px 20px;font-size:15px;letter-spacing:.06em;box-shadow:none;height:auto}
+header.top.compact .topbtns .topmenu .btn{display:block;width:100%;text-align:left;padding:13px 20px;font-size:16.5px;letter-spacing:.06em;box-shadow:none;height:auto}
 header.top.compact .topbtns .topmenu .btn + .btn{border-top:1px solid var(--line)}
 header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(40,32,20,.06)}
 .intro.ask{width:min(340px,calc(100vw - 32px))}
@@ -621,7 +621,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .pick .sublabel::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--shu);flex-shrink:0}
 
 .pick .seg{display:flex;width:100%;box-sizing:border-box;border-bottom:1px solid var(--line)}
-.pick .seg button{flex:1;padding:9px 2px;font-size:14px;margin-bottom:-1px;white-space:nowrap;letter-spacing:0}
+.pick .seg button{flex:1;padding:9px 2px;font-size:15.5px;margin-bottom:-1px;white-space:nowrap;letter-spacing:0}
 .pick .segnote{margin:6px 0 0!important}
 .seg button.locked{opacity:.4;cursor:default}
 /* laid out like the choices above: an underlined row in the same lettering (16px keeps iPhone from zooming in) */
@@ -636,24 +636,24 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 #pickNoNote.bad{color:var(--err)}
 #pickNoNote.again{color:var(--shu)}
 /* a garden solved before, played again: it does not count in 記録 */
-.replaynote{margin:0;align-self:stretch;font-size:12px;line-height:1.55;color:var(--shu);text-align:center}
+.replaynote{margin:0;align-self:stretch;font-size:13.5px;line-height:1.55;color:var(--shu);text-align:center}
 .askbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.askbtns .btn{justify-content:center;padding:11px;font-size:14px;letter-spacing:.14em}
+.askbtns .btn{justify-content:center;padding:11px;font-size:15.5px;letter-spacing:.14em}
 .pats{display:flex;flex-direction:column;gap:12px;margin-top:16px;counter-reset:tip}
 .basics{margin:14px 0 22px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}   /* the same card as 今日の庭's */
-.basics .basicshead{margin:0;font-family:var(--display);font-size:17px;font-weight:700;letter-spacing:.1em}
-.basics .basicslead{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.basics .basicshead{margin:0;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.1em}
+.basics .basicslead{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:1.4em}
-.basics li{margin:8px 0 0;font-size:13px;line-height:1.6}
+.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6}
 .basics li b{display:block}
-.basics li span{display:block;color:var(--muted);font-size:12px}
+.basics li span{display:block;color:var(--muted);font-size:13.5px}
 .basics li+li{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
 .basics .bfig{justify-content:flex-start;gap:8px;margin:8px 0 2px}
 .basics .bfig .mini{grid-template-columns:repeat(var(--c),20px)}
 .basics .bfig .mini i{box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 16%,transparent)}
 .basics .bfig .mini i.r{background:color-mix(in srgb,var(--shu) 14%,var(--sand));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--shu) 70%,transparent)}
-.basics .bfig figcaption{font-size:10px;letter-spacing:.04em}
-.basics .bfig .goalarrow{margin-bottom:16px;font-size:13px}
+.basics .bfig figcaption{font-size:11.5px;letter-spacing:.04em}
+.basics .bfig .goalarrow{margin-bottom:16px;font-size:14.5px}
 @media (max-width:360px){.basics .bfig .mini{grid-template-columns:repeat(var(--c),17px)}}
 .card .drillnote{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
 /* a group of tips: a heading with a rule running out to the right */
@@ -706,19 +706,19 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
    in every other column, set by script, so the waves join) */
 .pat i.k{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='4.25' viewBox='0 0 34 4.25' preserveAspectRatio='none'%3E%3Cpath d='M0 -13.25Q8.5 -17.45 17 -13.25T34 -13.25M0 -9Q8.5 -13.2 17 -9T34 -9M0 -4.75Q8.5 -8.95 17 -4.75T34 -4.75M0 -0.5Q8.5 -4.7 17 -0.5T34 -0.5M0 3.75Q8.5 -0.45 17 3.75T34 3.75M0 8Q8.5 3.8 17 8T34 8M0 12.25Q8.5 8.05 17 12.25T34 12.25M0 16.5Q8.5 12.3 17 16.5T34 16.5M0 20.75Q8.5 16.55 17 20.75T34 20.75' fill='none' stroke='%23ada38f' stroke-width='1'/%3E%3C/svg%3E");background-size:200% 4.25px}
 .pat i.k:not(.h,.c,.u,.blkf){background-color:color-mix(in srgb,var(--curb) 22%,var(--sand))}
-.intro-go{justify-content:center;padding:12px;margin-top:4px;font-size:15px;letter-spacing:.2em}
+.intro-go{justify-content:center;padding:12px;margin-top:4px;font-size:16.5px;letter-spacing:.2em}
 
 /* ---- phone: one screen, no page scroll; side panels become a bottom sheet ---- */
 .stage{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
 .sheet-head,.scrim{display:none}
 .tabs{display:flex;gap:2px;flex:1;min-width:0}
-.tabs button{flex:1 1 auto;min-width:0;font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:0;border:0;background:transparent;color:var(--muted);padding:9px 0;border-bottom:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button{flex:1 1 auto;min-width:0;font-family:var(--display);font-weight:500;font-size:15.5px;letter-spacing:0;border:0;background:transparent;color:var(--muted);padding:9px 0;border-bottom:1.5px solid transparent;cursor:pointer;white-space:nowrap}
 .sheet-head .close{flex-shrink:0;width:36px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
 .close{font:inherit;font-size:22px;line-height:1;border:0;background:transparent;color:var(--muted);width:40px;height:40px;cursor:pointer;border-radius:2px}
 @media (max-width:820px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-  body{box-sizing:border-box;padding-block:8px;font-size:14px}
+  body{box-sizing:border-box;padding-block:8px;font-size:15.5px}
   .wrap{height:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px}
   header.top{flex-wrap:nowrap;align-items:center;padding-bottom:8px;gap:8px}
   .brand{gap:9px}
@@ -736,21 +736,21 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
      (minus status, hint message and the coordinate row) */
   .stage{flex:1;min-height:0;container-type:size;justify-content:center;gap:8px;--g:min(100cqw - 42px,(100cqh - 239px) / 1.085)}
   .status{flex-shrink:0;width:max(calc(var(--g) + 42px),min(calc(100cqw - 20px),280px))}
-  #label{font-size:14px}
+  #label{font-size:15.5px}
   .boardwrap{width:calc(var(--g) + 42px);max-width:none;flex-shrink:0}
   .garden{padding:6px}
   .veil.solid{inset:6px}
   .coords-top{padding-inline:6px}
   .coords-right{padding-block:6px}
   .tools{flex-shrink:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-  .tools .btn{font-size:13px;padding:0 2px;min-height:46px;justify-content:center;gap:5px;white-space:nowrap;letter-spacing:.04em}
+  .tools .btn{font-size:14.5px;padding:0 2px;min-height:46px;justify-content:center;gap:5px;white-space:nowrap;letter-spacing:.04em}
   .tools .btn.two{gap:1px}
-  .tools .btn{font-size:13px;letter-spacing:0}
-  .tools .btn.two small{font-size:9px;letter-spacing:-.02em}
+  .tools .btn{font-size:14.5px;letter-spacing:0}
+  .tools .btn.two small{font-size:10px;letter-spacing:-.02em}
   .msep{margin:0 6px}
   .tools .btn.mode{gap:0}
   .msep{margin:0 8px}
-  .hintmsg{flex-shrink:0;font-size:13px;line-height:1.45;height:7.25em;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .hintmsg{flex-shrink:0;font-size:14.5px;line-height:1.45;height:7.25em;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .scrim{display:block;position:fixed;inset:0;background:rgba(40,36,28,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:29}
   body.sheet-open .scrim{opacity:1;pointer-events:auto}
   aside{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:80%;overflow:hidden;display:flex;flex-direction:column;
@@ -774,7 +774,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
   aside[data-tab="terms"] .adslot[data-ad="sheet"]{display:none!important}
   aside:not([data-tab="tips"]) .adslot[data-ad="tips"]{display:none!important}
   aside .seg{display:flex;width:100%;box-sizing:border-box;border-bottom:1px solid var(--line)}
-  aside .seg button{flex:1;padding:10px 4px;font-size:14px;margin-bottom:-1px}
+  aside .seg button{flex:1;padding:10px 4px;font-size:15.5px;margin-bottom:-1px}
 }
 /* ---- 完成まで: how many rows, columns and moss are right ---- */
 /* the icons sit centred over the garden (the coordinate column on the right is left out); the words sit just left of them */
@@ -788,12 +788,12 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .goal.ok .gs.e{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--moss) 70%,transparent)}
 .goalfig{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin:10px 0 4px}
 .goalfig figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.goalfig figcaption{text-align:center;font-size:11px;color:var(--muted);letter-spacing:.14em}
-.goalarrow{color:var(--muted);font-size:15px;margin-bottom:18px}
+.goalfig figcaption{text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.14em}
+.goalarrow{color:var(--muted);font-size:16.5px;margin-bottom:18px}
 .tray{display:flex;gap:4px}.tray .gs{width:10px;height:10px}
-.goalnote{margin:0;font-size:14px;line-height:1.75}.goalnote b{font-weight:700}
-.goaltip{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
-.goalfig figcaption small{display:block;margin-top:1px;font-size:10px;letter-spacing:.04em;opacity:.85;text-align:center}
+.goalnote{margin:0;font-size:15.5px;line-height:1.75}.goalnote b{font-weight:700}
+.goaltip{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.goalfig figcaption small{display:block;margin-top:1px;font-size:11.5px;letter-spacing:.04em;opacity:.85;text-align:center}
 .tiprow{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
 .ipage .tiprow{margin-top:4px;padding-top:10px}
 /* 砂紋 drawing: plain sand, with the raked lines only where no stone can go (as on the board) */
@@ -837,19 +837,19 @@ span.w-pc.w-pc{display:none}
 .tiprow .rkfig .mini{grid-template-columns:repeat(var(--c),13px)}
 .tiprow .rkfig .mini i.m{font-size:9px;line-height:1}
 @media (min-width:521px){#rulesTop .tiprow .rkfig{min-width:180px}}
-.tiprow .rkfig figcaption{font-size:10px;letter-spacing:.04em}
-.tiprow .rkfig .goalarrow{margin-bottom:16px;font-size:13px}
+.tiprow .rkfig figcaption{font-size:11.5px;letter-spacing:.04em}
+.tiprow .rkfig .goalarrow{margin-bottom:16px;font-size:14.5px}
 @media (max-width:520px){.tiprow{flex-direction:column;align-items:stretch;gap:6px}.tiprow .rkfig{justify-content:center;order:1}}
 /* 遊び方 › 「石庭ぱずる」とは: the 砂紋 note reads like the goal above it — its text first, then its drawing at the same size */
 #rulesTop .tiprow{display:block}
-#rulesTop .tiprow .goaltip{font-size:14px;line-height:1.75;color:var(--ink)}
+#rulesTop .tiprow .goaltip{font-size:15.5px;line-height:1.75;color:var(--ink)}
 #rulesTop .tiprow .rkfig{margin:10px 0 4px;gap:14px;justify-content:flex-start}
 #rulesTop .tiprow .rkfig .mini{grid-template-columns:repeat(var(--c),calc(66px / var(--c)))}
-#rulesTop .tiprow .rkfig figcaption{font-size:11px;letter-spacing:.14em}
-#rulesTop .tiprow .rkfig .goalarrow{font-size:15px;margin-bottom:18px}
+#rulesTop .tiprow .rkfig figcaption{font-size:12.5px;letter-spacing:.14em}
+#rulesTop .tiprow .rkfig .goalarrow{font-size:16.5px;margin-bottom:18px}
 /* 決まりごと: the three boards share one left edge */
 .intro-rules li>.mini,.intro-rules li>.cntfig{justify-self:start}
-.goalnote span{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.65}
+.goalnote span{display:block;margin-top:2px;font-size:14.5px;color:var(--muted);line-height:1.65}
 /* ---- 練習用の庭 ---- */
 /* the row above the garden: its name on the left; the time and one red button (砂利を均す, or 練習をやめる in a 練習用の庭) together on the right */
 .status #label{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-align:center}
@@ -866,7 +866,7 @@ span.w-pc.w-pc{display:none}
 /* the same make as the buttons under the garden (mincho lettering, thin line, square corners), only in red */
 .tutquit{font-family:var(--display);font-weight:500;color:var(--shu);background:var(--panel);border:1px solid var(--shu);border-radius:2px;cursor:pointer;flex-shrink:0;white-space:nowrap;
   min-height:40px;padding:3px 12px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25;letter-spacing:.06em;transition:border-color .15s,background .15s}
-.tutquit{font-size:14px}
+.tutquit{font-size:15.5px}
 
 .tutquit:hover{border-color:color-mix(in srgb,var(--shu) 70%,#000)}
 .tutquit:active{background:color-mix(in srgb,var(--shu) 8%,var(--panel))}
@@ -885,9 +885,9 @@ span.w-pc.w-pc{display:none}
 .btn.nudge{animation:nudge .9s ease 2}
 @keyframes nudge{0%,100%{box-shadow:none}40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--shu) 55%,transparent)}}
 
-.card .tutgoal{text-align:left;font-size:13px;line-height:1.7;color:var(--ink);margin:0}
+.card .tutgoal{text-align:left;font-size:14.5px;line-height:1.7;color:var(--ink);margin:0}
 .card .tutgoal b{color:var(--shu);font-weight:700}
-.startgoal{margin:2px 0 0;font-size:13px;line-height:1.7;color:var(--ink)}
+.startgoal{margin:2px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink)}
 /* start card: on a phone the garden can be smaller than the card, which then spills over the edges a little */
 .veil .card.start{gap:9px;transform:none!important}
 /* on a PC window that is not tall, the garden (and the veil over it) can be narrower than the card: the card keeps its width and spills over the garden */
@@ -900,10 +900,10 @@ header.top.menuopen{z-index:55}
 @media (max-width:820px){
   .veil:has(.card.start){padding:0;overflow:visible}
   .veil .card.start{position:absolute;left:calc(50% + 21px);top:50%;translate:-50% -50%;width:min(320px,calc(100vw - 24px));max-width:none;box-sizing:border-box;padding:14px 14px 13px;gap:7px;z-index:6}
-  .card.start .vlabel{font-size:13px}
-  .card.start .startgoal{font-size:12px;line-height:1.55}
-  .card.start .startrules{font-size:12px;line-height:1.55}
-  .card.start .startgo{padding:9px 30px;font-size:15px;margin-top:2px}
+  .card.start .vlabel{font-size:14.5px}
+  .card.start .startgoal{font-size:13.5px;line-height:1.55}
+  .card.start .startrules{font-size:13.5px;line-height:1.55}
+  .card.start .startgo{padding:9px 30px;font-size:16.5px;margin-top:2px}
 }
 /* the short guide before the first lesson — one idea per page */
 .card.primer{gap:12px}
@@ -914,8 +914,8 @@ header.top.menuopen{z-index:55}
 .primer .pm-fig>*{zoom:1.45}
 .primer .pm-fig.wide>*{zoom:.92;margin:0}
 @media (max-width:820px){.primer .pm-fig.wide>*{zoom:.8}}
-.primer .pm-rule{margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.6;color:var(--ink);text-align:center}
-.primer .pm-sub{margin:0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+.primer .pm-rule{margin:0;font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.6;color:var(--ink);text-align:center}
+.primer .pm-sub{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted);text-align:center}
 .msgnext{display:block;position:absolute;left:50%;bottom:4px;translate:-50% 0;margin:0;min-width:120px;padding:3px 14px;border:0;border-radius:2px;background:var(--ink);color:#fbf7ef;font-family:var(--display);font-size:.9em;font-weight:700;letter-spacing:.08em;line-height:1.5;cursor:pointer;vertical-align:baseline}
 .msgnext:hover{background:#3a372f}
 /* 戻る and 次へ side by side under the words: 戻る plain on the left, 次へ (the usual way on) dark on the right */
@@ -926,7 +926,7 @@ header.top.menuopen{z-index:55}
 .msgback{display:block;margin:0;min-width:84px;padding:2px 12px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:2px;background:transparent;color:var(--ink);font-family:var(--display);font-size:.9em;font-weight:700;letter-spacing:.08em;line-height:1.5;cursor:pointer}
 .msgback:hover{background:color-mix(in srgb,var(--ink) 6%,var(--panel))}
 .veil .card .vlabel.tuttitle{font-size:18px;letter-spacing:.06em;line-height:1.45}
-@media (max-width:820px){.veil .card .vlabel.tuttitle{font-size:16px}}
+@media (max-width:820px){.veil .card .vlabel.tuttitle{font-size:17px}}
 /* in a practice garden the message box keeps one height, so 次へ always sits in the same place */
 .hintmsg{position:relative}
 .hintmsg.hasnext{padding-bottom:40px;box-sizing:border-box}
@@ -939,14 +939,14 @@ header.top.menuopen{z-index:55}
 @keyframes stuckhl{0%,100%{box-shadow:0 0 0 1px rgba(232,186,60,.35),0 0 0 0 rgba(246,206,72,0)}50%{box-shadow:0 0 0 2px rgba(232,186,60,.6),0 0 14px 3px rgba(246,206,72,.38)}}
 @media (prefers-reduced-motion:reduce){.stuckhl{animation:none;box-shadow:0 0 0 2px rgba(232,186,60,.6),0 0 10px 2px rgba(246,206,72,.3)}}
 @keyframes tuthl{0%,100%{box-shadow:0 0 0 2px var(--shu),0 0 0 6px color-mix(in srgb,var(--shu) 22%,transparent)}50%{box-shadow:0 0 0 2px var(--shu),0 0 0 10px color-mix(in srgb,var(--shu) 6%,transparent)}}
-.legend .pm-mode{margin:0;justify-self:stretch;justify-content:center;font-size:11px;padding:4px 6px}
+.legend .pm-mode{margin:0;justify-self:stretch;justify-content:center;font-size:12.5px;padding:4px 6px}
 .primer .pm-how{line-height:1.85}
-.pm-mode{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .3em;padding:3px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel);font-family:var(--display);font-size:12px;line-height:1.3;color:var(--ink)}
+.pm-mode{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .3em;padding:3px 9px;border:1px solid var(--line);border-radius:2px;background:var(--panel);font-family:var(--display);font-size:13.5px;line-height:1.3;color:var(--ink)}
 .pm-mode .msep{margin:0 7px;height:12px}
-.primer .pm-lead{margin:0;font-size:14px;line-height:2.15;color:var(--ink);text-align:center}
-.primer .pm-plain{margin:0;font-size:14px;line-height:1.8;color:var(--ink);text-align:center}
+.primer .pm-lead{margin:0;font-size:15.5px;line-height:2.15;color:var(--ink);text-align:center}
+.primer .pm-plain{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink);text-align:center}
 .veil .card.primer .vlabel{font-size:18px;letter-spacing:.08em}
-@media (max-width:820px){.veil .card.primer .vlabel{font-size:17px}}
+@media (max-width:820px){.veil .card.primer .vlabel{font-size:18px}}
 .ico-stone{display:inline-block;width:1.15em;height:1.15em;margin:0 .12em;vertical-align:-.22em;border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--stone-hi),var(--stone) 64%);box-shadow:0 2px 3px -1px rgba(30,25,15,.35)}
 /* every page the same size, the buttons always in the same place (a missing one keeps its room) */
 .veil .card.primer{width:min(320px,calc(100vw - 24px));max-width:none;box-sizing:border-box;height:420px}
@@ -956,9 +956,9 @@ header.top.menuopen{z-index:55}
 .primer .pm-btns .btn{justify-content:center;text-align:center;padding-top:12px;padding-bottom:12px}
 .primer .pm-btns .btn[disabled],.primer .gate-link[disabled]{visibility:hidden}
 .primer .gate-link{align-self:center;margin-top:-4px}
-@media (max-width:820px){.primer .pm-rule{font-size:14px}.primer .pm-fig>*{zoom:1.3}}
-.startrules{font-size:12px;line-height:1.6;color:var(--ink);text-align:left}
-.startrules>b,.startgoal b.sh{display:flex;align-items:center;gap:7px;text-align:left;color:var(--shu);font-weight:700;font-family:var(--display);letter-spacing:.08em;font-size:13px}
+@media (max-width:820px){.primer .pm-rule{font-size:15.5px}.primer .pm-fig>*{zoom:1.3}}
+.startrules{font-size:13.5px;line-height:1.6;color:var(--ink);text-align:left}
+.startrules>b,.startgoal b.sh{display:flex;align-items:center;gap:7px;text-align:left;color:var(--shu);font-weight:700;font-family:var(--display);letter-spacing:.08em;font-size:14.5px}
 .startrules ul{margin:2px 0 0;padding-left:1.9em}
 .startrules li{margin:1px 0}
 .startgoal b{display:block;color:var(--shu);font-weight:700;font-family:var(--display);letter-spacing:.08em}
@@ -978,7 +978,7 @@ header.top.menuopen{z-index:55}
   body:not(.tutmode) .stage.tight::before{flex:1 1 0}
 }
 /* very narrow phones: four equal buttons leave little room for the small second line */
-@media (max-width:360px){.tools{gap:4px}.tools .btn{padding:0}.tools .btn.two small{font-size:8px;letter-spacing:-.05em}.tools .msep{margin:0 4px}}
+@media (max-width:360px){.tools{gap:4px}.tools .btn{padding:0}.tools .btn.two small{font-size:9px;letter-spacing:-.05em}.tools .msep{margin:0 4px}}
 /* PC: the garden shrinks with the window height, so status, garden, stones left and the buttons all fit on one screen */
 @media (min-width:821px){
   main{--bw:min(602px,max(340px,100vh - 325px))}
@@ -996,20 +996,20 @@ header.top.menuopen{z-index:55}
 .gstyle .sep{margin:0 .3em;color:var(--muted);font-weight:400}
 #label .sep{color:var(--muted);font-weight:400}
 .sthead{display:flex;justify-content:center}
-.sthead .gstyle{font-size:13px;letter-spacing:.06em}
-@media (max-width:820px){.sthead .gstyle{font-size:12px;letter-spacing:.04em}}
+.sthead .gstyle{font-size:14.5px;letter-spacing:.06em}
+@media (max-width:820px){.sthead .gstyle{font-size:13.5px;letter-spacing:.04em}}
 /* the four parts around the board, paired by what they are about
    — above the board, the game: its style (left) and the time spent (right)
    — below the board, what is on it: the stones still to place (left) and 砂利を均す, which clears them (right) */
 .clock{display:flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0}
 .clock:has(#time[hidden]){display:none}
-.clock .time{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:17px;line-height:1;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
-.clock .time.long{font-size:14px;letter-spacing:0}
+.clock .time{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:18px;line-height:1;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
+.clock .time.long{font-size:15.5px;letter-spacing:0}
 .goal{margin-top:-8px}   /* the seed number now sits under the garden's right edge, so the stones come up a little; */ /* the stones left sit a little below the garden, centred under the garden (the right padding is the row-number column) */
 /* the row above lines up with the garden's edges, like the row below */
 @media (min-width:821px){.stage>.status{max-width:var(--bw);padding-right:42px;box-sizing:border-box}}
 @media (max-width:820px){
-  .clock .time{font-size:15px}.clock .time.long{font-size:13px}
+  .clock .time{font-size:16.5px}.clock .time.long{font-size:14.5px}
   .goal,.goal.many{height:auto;min-height:0;margin-top:-2px}
   .stage>.status{max-width:none;width:calc(var(--g) + 42px);padding-right:42px;box-sizing:border-box}   /* the time ends at the garden's right edge, as on a PC */
 }
@@ -1030,7 +1030,7 @@ header.top.menuopen{z-index:55}
 @media (max-width:820px){
   #label .sep{margin:0 .1em}
 }
-@media (max-width:400px){#label{font-size:13px;letter-spacing:.04em}}
+@media (max-width:400px){#label{font-size:14.5px;letter-spacing:.04em}}
 /* 青紅葉: sprays of fresh green maple reaching in from the left of the garden (decoration only, never in the way) */
 .momiji{display:none;position:absolute;z-index:3;pointer-events:none;overflow:visible;width:96px;height:96px;filter:drop-shadow(0 3px 3px rgba(40,50,20,.25))}
 .momiji.tr{right:-62px;bottom:-60px;transform:scaleY(-1);filter:drop-shadow(0 -3px 3px rgba(40,50,20,.25))}
@@ -1056,7 +1056,7 @@ html,body{overflow-x:clip}
 /* narrow phones: the speaker icon takes a little room, so the words sit a little closer */
 
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:60;transform:translate(-50%,6px);opacity:0;pointer-events:none;
-  background:var(--ink);color:var(--paper);font-family:var(--display);font-size:13px;letter-spacing:.06em;padding:8px 16px;border-radius:2px;box-shadow:0 10px 24px -12px rgba(40,30,10,.5);
+  background:var(--ink);color:var(--paper);font-family:var(--display);font-size:14.5px;letter-spacing:.06em;padding:8px 16px;border-radius:2px;box-shadow:0 10px 24px -12px rgba(40,30,10,.5);
   transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -1073,7 +1073,7 @@ body.picking main,body.picking aside,body.picking .scrim{display:none!important}
 @media (prefers-reduced-motion:reduce){#pick[open]{animation:none}}
 /* the desktop menu looks like the phone one: words divided by hairlines, 庭を変える first in sumi */
 .topbtns{gap:0}
-.topbtns .btn{border:0;background:transparent;border-radius:0;padding:7px 12px;font-size:14px;letter-spacing:.04em}
+.topbtns .btn{border:0;background:transparent;border-radius:0;padding:7px 12px;font-size:15.5px;letter-spacing:.04em}
 .topbtns .btn + .btn{box-shadow:-1px 0 0 var(--line)}
 .topbtns .btn:hover{color:var(--shu)}
 .topbtns .btn.em{background:var(--ink);color:var(--paper);border-radius:2px;padding:7px 14px;margin-left:6px;box-shadow:none}
@@ -1098,7 +1098,7 @@ aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,
   aside :is(section,.adslot) + section{border-top:1px solid var(--line);padding-top:30px}
   aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,#termsTop){border-top:4px double var(--curb-dk);padding-top:38px;margin-top:8px}
   .topbtns{flex-shrink:0}
-  .topbtns .btn{padding:6px 7px;font-size:13px;letter-spacing:0}
+  .topbtns .btn{padding:6px 7px;font-size:14.5px;letter-spacing:0}
   .topbtns .btn.em{padding:6px 9px;margin-left:3px}
 }
 @media (max-width:400px){.topbtns .btn{padding:6px 4px}.topbtns .btn.em{padding:6px 6px}}
@@ -1127,7 +1127,7 @@ aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,
   .topmenu{display:none;position:absolute;top:calc(100% + 2px);right:0;min-width:168px;flex-direction:column;
     background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 10px 28px rgba(40,32,20,.18);padding:4px 0}
   header.top.menuopen .topmenu{display:flex;animation:menuin .16s ease-out}
-  .topbtns .topmenu .btn{display:block;width:100%;text-align:left;padding:13px 20px;font-size:15px;letter-spacing:.06em;box-shadow:none}
+  .topbtns .topmenu .btn{display:block;width:100%;text-align:left;padding:13px 20px;font-size:16.5px;letter-spacing:.06em;box-shadow:none}
   .topbtns .topmenu .btn + .btn{border-top:1px solid var(--line)}
   /* a tap outside the open menu only closes it */
   header.top.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(40,32,20,.06)}
@@ -1137,14 +1137,14 @@ aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,
 @media (max-width:360px){.brand h1{font-size:22px;letter-spacing:.14em}}
 /* はじめての方へ on phones: the three tabs share the row by their text, the welcome line stays on one line, the buttons keep one line */
 @media (max-width:400px){
-  .ipagetabs button{flex:1 1 auto;padding:8px 4px;font-size:13px;white-space:nowrap}
+  .ipagetabs button{flex:1 1 auto;padding:8px 4px;font-size:14.5px;white-space:nowrap}
   #intro h2{font-size:19px;letter-spacing:.08em}
-  .introbtns .intro-go{font-size:14px;letter-spacing:.08em;padding:12px 6px;white-space:nowrap}
+  .introbtns .intro-go{font-size:15.5px;letter-spacing:.08em;padding:12px 6px;white-space:nowrap}
   /* 所作: a slimmer ［石｜砂紋］ chip keeps the first column narrow, so the words get the width */
   .legend{gap:8px 9px}
-  .legend .pm-mode{padding:4px 4px;font-size:11px}
+  .legend .pm-mode{padding:4px 4px;font-size:12.5px}
   .legend .pm-mode .msep{margin:0 4px}
-  .ipage .legend{font-size:12px;line-height:1.5}
+  .ipage .legend{font-size:13.5px;line-height:1.5}
 }
 /* every width: 遊び方・コツ・記録・設定・規約等 are pages of their own (the garden page shows none of them) */
 html:not(.tabview):not(.doc) aside{display:none!important}
@@ -1182,7 +1182,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .chalcard .gbtn,#shareTop .sharebtn{align-self:flex-start}
 /* 記録の引き継ぎ（Google ログイン） */
 .loginbox p{margin:0 0 10px}
-.loginbox .loginnote{color:var(--muted);font-size:11.5px;margin:12px 0 0}
+.loginbox .loginnote{color:var(--muted);font-size:13px;margin:12px 0 0}
 .gbtn{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 14px 0 12px;margin:2px 0 6px;border:1px solid #747775;border-radius:4px;background:#fff;color:#1f1f1f;font:500 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.02em;cursor:pointer}
 .gbtn:hover{background:#f6f8fa}
 .gbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -1190,17 +1190,17 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gbtn .glogo{width:18px;height:18px;flex:none}
 .loginbox[data-state="in"] .gbtn,.loginbox[data-state="out"] .loginacts{display:none}
 .loginacts{display:flex;flex-wrap:wrap;gap:8px}
-.loginacts .btn{font-size:13px;padding:6px 14px}
+.loginacts .btn{font-size:14.5px;padding:6px 14px}
 .loginacts .logindel{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 60%,var(--line))}
 .loginmsg:empty{display:none}
 #shareTop .small{margin:0 0 10px}
 /* the buttons sit just under the garden; on a phone they stay clear of the screen's curved edges */
-@media (min-width:821px){.stage .tools{margin-top:4px}}
+@media (min-width:821px){.stage .tools{margin-top:4px}.stage .tools .btn{font-size:17px}}
 @media (max-width:820px){
   /* the buttons keep their own width (not the garden's, which shrinks on short screens), a little in from the curved edges */
   .stage .tools{width:calc(100% - 20px);max-width:none;gap:4px}
-  .stage .tools .btn{font-size:min(12.5px,3.35vw)}
-  .stage .tools .btn.two small{font-size:min(9px,2.3vw);letter-spacing:-.04em}
+  .stage .tools .btn{font-size:min(16px,4.1vw)}   /* as large as the row allows (larger letters for older players) */
+  .stage .tools .btn.two small{font-size:min(11px,2.8vw);letter-spacing:-.04em}
   .stage .tools .msep{margin:0 min(8px,1.3vw)}
   .stage .tools .btn.mode .mopt{gap:min(5px,1vw)}
   main{padding-bottom:26px;box-sizing:border-box}   /* the buttons stay well clear of the rounded corners at the bottom of the screen (the padding is inside main's screen height) */
@@ -1208,9 +1208,9 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 /* start card: a strip of raked sand on top, the garden's style as chips, the goal with its pebbles, the rules with small drawings */
 .veil .card.start{--cp:22px;padding:18px var(--cp) 18px;overflow:hidden;gap:12px}
 .stgoal{align-self:stretch;text-align:left;background:var(--sand);border-left:3px solid var(--shu);border-radius:0 2px 2px 0;padding:9px 12px 10px}
-.stgoal p{margin:3px 0 0;font-size:13px;line-height:1.6;color:var(--ink)}
+.stgoal p{margin:3px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink)}
 .stgoal .kw{color:var(--shu);font-weight:700}
-.stgoal b.sh{display:flex;align-items:center;gap:7px;color:var(--shu);font-weight:700;font-family:var(--display);letter-spacing:.08em;font-size:13px}
+.stgoal b.sh{display:flex;align-items:center;gap:7px;color:var(--shu);font-weight:700;font-family:var(--display);letter-spacing:.08em;font-size:14.5px}
 .stgoal b.sh::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
 .stpebbles{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 .stpebbles i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--stone-hi),var(--stone) 64%);box-shadow:0 1px 1.5px rgba(40,30,10,.25)}
@@ -1224,19 +1224,19 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (max-width:820px){
   .veil .card.start{--cp:14px;padding:13px var(--cp) 13px;gap:9px}
   .stgoal{padding:7px 10px 8px}
-  .stgoal p{font-size:12px;line-height:1.5}
+  .stgoal p{font-size:13.5px;line-height:1.5}
   .stpebbles{margin-top:5px}
   .startrules ul.sicons{gap:5px;margin-top:4px}
   .startrules ul.sicons li{grid-template-columns:20px minmax(0,1fr);gap:7px}
   .startrules ul.sicons i{width:20px;height:20px}
 }
-.sicons .smoss{position:relative;display:grid;place-items:center;width:100%;height:100%;isolation:isolate;color:var(--moss-ink);font-family:var(--display);font-weight:700;font-size:12px;line-height:1;font-style:normal}
+.sicons .smoss{position:relative;display:grid;place-items:center;width:100%;height:100%;isolation:isolate;color:var(--moss-ink);font-family:var(--display);font-weight:700;font-size:13.5px;line-height:1;font-style:normal}
 .sicons .smoss::before{content:"";position:absolute;inset:1px;z-index:-1;border-radius:46% 52% 44% 50% / 50% 44% 54% 46%;
   background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--moss) 70%,#c8d39a),var(--moss) 55%,var(--moss-dk));box-shadow:0 1px 1.5px rgba(30,40,10,.25)}
 .sicons .storo{display:block;width:100%;height:100%;border-radius:2px;background:rgba(246,206,72,.36);box-shadow:inset 0 0 0 1px rgba(200,160,40,.25)}
 .sicons .storo svg{display:block;width:100%;height:100%;overflow:visible}
-.sicons .storo text{font-family:var(--display);font-weight:700;font-size:14px;fill:#f5f0e4}
-@media (max-width:820px){.sicons .smoss{font-size:11px}}
+.sicons .storo text{font-family:var(--display);font-weight:700;font-size:15.5px;fill:#f5f0e4}
+@media (max-width:820px){.sicons .smoss{font-size:12.5px}}
 
 .rake mask rect.all{opacity:0;transition:opacity 1.4s ease}
 .board.solved .rake mask rect.all{opacity:1}
@@ -1261,7 +1261,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (max-width:820px){.stage .tools .btn{padding-inline:3px}}
 .rakecv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* ---- 再訪: on a return visit a small garden fades in slowly, then 続きから / 新しい庭へ ---- */
+/* ---- 再訪: on a return visit a small garden fades in slowly, then つづきから / はじめから ---- */
 .gate{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;overflow-x:hidden;overflow-y:auto;box-sizing:border-box;
   padding:24px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
 .gate[hidden]{display:none}
@@ -1273,7 +1273,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .topsnd[aria-pressed="true"] .on{display:none}.topsnd[aria-pressed="true"] .off{display:inline}
 /* 音の入/切 under the title-screen garden: the same 消音 as 設定 > すべての音 */
 .gate-snd{display:inline-flex;align-items:center;gap:6px;margin:-12px 0 -4px;padding:5px 15px 5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--panel);cursor:pointer;
-  font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.08em;color:var(--ink);animation:gateMenu .8s ease-out 1.5s both}
+  font-family:var(--display);font-weight:500;font-size:14.5px;letter-spacing:.08em;color:var(--ink);animation:gateMenu .8s ease-out 1.5s both}
 .gate-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .gate-snd .spk{fill:currentColor}.gate-snd .off{display:none}
 .gate-snd[aria-pressed="true"]{color:var(--muted)}
@@ -1292,17 +1292,19 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-menu [hidden],.gate-menu[hidden]{display:none}
 .gate-cont{flex-direction:column;gap:3px;padding:14px 12px 13px;box-shadow:0 6px 18px -8px rgba(40,30,10,.45)}
 .gate-cont .gc-h{font-size:18px;font-weight:700;letter-spacing:.2em}
-.gate-cont .gc-s{font-family:var(--body);font-size:12px;letter-spacing:.04em;opacity:.78;font-variant-numeric:tabular-nums}
+.gate-cont .gc-s{font-family:var(--body);font-size:13.5px;letter-spacing:.04em;opacity:.78;font-variant-numeric:tabular-nums}
 .gate-sep{width:100%;border:0;border-top:1px solid var(--line);margin:2px 0}
-.gate-new{padding:12px;font-size:15px;letter-spacing:.14em}
-.gate-menu.solo .gate-new{padding:14px;font-size:17px;font-weight:700;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gate-new{padding:12px;font-size:16.5px;letter-spacing:.14em;flex-direction:column;gap:3px}
+.gate-new .gc-h{letter-spacing:.2em}
+.gate-new .gc-s{font-family:var(--body);font-size:13.5px;letter-spacing:.04em;opacity:.78}
+.gate-menu.solo .gate-new{padding:14px;font-size:18px;font-weight:700;background:var(--ink);color:var(--paper);border-color:var(--ink)}
 /* the first visit: the same garden, then two doors — はじめての方へ (the lesson) or すぐに遊ぶ (a garden) */
 .gate-menu .gf-b{flex-direction:column;gap:3px;padding:13px 12px 12px}
-.gate-menu .gf-b .gc-h{font-size:17px;font-weight:700;letter-spacing:.2em}
-.gate-menu .gf-b .gc-s{font-family:var(--body);font-size:12px;letter-spacing:.04em;opacity:.78}
+.gate-menu .gf-b .gc-h{font-size:18px;font-weight:700;letter-spacing:.2em}
+.gate-menu .gf-b .gc-s{font-family:var(--body);font-size:13.5px;letter-spacing:.04em;opacity:.78}
 .gate-menu .gf-b.primary{box-shadow:0 6px 18px -8px rgba(40,30,10,.45)}
 
-.gate-link{border:0;background:none;padding:4px 2px;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gate-link{border:0;background:none;padding:4px 2px;font:inherit;font-size:14.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gate-link:hover{color:var(--ink)}
 
 .gate.leave{opacity:0;transition:opacity .4s ease;pointer-events:none}
@@ -1312,7 +1314,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 /* 庭の様式: each choice a button of its own, the chosen one in vermilion; a choice not open yet carries a lock */
 .pick .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;width:100%;border:1px solid var(--curb);border-radius:2px;background:var(--panel);overflow:hidden;margin-top:10px}
 .pick .seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 4px;margin:0;border:0;border-left:1px solid var(--line);
-  border-bottom:0;font-size:14px;color:var(--ink);font-weight:500;transition:background .15s,color .15s}
+  border-bottom:0;font-size:15.5px;color:var(--ink);font-weight:500;transition:background .15s,color .15s}
 .pick .seg button:first-child{border-left:0}
 .pick .seg button:hover{background:rgba(60,50,30,.05)}
 .pick .seg button[aria-pressed="true"]{background:var(--shu);color:#fff;font-weight:700;border-left-color:var(--shu)}
@@ -1321,14 +1323,14 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .pick .seg button.locked::before{content:"";width:11px;height:11px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Crect x='2' y='5' width='8' height='6' rx='1.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Crect x='2' y='5' width='8' height='6' rx='1.2'/%3E%3C/svg%3E") center/contain no-repeat}
 .pick .seg button.locked:hover{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(60,50,30,.035) 6px 7px)}
 .pick .segnote{margin:8px 0 0!important;padding-left:2px}
-.pick .sublabel{margin-top:26px;font-size:13px;letter-spacing:.08em}
+.pick .sublabel{margin-top:26px;font-size:14.5px;letter-spacing:.08em}
 .pick .sublabel:first-child{margin-top:4px}
 .pick #pickNo{min-height:44px;box-sizing:border-box;margin-top:10px;padding:9px 8px;border:1px solid var(--curb);border-radius:2px;background:var(--panel)}
 .pick #pickNo:focus{border-color:var(--ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 12%,transparent)}
 .pick #pickNo.bad{border-color:var(--err)}
 .pick #pickGo{min-height:48px;margin-top:28px}
 /* small print: never below 11px; lines a touch roomier on phones */
-.small{font-size:13px}
+.small{font-size:14.5px}
 @media (max-width:480px){.small{line-height:1.75}}
 
 
@@ -1347,11 +1349,11 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 /* the first 石20 garden: two stones in every row and column */
 .tenfig{display:flex;justify-content:center;margin:2px 0}
 .mini.tenmini{grid-template-columns:repeat(10,13px);border-width:2px}
-.tenrule{margin:2px 0 0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.6;text-align:center;color:var(--ink)}
+.tenrule{margin:2px 0 0;font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.6;text-align:center;color:var(--ink)}
 .tenrule b{color:var(--shu);font-size:1.15em}
 .card .tensub{margin:0;text-align:center;line-height:1.7}
-.tennote{margin-top:2px;font-size:12px!important;color:var(--muted);opacity:.85}
-@media (max-width:820px){.tenrule{font-size:14px}.mini.tenmini{grid-template-columns:repeat(10,12px)}}
+.tennote{margin-top:2px;font-size:13.5px!important;color:var(--muted);opacity:.85}
+@media (max-width:820px){.tenrule{font-size:15.5px}.mini.tenmini{grid-template-columns:repeat(10,12px)}}
 .torofig .mini.toro{grid-template-columns:repeat(4,30px)}
 
 /* the first screen: a 石6つ garden solved one move at a time */
@@ -1367,7 +1369,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 #gateBoard .gb-tap.go{animation:gbTap .6s ease-out}
 @keyframes gbTap{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.25)}}
 #gateBoard .gb-tap{transform-box:fill-box;transform-origin:center}
-#gateBoard .gb-moss text{font-family:var(--display);font-weight:700;font-size:13px;fill:var(--moss-ink);text-anchor:middle;dominant-baseline:central}
+#gateBoard .gb-moss text{font-family:var(--display);font-weight:700;font-size:14.5px;fill:var(--moss-ink);text-anchor:middle;dominant-baseline:central}
 #gateBoard.done .gb-frame{stroke:var(--hl);transition:stroke .6s}
 .gate-art.gate-garden{width:min(260px,72vw);overflow:visible}
 @media (max-height:640px){.gate-art.gate-garden{width:min(210px,60vw)}}
@@ -1379,7 +1381,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 @media (hover:hover){#brandHome:hover .seal{filter:brightness(1.08)}}
 
 /* site only (added by build_seo.py): links from the game to the reading pages */
-.gate-reads{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;animation:gateMenu .8s ease-out 1.8s both}
+.gate-reads{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font-size:14px;letter-spacing:.02em;white-space:nowrap;animation:gateMenu .8s ease-out 1.8s both}
 .gate-reads a{color:var(--muted);text-underline-offset:3px;white-space:nowrap}
 .gate-reads a:hover{color:var(--ink)}
 .gate-reads a+a::before{content:"\FF5C";display:inline-block;margin:0 4px;color:var(--line);text-decoration:none}
@@ -1387,8 +1389,8 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .readlinks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .readlinks a{display:block;border:1px solid var(--line);border-radius:3px;padding:10px 14px;text-decoration:none;color:var(--ink);background:var(--panel)}
 .readlinks a:hover{border-color:var(--ink)}
-.readlinks b{font-family:var(--display);font-size:14.5px;letter-spacing:.08em}
-.readlinks span{display:block;font-size:12px;line-height:1.7;color:var(--muted);margin-top:2px}
+.readlinks b{font-family:var(--display);font-size:16px;letter-spacing:.08em}
+.readlinks span{display:block;font-size:13.5px;line-height:1.7;color:var(--muted);margin-top:2px}
 @media (min-width:600px){.readlinks.two{grid-template-columns:1fr 1fr}}
 .readlinks.exfirst{margin:0 0 14px}
 .readlinks.faqfirst{margin:16px 0 0}
@@ -1397,20 +1399,20 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-guide a{display:block;padding:9px 14px 10px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink);text-decoration:none;text-align:left}
 .gate-guide a:hover{border-color:var(--ink)}
 .gate-guide a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.gate-guide b{font-family:var(--display);font-size:14.5px;letter-spacing:.1em}
-.gate-guide span{display:block;font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:1px;letter-spacing:.02em}
+.gate-guide b{font-family:var(--display);font-size:16px;letter-spacing:.1em}
+.gate-guide span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:1px;letter-spacing:.02em}
 .gate-guide+.gate-reads{margin-top:-10px}
 /* the first screen also shows 遊び方 (「石庭ぱずる」とは・決まりごと・所作・迷ったときは), copied from the side panel by build_terms.py */
 .gate-learn{width:100%;text-align:left;display:flex;flex-direction:column;gap:26px;padding-top:24px;border-top:1px solid var(--line);animation:gateMenu .8s ease-out 1.8s both}
 .gate-learn section+section{border-top:1px solid var(--line);padding-top:24px}
-.gate-learn h2{font-family:var(--display);font-weight:700;font-size:17px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.gate-learn h2{font-family:var(--display);font-weight:700;font-size:18px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
 .gate-learn h2::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
 .gate-learn ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
 .gate-learn p{margin:0}
 .gate-learn .intro-rules{margin:0 0 8px;padding-left:0}
 .gate-learn .basics{margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){.gate-learn{animation:none}}
-.gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
+.gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
 .gate-foot a{color:inherit;text-underline-offset:3px}
 .gate-foot a+a::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line);text-decoration:none}
 .gate-foot div{margin-top:2px}
