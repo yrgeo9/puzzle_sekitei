@@ -272,10 +272,13 @@ aside p{margin:0}
 .vlabel{margin:0;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:.04em;white-space:nowrap}
 .startgo{padding:12px 36px;font-size:17px;letter-spacing:.3em;margin-top:4px}
 /* solved card: compact so it fits even the smallest garden on a phone */
-.card.win{padding:16px 16px 14px;gap:9px;width:min(316px,calc(100vw - 32px));max-width:316px;box-sizing:border-box}
+.card.win{padding:16px 16px 14px;gap:9px;width:min(400px,calc(100vw - 16px));max-width:400px;box-sizing:border-box}   /* wide enough that a long style name stays on one line where it can */
 .card.win h3{font-size:24px;letter-spacing:.2em;padding-left:.2em}
 .card.win h3::after{content:none}
 .card.win .winmeta{line-height:1.7}
+.card.win .wintotal{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:24px;line-height:1.15;letter-spacing:.04em;color:var(--ink)}
+.card.win .winsplit{font-size:13px;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-6px}
+.card.win .winsplit .pen{margin-left:1px;color:color-mix(in srgb,var(--shu) 75%,var(--muted))}
 .card.win .small{font-size:13.5px;line-height:1.5}
 .card .guidetext{text-align:left;line-height:1.7;margin:2px 0 4px}
 .card.start .startgo.guidego{align-self:stretch;justify-content:center;padding:10px 12px;font-size:15.5px;letter-spacing:.08em}.card .guideskip{margin-top:-2px}
@@ -1008,6 +1011,8 @@ header.top.menuopen{z-index:55}
 .clock:has(#time[hidden]){display:none}
 .clock .time{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:18px;line-height:1;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
 .clock .time.long{font-size:15.5px;letter-spacing:0}
+.clock .time .pen{font-size:.78em;letter-spacing:0;margin-left:2px;color:var(--shu)}   /* 洞察's added seconds */
+@media (max-width:360px){.clock .time:has(.pen){display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px}.clock .time .pen{margin-left:0;font-size:.72em}}   /* a narrow phone: under the time, so the garden's name keeps its room */
 .goal{margin-top:-8px}   /* the seed number now sits under the garden's right edge, so the stones come up a little; */ /* the stones left sit a little below the garden, centred under the garden (the right padding is the row-number column) */
 /* the row above lines up with the garden's edges, like the row below */
 @media (min-width:821px){.stage>.status{max-width:var(--bw);padding-right:42px;box-sizing:border-box}}
@@ -1352,7 +1357,8 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .cell.focus.moss:not(.clue){background:rgba(111,154,74,.28)}
 .cell.clue.focus.moss .mo{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--hl)}
 /* 整いました: the two ways on */
-#sameBtn,#nextBtn{white-space:normal;line-height:1.35;padding:8px 6px}   /* a long style name (with 灯籠あり) may take two lines */
+#sameBtn,#nextBtn{white-space:normal;line-height:1.35;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}   /* what it does, and under it (smaller, fainter) the style or 「ルールを選びなおす」; a long style name may take two lines */
+#sameBtn .wb-s,#nextBtn .wb-s{font-size:.84em;opacity:.72;letter-spacing:.02em;font-weight:inherit}
 
 
 /* the first 石20 garden: two stones in every row and column */
