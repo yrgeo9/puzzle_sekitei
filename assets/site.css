@@ -217,13 +217,18 @@ aside :is(section,.adslot) + section{border-top:1px solid var(--line);padding-to
 aside h2{font-family:var(--display);font-weight:700;font-size:18px;margin:0 0 8px;letter-spacing:.14em;display:flex;align-items:center;gap:8px}
 aside h2::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
 /* 解き方のコツ: table of contents */
-.tipnav{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid var(--line)}
-.tipnav li{border-bottom:1px solid var(--line)}
-.tipnav button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:baseline;gap:12px;padding:11px 4px;cursor:pointer;color:var(--ink);font-size:15.5px;letter-spacing:.06em}
+.tipnav{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+/* each page of コツ is a button: a small picture of its garden (stones per row, 灯籠, 難しい), its name and what it teaches */
+.tipnav button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;cursor:pointer;color:var(--ink);font-size:15.5px;letter-spacing:.06em;
+  background:var(--panel);border:1px solid var(--line);border-radius:3px;box-shadow:0 1px 0 var(--line);transition:border-color .15s,background .15s}
+.tipnav button:hover{border-color:var(--ink)}.tipnav button:active{background:var(--sand)}
 .tipnav button:hover .tt,.tipnav button:focus-visible .tt{color:var(--shu)}
+.tipnav .ti{flex:none;width:52px;height:52px}.tipnav .ti svg{display:block;width:100%;height:100%}
+.tipnav .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tipnav .ts{font-size:13px;line-height:1.5;letter-spacing:.02em;color:var(--muted)}
 .tipnav button:focus-visible{outline:2px solid var(--shu);outline-offset:-2px}
 .tipnav .tn{font-family:var(--display);color:var(--shu);width:1.4em;text-align:center}
-.tipnav .tt{flex:1;font-family:var(--display);font-weight:700}
+.tipnav .tt{font-family:var(--display);font-weight:700;line-height:1.35}
 .tipnav .tc{font-size:13.5px;color:var(--muted)}
 .tipnav .tc::after{content:"›";margin-left:8px;font-size:16.5px}
 /* 解き方のコツ: the table of contents and each part are pages of their own; the one not shown carries [hidden] */
@@ -278,6 +283,12 @@ aside p{margin:0}
 .card.win .winmeta{line-height:1.7}
 .card.win .wintotal{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:24px;line-height:1.15;letter-spacing:.04em;color:var(--ink)}
 .card.win .winsplit{font-size:13px;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-6px}
+/* a garden that took long: once, a word about 解き方のコツ (no ad here: it is part of the card) */
+.card.win .coach{margin:2px 0 0;padding:10px 12px;border:1px solid color-mix(in srgb,#7a5b3f 45%,var(--line));border-radius:3px;background:color-mix(in srgb,var(--sand) 70%,var(--panel));text-align:left}
+.card.win .coach b{display:block;font-family:var(--display);font-size:15px;line-height:1.5;color:var(--ink)}
+.card.win .coach span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:2px}
+.card.win .coach .btn{width:100%;justify-content:center;margin-top:8px;padding:8px 6px;font-size:14.5px;background:#7a5b3f;border-color:#7a5b3f;color:#fbf7ef;font-weight:700}
+.card.win .coach .btn:hover{background:#684c33;border-color:#684c33}
 .card.win .winsplit .pen{margin-left:1px;color:color-mix(in srgb,var(--shu) 75%,var(--muted))}
 .card.win .small{font-size:13.5px;line-height:1.5}
 .card .guidetext{text-align:left;line-height:1.7;margin:2px 0 4px}
@@ -335,7 +346,8 @@ html.noterms :is([data-jump="termsTop"],#termsTop,#footAbout,.footnav[aria-label
 body.picking .sitefoot{display:none}
 /* the garden page: the site map is one small block under the garden, so the whole page fits on one screen */
 html:not(.tabview):not(.doc) body{padding-bottom:10px}
-html:not(.tabview):not(.doc) .sitefoot{margin-top:0;padding:7px 0 0;font-size:12.5px;line-height:1.55;letter-spacing:.02em}
+/* the links to 規約等 stand well apart from the buttons under the garden (no mistaken taps): the gap is left out of the one-screen fit, so they sit just below it */
+html:not(.tabview):not(.doc) .sitefoot{margin-top:28px;padding:7px 0 0;font-size:12.5px;line-height:1.55;letter-spacing:.02em}
 html:not(.tabview):not(.doc) .sitefoot a+a::before{margin:0 6px}
 html:not(.tabview):not(.doc) .sitefoot .footnav{display:inline}
 html:not(.tabview):not(.doc) .sitefoot .footnav+.footnav{margin:0}
@@ -344,7 +356,6 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 @media (min-width:821px){
   html:not(.doc) body{padding-top:12px}   /* the garden and the 遊び方・規約等 pages: the header at the same height */
   html:not(.tabview):not(.doc) .wrap{gap:14px}
-  html:not(.tabview):not(.doc) .sitefoot{margin-top:2px}
 }
 /* a short PC window: the ad under the garden is the 320×50 one, so the garden keeps a fair size */
 @media (min-width:821px) and (max-height:800px){
@@ -671,6 +682,11 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .tipsep{margin:22px 0 0;border-top:1.5px dashed color-mix(in srgb,var(--ink) 26%,transparent)}   /* the tips above, the lesson button below */
 .tipsep+.tutgo{margin-top:18px}
 /* one tip: a card, its number and title first, then the garden sizes, then the figures */
+/* the first box of a page of コツ: what the page builds on (not numbered) */
+.patintro{display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px;border:1px solid color-mix(in srgb,var(--shu) 35%,var(--line));border-radius:6px;background:color-mix(in srgb,var(--shu) 4%,transparent)}
+.patintro>.pattitle{margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.55;letter-spacing:.04em;color:var(--ink)}
+.patintro p{margin:0}.patintro p b{color:var(--ink)}
+.patintro .patpair{gap:16px}
 .patrow{counter-increment:tip;display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .patrow > .pattitle{order:-2;display:flex;align-items:flex-start;gap:9px;margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.55;letter-spacing:.04em;color:var(--ink)}
 .patrow > .pattitle::before{content:counter(tip);flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--shu);color:#fff;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:0}
@@ -883,9 +899,12 @@ span.w-pc.w-pc{display:none}
   
 }
 /* 練習用の庭へ向かう: filled in the brown of an old wooden veranda */
-.tutgo{justify-content:center;width:100%;margin-top:10px;background:#7a5b3f;border-color:#7a5b3f;color:#fbf7ef;font-weight:700}
+.tutgo{justify-content:center;width:100%;margin-top:10px;padding-top:28.5px;padding-bottom:28.5px;line-height:22px;background:#7a5b3f;border-color:#7a5b3f;color:#fbf7ef;font-weight:700}
 .tutgo:hover{background:#684c33;border-color:#684c33}
 .tutgo:active{background:#5a412b}
+/* 例題で学ぶ解き方: a page of the site, under 基本を学ぶ (the same size, in outline) */
+.tutgo.tutsub{background:var(--panel);color:#6a4e35;border-color:#7a5b3f;text-decoration:none;box-sizing:border-box}
+.tutgo.tutsub:hover{background:var(--sand);border-color:#684c33}.tutgo.tutsub:active{background:var(--rake)}
 .introbtns{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .introbtns .intro-go{margin-top:0}
 .btn.nudge{animation:nudge .9s ease 2}
@@ -997,6 +1016,8 @@ header.top.menuopen{z-index:55}
   aside section[id]{scroll-margin-top:16px}
 }
 .segnote strong{font-weight:700;color:var(--ink)}
+.segnote:empty{display:none}
+.segnote.lockc{color:var(--err)}   /* no note under this choice */
 /* the garden's style: plain text, the dots between its parts a little paler */
 .gstyle{display:flex;align-items:center;justify-content:center;min-width:0;font-family:var(--display);font-weight:700;color:var(--ink);text-align:center;line-height:1.3}
 .gstyle .sep{margin:0 .3em;color:var(--muted);font-weight:400}
@@ -1327,15 +1348,18 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 /* ===== デザイン改善テスト ===== */
 /* 庭の様式: each choice a button of its own, the chosen one in vermilion; a choice not open yet carries a lock */
 .pick .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;width:100%;border:1px solid var(--curb);border-radius:2px;background:var(--panel);overflow:hidden;margin-top:10px}
-.pick .seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 4px;margin:0;border:0;border-left:1px solid var(--line);
+.pick .seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:8px 4px;margin:0;border:0;border-left:1px solid var(--line);
   border-bottom:0;font-size:15.5px;color:var(--ink);font-weight:500;transition:background .15s,color .15s}
 .pick .seg button:first-child{border-left:0}
 .pick .seg button:hover{background:rgba(60,50,30,.05)}
 .pick .seg button[aria-pressed="true"]{background:var(--shu);color:#fff;font-weight:700;border-left-color:var(--shu)}
 .pick .seg button[aria-pressed="true"]+button{border-left-color:var(--shu)}
-.pick .seg button.locked{opacity:1;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(60,50,30,.035) 6px 7px);cursor:not-allowed}
+.pick .seg button.locked{opacity:1;cursor:pointer}
 .pick .seg button.locked::before{content:"";width:11px;height:11px;flex-shrink:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Crect x='2' y='5' width='8' height='6' rx='1.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 5V3.6a2.5 2.5 0 0 1 5 0V5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Crect x='2' y='5' width='8' height='6' rx='1.2'/%3E%3C/svg%3E") center/contain no-repeat}
-.pick .seg button.locked:hover{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(60,50,30,.035) 6px 7px)}
+.pick .seg button.locked:hover{background:rgba(60,50,30,.05)}
+.pick .seg button.locked[aria-pressed="true"]{background:#9a958d;color:#fff;border-left-color:#9a958d}
+.pick .seg button.locked[aria-pressed="true"]+button{border-left-color:#9a958d}   /* a choice not open yet, chosen: grey, not vermilion */
+.pick #pickGo:disabled{opacity:.45;cursor:default}
 .pick .segnote{margin:8px 0 0!important;padding-left:2px}
 .pick .sublabel{margin-top:26px;font-size:14.5px;letter-spacing:.08em}
 .pick .sublabel:first-child{margin-top:4px}

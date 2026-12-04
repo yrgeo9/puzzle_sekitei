@@ -20,3 +20,5 @@
 /rules /intro/ 301
 /features/ /intro/ 301
 /features /intro/ 301
+/g/:code /?c=:code 302
+/g/:code/ /?c=:code 302
