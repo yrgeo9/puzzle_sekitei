@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-QwI5mOyw1+5QA20HCqE4WdhWtPBEfrJllC9Ko5yYpv8=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-W4UEyhmSNzM3bxKBl3zJmp21nwuscuwSOgy/GRRxj8A=' 'sha256-HkryW5/YUt2oVIYvOLHspnnozIYHAv18bqoX8d1N+rA=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -486,10 +486,11 @@ aside .intro-rules{margin:0 0 8px}
 .mini i.m{display:grid;place-items:center;color:var(--moss-ink);font-family:var(--display);font-weight:700;font-size:13px;isolation:isolate}
 .mini i.m::before{content:"";position:absolute;inset:6%;border-radius:46% 52% 44% 50% / 50% 44% 54% 46%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--moss) 70%,#c8d39a),var(--moss) 55%,var(--moss-dk));z-index:-1}
 /* 今日の庭 (test): a page of its own, like 記録 */
-.topbtns .btn.chalbtn{position:relative;display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);border-radius:2px;padding:6px 12px 6px 10px;margin-left:8px;box-shadow:none;font-weight:700;letter-spacing:.08em}
+.topbtns .btn.chalbtn{position:relative;display:inline-flex;align-items:center;gap:6px;background:var(--shu);color:var(--paper);border:1px solid var(--shu);border-radius:2px;padding:6px 12px 6px 10px;margin-left:8px;box-shadow:none;font-weight:700;letter-spacing:.08em}
 .topbtns .btn.chalbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
-.topbtns .btn.chalbtn:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu)}
-.topbtns .btn.chalbtn[aria-current="page"]{background:var(--shu);color:var(--paper);border-color:var(--shu)}
+.topbtns .btn.chalbtn:hover{background:color-mix(in srgb,var(--shu) 86%,#000);color:var(--paper)}
+.topbtns .btn.chalbtn.here,.topbtns .btn.chalbtn.here[aria-current="page"],.topbtns .btn.chalbtn.here:hover{background:var(--paper);color:var(--shu);border-color:var(--shu)}
+.topbtns .btn.chalbtn.here:hover{background:color-mix(in srgb,var(--shu) 7%,var(--paper))}
 .topbtns .btn.chalbtn.new::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--shu);border:2px solid var(--paper)}
 .topbtns .btn.chalbtn[aria-current="page"].new::after{display:none}
 @media (max-width:820px){.topbtns .btn.chalbtn{padding:6px 8px;margin-left:3px;letter-spacing:0}}
@@ -593,8 +594,8 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalhead{margin:0 0 6px;text-align:center;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.16em;color:var(--shu)}
 .chalwin{margin:2px 0 0;font-size:13.5px;text-align:center;color:var(--muted)}
 .winbadges{display:flex;flex-direction:column;gap:5px;align-items:center;margin:4px 0 2px}
-.gate-chal{padding:12px;font-size:16.5px;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in srgb,var(--shu) 6%,var(--paper));color:var(--shu);border:1px solid color-mix(in srgb,var(--shu) 55%,transparent);box-shadow:none}   /* like the header's 今日の庭 */
-.gate-chal:hover{background:color-mix(in srgb,var(--shu) 12%,var(--paper));color:var(--shu);border-color:color-mix(in srgb,var(--shu) 55%,transparent)}
+.gate-chal{padding:12px;font-size:16.5px;letter-spacing:.14em;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--shu);color:var(--paper);border:1px solid var(--shu);box-shadow:none}   /* like the header's 今日の庭: red ground, white letters */
+.gate-chal:hover{background:color-mix(in srgb,var(--shu) 86%,#000);color:var(--paper);border-color:color-mix(in srgb,var(--shu) 86%,#000)}
 .gate-chal svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex-shrink:0}
 .chaltabs button.locked{background:transparent;color:var(--muted);border-style:dashed}
 .chaltabs button.gave b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}   /* given up today */
@@ -631,6 +632,8 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 header.top.compact{position:relative;z-index:40;flex-wrap:nowrap;justify-content:space-between}
 html:not(.lock) header.top.compact{position:sticky;top:8px;background:var(--paper);box-shadow:0 -8px 0 var(--paper)}
 header.top.compact .brand{flex:1 1 auto;min-width:0}
+header.top.tight .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header.top.tight .seal{width:30px;height:30px;font-size:17px}
 header.top.compact .topbtns{flex-shrink:0}
 header.top.compact .menubtn{display:grid;align-content:center;gap:4px;width:36px;padding:0 9px;margin-left:4px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 header.top.compact .menubtn i{display:block;height:1.6px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
@@ -1022,7 +1025,7 @@ header.top.menuopen{z-index:55}
   .hintmsg{max-width:max(calc(var(--bw) - 42px),360px)}   /* never narrower than its 戻る・次へ row */
   aside section[id]{scroll-margin-top:16px}
 }
-.segnote u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;color:var(--ink)}
+.segnote strong{font-weight:700;color:var(--ink)}
 /* the garden's style: plain text, the dots between its parts a little paler */
 .gstyle{display:flex;align-items:center;justify-content:center;min-width:0;font-family:var(--display);font-weight:700;color:var(--ink);text-align:center;line-height:1.3}
 .gstyle .sep{margin:0 .3em;color:var(--muted);font-weight:400}
@@ -1110,6 +1113,12 @@ body.picking main,body.picking aside,body.picking .scrim{display:none!important}
 .topbtns .btn:hover{color:var(--shu)}
 .topbtns .btn.em{background:var(--ink);color:var(--paper);border-radius:2px;padding:7px 14px;margin-left:6px;box-shadow:none}
 .topbtns .btn.em:hover{color:var(--paper);opacity:.88}
+/* いつもの庭 and 庭へ戻る are the same width: both labels share one cell, the other one hidden */
+.topbtns #gardenBtn{display:inline-grid;place-items:center}
+.topbtns #gardenBtn .gl{grid-area:1/1}
+.topbtns #gardenBtn .gl-alt{visibility:hidden}
+.topbtns .btn.em.back,.topbtns .btn.em.back:hover{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);opacity:1}
+.topbtns .btn.em.back:hover{background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
 
 /* the sections' own spacing (each menu item opens them as a page of its own, at every width) */
 aside section[id]{scroll-margin-top:16px}
@@ -1505,15 +1514,15 @@ button{touch-action:manipulation}
       <span class="seal" aria-hidden="true">石</span>
       <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
-    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn">いつもの庭</button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
+    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn"><span class="gl">いつもの庭</span><span class="gl gl-alt" aria-hidden="true">庭へ戻る</span></button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
 <dialog class="intro pick" id="pick" aria-labelledby="pickTitle">
   <button type="button" class="close intro-x" id="pickX" aria-label="閉じる">×</button>
   <div class="intro-body">
     <h2 id="pickTitle">庭の様式</h2>
     <div>
-      <p class="sublabel">広さ・石の数</p>
-      <div class="seg sizeSeg" role="group" aria-label="広さ・石の数">
+      <p class="sublabel">石の数</p>
+      <div class="seg sizeSeg" role="group" aria-label="石の数">
         <button data-size="6" aria-pressed="false"><span class="szl">石6つ<small>6×6マス</small></span></button>
         <button data-size="8" aria-pressed="true"><span class="szl">石8つ<small>8×8マス</small></span></button>
         <button data-size="10" aria-pressed="false"><span class="szl">石20<small>10×10マス</small></span></button>
@@ -1743,7 +1752,7 @@ button{touch-action:manipulation}
     </section>
     <section data-tab="chal" id="chalTop">
       <div class="chalhero">
-        <div><p class="chaleyebrow" id="chalDate"></p><h2>今日の庭</h2><p class="challead">6つの段に、毎日新しい庭。各段1日1回だけ挑戦できます。</p></div>
+        <div><p class="chaleyebrow" id="chalDate"></p><h2>今日の庭</h2><p class="challead">毎日新しい庭で力試し。各段1日1回だけ挑戦できます。<br>※午前3時に庭が入れ替わります。</p></div>
         <div class="chalname" id="chalName"></div>
       </div>
       <div class="chalnameedit" id="chalNameEdit" hidden></div>
@@ -2637,7 +2646,7 @@ const OPEN=(()=>{const q=store.get('sekitei:open'),o={toro:!!(q&&q.toro),hard:!!
   try{const rec=store.get('sekitei:rec');if(rec&&typeof rec==='object')for(const id in rec){const m=/^(\d+):([01])(:t)?$/.exec(id);if(m&&rec[id]&&rec[id].n>0)seen(+m[1],+m[2],!!m[3]);}}catch(e){}
   openBy(o);store.set('sekitei:open',o);return o;})();
 const LOCK_SIZE={8:'「石8つ」は、石6つの庭を1つ整えると選べるようになります。',10:'「石20」は、石8つの庭を1つ整えると選べるようになります。'};
-// the size note under 広さ・石の数: the next size still locked, if any
+// the size note under 石の数: the next size still locked, if any
 const sizeLock=()=>!OPEN.eight?LOCK_SIZE[8]:!OPEN.ten?LOCK_SIZE[10]:'';
 const sizeOpen=n=>n===6||(n===8?OPEN.eight:OPEN.ten);
 const LOCK_NOTE={toro:'「灯籠あり」は、石8つの庭を1つ整えると選べるようになります。',diff:'「難しい」は、石20の庭と灯籠ありの庭をそれぞれ1つ整えると選べるようになります。'};
@@ -2714,8 +2723,11 @@ function start(N,d,seed,fresh){
   $('time').style.visibility='hidden';
   showVeil('<div class="spinner"></div><div class="small">砂を整えています…<br>推理だけで解けるか確かめています</div>',true);
   let saved=store.get(keyOf(N,seed,d));const ever=isPlayed(keyOf(N,seed,d),saved);if(fresh&&saved&&saved.done===true)saved=null;
+  if(!chal&&chalStale(saved)&&!(S&&S.chal&&S.N===N&&S.seed===seed&&S.diff===d)){   // yesterday's 今日の庭, left half done and the page closed since: over
+    try{localStorage.removeItem(keyOf(N,seed,d));}catch(e){}chalGone={dan:chalDanOf(N,d,toro)};track('chal_expire',{dan:chalGone.dan});saved=null;}
   makePuzzle(N,K,seed,d===1,p=>{
     if(tut)return;   // a 練習用の庭 was opened while this garden was being made
+    const keep=S&&S.chal&&S.N===N&&S.seed===seed&&S.diff===d&&!chal?{chal:S.chal,cd:S.cd}:null;   // the same 今日の庭 garden opened again on this page (after 3:00 too)
     S={N,K,seed,diff:d,clue:p.clue,stone:p.stone,cells:new Array(N*N).fill(0),hist:[],time:0,hints:0,done:false,toro};
     if(saved&&Array.isArray(saved.cells)&&saved.cells.length===N*N){
       S.cells=saved.cells.map((v,i)=>S.clue[i]>=0?0:int(v,0,2,0));
@@ -2723,7 +2735,9 @@ function start(N,d,seed,fresh){
       S.mistakes=int(saved.m,0,1e6,0);S.undos=int(saved.u,0,1e6,0);S.resets=int(saved.rs,0,1e6,0);
       if(typeof saved.t0==='number'&&saved.t0>0&&saved.t0<=Date.now())S.t0=saved.t0;}
     S.ever=ever;S.replay=ever&&!S.done;
-    S.chal=chal||chalOf(N,d,!!toro,seed);if(S.chal)S.replay=false;   // 今日の庭: counted for its 段, never a replay   // solved or given up before: this time it is played again, and it does not count in 記録
+    S.chal=chal||chalOf(N,d,!!toro,seed);if(S.chal)S.replay=false;S.cd=S.chal?chalDay():'';
+    if(keep&&!S.chal&&!S.done){S.chal=keep.chal;S.cd=keep.cd;S.replay=false;}
+    chalHere();   // 今日の庭: counted for its 段, never a replay   // solved or given up before: this time it is played again, and it does not count in 記録
     store.set('sekitei2:last',{N,d,seed,t:toro?1:0});setMsg('');
     build();
     if(S.done){S.started=true;$('time').style.visibility='';showWin(true);}else showStart();
@@ -2845,6 +2859,7 @@ const RAKE_CORE=.44,RAKE_RINGS=3;
 // A plain canvas instead of SVG masks and filters, so every browser (iPhone Safari too) shows each raked cell whole.
 let RC=null;
 function rakeCanvas(N,seed){const cv=document.createElement('canvas');cv.className='rakecv';cv.setAttribute('aria-hidden','true');
+  cv.addEventListener('contextrestored',()=>rakeRefresh());   // a canvas the browser took back and gave again starts blank
   RC={N,seed,cv,ctx:cv.getContext('2d'),tex:null,w:0,h:0,dpr:1,a:new Float32Array(N*N),want:new Float32Array(N*N),raf:0,pend:0,last:0,started:false,solved:false};return cv;}
 // the lines of the whole garden, drawn once for the canvas size: 9 to a cell, a little uneven, broken by grain
 function rakeTexture(){
@@ -2876,6 +2891,11 @@ function rakeDraw(){if(!RC||!RC.w||!RC.tex)return;const {N,ctx,w,h}=RC,cw=w/N,ch
     ctx.fill();
     (RK.capsList||[]).forEach(([ax,ay,bx,by])=>{if(ax===bx)ctx.fillRect((ax-Z)*cw,ay*ch,2*Z*cw,(by-ay)*ch);else ctx.fillRect(ax*cw,(ay-Z)*ch,(bx-ax)*cw,2*Z*ch);});
     ctx.globalCompositeOperation='source-over';}}
+// Android Chrome may empty a canvas (and the texture drawn on another one) while the app is in the background, and the
+// sand stayed blank until the next move: the texture is made again and every raked cell drawn again when the page shows
+function rakeRefresh(){if(!RC||!RC.w||!RC.h)return;RC.tex=rakeTexture();rakeDraw();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rakeRefresh();});
+addEventListener('pageshow',e=>{if(e.persisted)rakeRefresh();});
 function rakeDrawSoon(){if(RC&&!RC.raf&&!RC.pend)RC.pend=requestAnimationFrame(()=>{RC.pend=0;rakeDraw();});}
 // which cells are raked; they fade in (the whole garden slowly when it is solved) and out
 function rakeMarks(cells,solved){if(!RC||cells.length!==RC.N*RC.N)return;
@@ -3049,7 +3069,7 @@ function render(){
   return allOk;
 }
 
-function save(){if(S.tut)return;chalSync();store.set(keyOf(S.N,S.seed,S.diff,!!S.toro),{cells:S.cells,time:S.time,hints:S.hints,done:S.done,ever:!!(S.ever||S.done),m:S.mistakes|0,u:S.undos|0,rs:S.resets|0,...(S.t0?{t0:S.t0}:{})});}
+function save(){if(S.tut)return;chalSync();store.set(keyOf(S.N,S.seed,S.diff,!!S.toro),{cells:S.cells,time:S.time,hints:S.hints,done:S.done,ever:!!(S.ever||S.done),m:S.mistakes|0,u:S.undos|0,rs:S.resets|0,...(S.t0?{t0:S.t0}:{}),...(S.chal&&S.cd?{cd:S.cd}:{})});}
 // a garden that has been solved at least once (ever stays set while it is played again)
 function solvedSave(v){return !!v&&typeof v==='object'&&(v.done===true||v.ever===true);}
 // the gardens played lately (solved, or seen and given up), newest last. Only these stay out of 記録 when played again:
@@ -3212,7 +3232,7 @@ function phrase(el,t,flat){
     // flat: phrases only, packed line after line (a long message would waste room keeping sentences whole)
     const sp=flat?wrap:document.createElement('span');
     for(const c of sen.match(/[^、：]+[、：]?/g)){const cs=document.createElement('span');if(mark){cs.appendChild(mark);mark=null;}
-      c.split(/__(.+?)__/).forEach((x,i)=>{if(!x)return;if(i%2){const u=document.createElement('u');u.textContent=x;cs.appendChild(u);}else cs.appendChild(document.createTextNode(x));});   // __…__ → underline
+      c.split(/__(.+?)__/).forEach((x,i)=>{if(!x)return;if(i%2){const u=document.createElement('strong');u.textContent=x;cs.appendChild(u);}else cs.appendChild(document.createTextNode(x));});   // __…__ → bold
       sp.appendChild(cs);}
     if(!flat)wrap.appendChild(sp);}});
   el.replaceChildren(wrap);}
@@ -3408,10 +3428,13 @@ function shareOrCopy(all,done){
 $('appShare').onclick=()=>track('share',{content_type:'game',method:typeof navigator.share==='function'?'share_sheet':'copy'})||shareOrCopy('石庭ぱずる ― 石庭に石を据える、安らぎの和風ロジックパズル\n'+SITE_URL,()=>toast('リンクをコピーしました'));
 // on a phone the garden and its buttons fill the first screen; the sections follow below, as on a PC
 // the title, shrunk until it fits beside the buttons (phone widths only)
-function fitTitle(){const h=document.querySelector('.brand h1'),b=document.querySelector('.brand');if(!h||!b)return;
-  h.style.fontSize='';h.style.letterSpacing='';if(!matchMedia('(max-width:820px)').matches)return;
+// the title at the top left: a little smaller if need be; when even that does not fit, only the 石 seal shows (the name stays for screen readers)
+function fitTitle(){const h=document.querySelector('.brand h1'),b=document.querySelector('.brand'),hd=document.querySelector('header.top');if(!h||!b)return;
+  h.style.fontSize='';h.style.letterSpacing='';if(hd)hd.classList.remove('tight');if(!matchMedia('(max-width:820px)').matches)return;
+  const over=()=>h.getBoundingClientRect().right>b.getBoundingClientRect().right+.5;
   let fs=parseFloat(getComputedStyle(h).fontSize),n=0;
-  while(h.getBoundingClientRect().right>b.getBoundingClientRect().right+.5&&fs>12&&n++<40){fs-=1;h.style.fontSize=fs+'px';if(fs<20)h.style.letterSpacing='.06em';}}
+  while(over()&&fs>20&&n++<40){fs-=1;h.style.fontSize=fs+'px';}
+  if(over()&&hd){h.style.fontSize='';hd.classList.add('tight');}}
 const fitMain=()=>{fitHeader();fitTitle();fitCard();const h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',(h.offsetHeight+24)+'px');requestAnimationFrame(()=>fitGarden());};
 // the garden page fits on one screen, site map included.
 // Phone: the garden's area (main) is the screen less the header and what follows it (--fh); the garden scales inside it.
@@ -3457,10 +3480,10 @@ document.querySelectorAll('.diffSeg').forEach(s=>s.onclick=e=>{const b=e.target.
 document.querySelectorAll('.toroSeg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(b)choose('toro',b.dataset.toro==='1');});
 // the notes under each choice; the popup keeps room for the longest of each, so nothing moves when you choose
 const NOTES={
-  // __…__ is underlined (the number of stones per row and column, the part that differs)
-  size:{6:'6×6マスの小さめの庭です。6個の石を、各行・各列に__1つずつ__置いてください。',
-    8:'8×8マスの庭です。8個の石を、各行・各列に__1つずつ__置いてください。',
-    10:'10×10マスの広い、中級者向けの庭です。20個の石を、各行・各列に__2つずつ__置いてください。'},
+  // __…__ is bold (the garden with 2 stones per row and column, the one that differs)
+  size:{6:'小さめの庭です。各行・各列に石を1つずつ置いてください。',
+    8:'ふつうの庭です。各行・各列に石を1つずつ置いてください。',
+    10:'広めの庭です。各行・各列に石を__2つずつ__置いてください。'},
   diff:['普通の盤面です。1つの行・列・手がかりを見るだけで、次の一手が決まります。',
     '手がかりを外せるだけ外した上級者向けの盤面です。2つの行や手がかりを合わせて考える一手が必要になります。'],
   toro:['苔が置いてある、いつもの庭です。',
@@ -3494,8 +3517,13 @@ $('sheetClose').onclick=closeSheet;
 const PHONE=matchMedia('(max-width:820px)');
 var view='game',viewPushed=false;
 var backToPick=false;   // left 庭を変える for 遊び方・設定…: the garden button reads 庭を変える and opens it again
+// 今日の庭 at the top: framed (not filled) on its own page and while a 今日の庭 garden is open
+function chalHere(){const b=$('topChal');if(b)b.classList.toggle('here',view==='chal'||view==='game'&&!document.getElementById('pick').open&&!!(S&&S.chal));}
 function gLabel(){const t=document.getElementById('pick').open?'庭へ戻る':backToPick?'いつもの庭':view!=='game'?'庭へ戻る':'いつもの庭';
-  document.querySelectorAll('#gardenBtn,[data-open="garden"]').forEach(b=>b.textContent=t);
+  document.querySelectorAll('[data-open="garden"]').forEach(b=>b.textContent=t);
+  {const gb=$('gardenBtn'),[a,z]=gb.querySelectorAll('.gl');a.textContent=t;z.textContent=t==='庭へ戻る'?'いつもの庭':'庭へ戻る';}   // the other label, hidden, keeps the width the same
+  $('gardenBtn').classList.toggle('back',t==='庭へ戻る');   // 庭へ戻る: black frame (いつもの庭: filled)
+  chalHere();
   $('brandHome').title=document.getElementById('pick').open||view!=='game'?'庭へ戻る':'タイトルに戻る';   // what the name at the top left does
   fitHeader();fitTitle();}   // 庭へ戻る / 庭を変える differ in width: the title fits again
 // back to 庭を変える (from a tab page, after its history entry has gone)
@@ -4356,10 +4384,10 @@ function chalClockBad(){if(!(chalDb&&chalDb.once))return '';
   if(chalSkew===null)return chalLive==='err'||chalLive==='slow'?'net':'wait';
   if(Math.abs(chalSkew)>6e5)return 'clock';
   return chalDay()>new Date(Date.now()+chalSkew+9*36e5).toISOString().slice(0,10)?'clock':'';}
-function chalT0(dan){const q=chalLocal().r[dan];return q&&Number.isInteger(q.t0)&&q.t0>0?q.t0:0;}
+function chalT0(dan){if(chalLate())return 0;const q=chalLocal().r[dan];return q&&Number.isInteger(q.t0)&&q.t0>0?q.t0:0;}
 // はじめる in a 今日の庭 garden: the time counts from the first start of the 段 anywhere; the site also tells the server, which keeps its own count
 function chalBegin(){const t=chalT0(S.chal);if(!S.t0)S.t0=Math.round(Date.now()-(S.time||0)*1000);if(t&&t<S.t0)S.t0=t;S.t0=Math.round(S.t0);
-  chalMark(S.chal,{t0:S.t0});if(CHAL_SRV_START&&chalDb&&chalDb.start)chalDb.start(chalDay(),S.chal);}
+  chalMark(S.chal,{t0:S.t0});if(CHAL_SRV_START&&chalDb&&chalDb.start&&!chalLate())chalDb.start(chalDay(),S.chal);}
 // after 記録の引き継ぎ brought an earlier start from another device
 function chalAdopt(){if(!S||!S.chal||S.done||S.tut)return;const t=chalT0(S.chal);if(t&&S.t0&&t<S.t0){S.t0=t;chalSync();setTime();save();}}
 function startClock(){stopClock();lastTs=performance.now();chalSync();setTime();Sound.hold(false);
@@ -4368,6 +4396,18 @@ function startClock(){stopClock();lastTs=performance.now();chalSync();setTime();
     if(on){S.time+=(now-lastTs)/1000;setTime();
     if(Math.floor(S.time)%5===0)save();}lastTs=now;},500);}
 function stopClock(){if(tick)clearInterval(tick);tick=null;}
+// a 今日の庭 garden still being played after 3:00 (the page was not closed): it counts for the day it was begun on
+const chalLate=()=>!!(S&&S.chal&&S.cd&&S.cd!==chalDay());
+// the 段 of a garden's style (each 段 has its own)
+const chalDanOf=(N,d,t)=>{for(let i=1;i<=6;i++){const D=DAN[i];if(D.N===N&&D.d===d&&!!D.t===!!t)return i;}return 0;};
+// a 今日の庭 garden of an earlier day found when the page was opened again: told once, from つづきから on the first screen
+let chalGone=null;
+function chalGoneAsk(){const dan=chalGone&&chalGone.dan;chalGone=null;
+  $('gateCont').hidden=$('gateSep').hidden=true;$('gateMenu').classList.add('solo');
+  $('askTitle').textContent='今日の庭';phrase($('askText'),`日付が変わったため、今日の庭（${DAN_NAME[dan]||''}）は終わりました。`);
+  $('askNote').textContent='今日の庭は、午前3時に新しい庭に入れ替わります。';$('askYes').textContent='今日の庭へ';$('askNo').textContent='閉じる';
+  askDo=()=>{gateChoice('challenge');Sound.hold(false);const g=$('gate');g.classList.add('leave');setTimeout(()=>{g.hidden=true;g.classList.remove('leave');},420);openChal();};
+  try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}Sound.play('tap');}
 
 // ---- veil / win ----
 // solid = the garden is covered completely (loading / before start); otherwise the board shows through
@@ -4437,7 +4477,7 @@ function renderRecords(){
   $('records').innerHTML=table('','灯籠なし')+table(':t','灯籠あり')
     +`<p class="small recnote">上段：最短クリア時間。下段：解いた庭の数。<br>最近遊んだ庭（途中でやめた庭も含む）をもう一度解いても記録には残りません。<br>${loginSigned?'記録はアカウントにも保存されています。':'記録はこの端末にだけ保存されます。'}</p>`;
   // 今日の庭 (header button): only for someone who has solved a garden, like the one on the first screen
-  const tc=$('topChal');if(tc)tc.style.display=Object.values(rec).some(r=>r&&r.n>0)?'':'none';
+  const tc=$('topChal');if(tc){const show=Object.values(rec).some(r=>r&&r.n>0)?'':'none';if(tc.style.display!==show){tc.style.display=show;if(typeof fitTitle==='function')fitTitle();}}
 }
 
 // ---- 今日の庭 (test) ----
@@ -4449,19 +4489,29 @@ const DAN_NAME=['','一段','二段','三段','四段','五段','六段'];
 const WD='日月火水木金土';
 const DAN_SHORT=['','石6つ','石8つ','石8つ・灯籠','石20・灯籠','石8つ・難しい','石20・難しい'];
 let chalNext=0;   // the 段 the next start() opens
-const chalDate=(off=0)=>{const t=new Date();t.setHours(12,0,0,0);t.setDate(t.getDate()-off);return t;};
+// 今日の庭's day runs from 3:00 to 2:59 the next morning (by the device's clock): before 3:00 it is still the day before
+const CHAL_SHIFT=3*36e5;
+const chalDate=(off=0)=>{const t=new Date(Date.now()-CHAL_SHIFT);t.setHours(12,0,0,0);t.setDate(t.getDate()-off);return t;};
 const chalKey=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const chalDay=(off=0)=>chalKey(chalDate(off));
+// the 今日の庭 day a moment belongs to (ms since 1970)
+const chalDayAt=ms=>{const t=new Date(ms-CHAL_SHIFT);t.setHours(12,0,0,0);return chalKey(t);};
+// a saved 今日の庭 garden of an earlier day, not finished: it can no longer be played on (the day it belonged to is over).
+// cd is the day it was played for; older saves have only t0 (when it was begun)
+function chalStale(v){if(!v||typeof v!=='object'||v.done===true)return false;
+  if(typeof v.cd==='string'&&v.cd)return v.cd!==chalDay();
+  return typeof v.t0==='number'&&v.t0>0&&chalDayAt(v.t0)!==chalDay();}
 const chalDayLabel=(off=0)=>{const t=chalDate(off);return `${t.getMonth()+1}月${t.getDate()}日（${WD[t.getDay()]}）`;};
 const chalSeeds={};
 // each 段 its own number from today's; 一段 (石6つ) skips numbers whose garden has a moss「2」, as そぞろ歩き does
 function chalSeed(dan){const k=chalDay()+':'+dan;if(chalSeeds[k])return chalSeeds[k];
-  const D=DAN[dan],b=daySeed()-DAY_BASE;let s=DAY_BASE;
+  const D=DAN[dan],b=daySeed(dayIndex(chalDate()))-DAY_BASE;let s=DAY_BASE;
   for(let j=0;j<400;j++){s=DAY_BASE+(b+dan*1237+j*3301)%DAY_SPAN;if(D.N!==6||!generate(6,1,s,false,false).clue.includes(2))break;}
   return chalSeeds[k]=s;}
 // today's attempts: {day, r:{段:{st, done}}}
 function chalLocal(){const q=store.get('sekitei:chal');return q&&typeof q==='object'&&q.day===chalDay()&&q.r&&typeof q.r==='object'?q:{day:chalDay(),r:{}};}
-function chalMark(dan,o){const q=chalLocal();q.r[dan]={...(q.r[dan]||{}),...o};store.set('sekitei:chal',q);}
+function chalMark(dan,o){if(chalLate()&&S&&S.chal===dan)return;   // a garden of yesterday, finished after 3:00: today's 段 stays as it is
+  const q=chalLocal();q.r[dan]={...(q.r[dan]||{}),...o};store.set('sekitei:chal',q);}
 // the past: {日付:{段:{sec, h, rank, n}}}, the last 60 days
 function chalHist(){const q=store.get('sekitei:chalHist');return q&&typeof q==='object'?q:{};}
 function chalHistSet(day,dan,o){const q=chalHist();q[day]={...(q[day]||{})};q[day][dan]={...(q[day][dan]||{}),...o};
@@ -4612,8 +4662,8 @@ function chalBadges(dan){const out=[],day=chalDay(),v=chalRec(day,dan);
     if(r&&y&&y.rank&&y.n&&r.n>1&&r.pct<Math.round(y.rank/y.n*100))out.push(['昨日より上位に入りました','']);}
   const st=chalStreakText();if(st)out.push([st,'shu']);
   return out;}
-async function chalSend(dan,sec){await chalReady;if(!chalDb||!chalUid)return false;
-  const ref=chalDb.collection('chal').doc(chalUid),day=chalDay();
+async function chalSend(dan,sec,day0){await chalReady;if(!chalDb||!chalUid)return false;
+  const ref=chalDb.collection('chal').doc(chalUid),day=day0||chalDay();
   for(let k=0;k<2;k++){try{const g=await ref.get(),v=g.exists?g.data():null;
       const t=v&&v.day===day&&v.t&&typeof v.t==='object'?{...v.t}:{};
       if(typeof t[dan]==='number')return true;t[dan]=sec;
@@ -4635,10 +4685,13 @@ const CHAL_PENALTY=60;
 function chalPenalty(){if(!S||S.tut||S.done)return;   // every garden but practice: 60 s on the clock for each 洞察
   S.time+=CHAL_PENALTY;if(S.chal&&S.t0){S.t0-=CHAL_PENALTY*1000;chalMark(S.chal,{t0:S.t0});}setTime();save();toast(`洞察：経過時間に${CHAL_PENALTY}秒を加えました`,2200);}
 function chalDone(){const dan=S.chal,sec=Math.min(86399,Math.max(1,Math.floor(S.time))),h=S.hints|0;   // a day or more counts as 23:59:59
-  chalMark(dan,{st:1,done:1});chalHistSet(chalDay(),dan,{sec,h});chalBtnMark();track('chal_clear',{dan,seconds:sec,hints:h});
-  chalSend(dan,sec).then(ok=>{if(!ok&&chalDb)toast('記録を送れませんでした。この端末には残っています。',4000);});}
+  const day=S.cd||chalDay();chalMark(dan,{st:1,done:1});chalHistSet(day,dan,{sec,h});chalBtnMark();track('chal_clear',{dan,seconds:sec,hints:h});
+  chalSend(dan,sec,day).then(ok=>{if(!ok&&chalDb)toast('記録を送れませんでした。この端末には残っています。',4000);});}
 // the 整いました card of a 今日の庭 garden
-function chalWinHtml(){const dan=S.chal,b=chalBadges(dan),r=S.hints?null:chalRank(dan);
+function chalWinHtml(){const dan=S.chal;
+  if(chalLate()){const [y,m,d]=S.cd.split('-').map(Number);   // finished after 3:00: it went into that day's みんなの記録
+    return `<p class="chalwin">${m}月${d}日の${DAN_NAME[dan]}の記録として、みんなの記録に載せました。${S.hints?`<br>洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含みます`:''}</p>`;}
+  const b=chalBadges(dan),r=S.hints?null:chalRank(dan);
   return `<p class="chalwin">${r?`今日の${DAN_NAME[dan]}で ${r.rank}位 / ${r.n}人（上位${r.pct}%）`:'みんなの記録に載せました。'}${S.hints?`<br>洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含みます`:''}</p>`
     +(b.length?`<div class="winbadges">${b.map(([t,c])=>`<span class="chalbadge ${c}">${t}</span>`).join('')}</div>`:'');}
 // a 段 can be played once its style is open in 庭の様式 (石8つ・石20・灯籠あり・難しい, opened step by step as gardens are solved)
@@ -4670,10 +4723,10 @@ function chalRender(){
   // the button
   const go=$('chalGo'),note=$('chalNote');
   if(!chalOpen(dan)){go.disabled=true;go.textContent='まだ挑戦できません';note.textContent=chalLockNote(dan);}
-  else if(att.done){go.disabled=true;go.textContent='本日は挑戦済み';note.textContent=mine?`今日の記録 ${fmt(mine.sec)}${mine.h?`（洞察${mine.h}回を含む）`:''} ・ 明日、新しい庭が用意されます。`:att.gave?'途中でやめたため、今日はもう挑戦できません。明日、新しい庭が用意されます。':'明日、新しい庭が用意されます。';}
+  else if(att.done){go.disabled=true;go.textContent='本日は挑戦済み';note.textContent=mine?`今日の記録 ${fmt(mine.sec)}${mine.h?`（洞察${mine.h}回を含む）`:''} ・ 午前3時に、新しい庭が用意されます。`:att.gave?'途中でやめたため、今日はもう挑戦できません。午前3時に、新しい庭が用意されます。':'午前3時に、新しい庭が用意されます。';}
   else if(chalClockBad()){const w=chalClockBad();go.disabled=true;go.textContent=w==='wait'?'確認しています…':'今は挑戦できません';
     note.textContent=w==='wait'?'サーバーの時刻を確かめています。':w==='net'?'サーバーに接続できないため、今は挑戦できません。通信できる場所で、もう一度お試しください。':'この端末の日付または時刻がずれているため、挑戦できません。端末の設定で、日付と時刻を「自動」に戻してください。';}
-  else if(att.st){go.disabled=false;go.textContent='続きから挑戦する';note.textContent='途中の庭は、今日のうちならいつでも続けられます。ただし、時間は挑戦を始めたときから進み続けます（ほかの画面に移ったり、アプリを閉じたりしても止まりません）。';}
+  else if(att.st){go.disabled=false;go.textContent='つづきから挑戦する';note.textContent='途中の庭は、午前3時になるまでは、いつでも続けられます（3時を過ぎると続けられません）。ただし、時間は挑戦を始めたときから進み続けます（ほかの画面に移ったり、アプリを閉じたりしても止まりません）。';}
   else{go.disabled=false;go.textContent='挑戦する';note.textContent='整えた時間がみんなの記録に載ります。洞察を使うと、1回につき60秒が加わります。時間は始めてから整えるまでの時間で、途中でほかの画面に移ったり、アプリを閉じたりしても止まりません（「休憩」も使えません）。';}
   // みんなの記録: 1位, the middle of everyone, me today; then 1–10位
   const box=$('chalRec');box.textContent='';
@@ -4879,14 +4932,15 @@ function openGate(){
   let info=null;
   if(last&&typeof last==='object'&&SIZES[last.N]){const d=last.d===1?1:0,v=store.get(keyOf(last.N,last.seed,d));
     if(v&&typeof v==='object'&&v.done!==true){const t=num(v.time,0,1e7,0);
-      if(t>0||Array.isArray(v.cells)&&v.cells.some(x=>x))info=styleParts(last.N,toro,d).join('・')+'・'+fmt(t);}}
+      if((t>0||Array.isArray(v.cells)&&v.cells.some(x=>x))&&(!chalStale(v)||(S&&S.chal&&S.seed===last.seed&&S.N===last.N)))info=styleParts(last.N,toro,d).join('・')+'・'+fmt(t);}}
+  if(!info&&chalGone&&chalGone.dan)info=`今日の庭・${DAN_NAME[chalGone.dan]}`;
   $('gateCont').hidden=$('gateSep').hidden=!info;$('gateMenu').classList.toggle('solo',!info);
   if(info)$('gateContSub').textContent=info;
   // with a garden left half done: つづきから / はじめから (a new garden) / 今日の庭; without: はじめから / 今日の庭
   $('gateMenu').hidden=false;$('gateFirst').hidden=true;
   const g=$('gate');g.hidden=false;gateShown('title');Sound.hold(true);   // no music on the return screen (button sounds still play); it begins as the screen is left
   const leave=()=>{Sound.hold(false);g.classList.add('leave');setTimeout(()=>{g.hidden=true;g.classList.remove('leave');},420);};
-  $('gateCont').onclick=()=>{gateChoice('continue');leave();};   // the garden is already open behind, on its card (再開する)
+  $('gateCont').onclick=()=>{if(chalGone){chalGoneAsk();return;}gateChoice('continue');leave();};   // the garden is already open behind, on its card (再開する)
   $('gateNew').onclick=()=>{gateChoice('new_garden');leave();openPick(true);};
   $('gateChal').onclick=()=>{gateChoice('challenge');leave();openChal();};
   {const show=chalReadyToPlay();$('gateChal').style.display=show?'':'none';document.querySelector('.gate-sep2').style.display=show?'':'none';}
