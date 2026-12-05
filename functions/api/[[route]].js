@@ -107,7 +107,7 @@ async function readSession(request, secret) {
 const userId = async sub => hex(await crypto.subtle.digest('SHA-256', enc.encode('sekitei:' + sub)));
 
 // ---- 記録の形を確かめ、知らない項目は捨てる（ページの localStorage と同じ形）
-//   rec      {"6:0": {n, best}, …}        記録（解いた数・手助けなしの最短時間）
+//   rec      {"6:0": {n, best, t, m}, …}  記録（解いた数・最短時間・平均のための合計時間 t と、その庭の数 m）
 //   open     {eight, ten, toro, hard, c10, ct}   選べるようになった庭の様式
 //   chal     {day, r: {段: {st, done}}}   今日の庭：今日の庭状況
 //   chalHist {日付: {段: {sec, h, rank, n}}}   今日の庭：これまでの記録（60日）
@@ -123,6 +123,8 @@ export function cleanData(d) {
       const n = int(r.n, 0, 1e6);
       if (n === null) continue;
       out.rec[id] = { n, best: r.best === null ? null : int(r.best, 0, 1e7) };
+      const m = int(r.m, 1, 1e6), t = int(r.t, 0, 1e11);   // 平均クリア時間（v3.1.9 から）
+      if (m !== null && t !== null) { out.rec[id].m = m; out.rec[id].t = t; }
     }
   }
   if (d.open && typeof d.open === 'object') for (const k of OPEN_KEYS) if (d.open[k] === true) out.open[k] = true;
