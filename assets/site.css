@@ -261,8 +261,7 @@ aside p{margin:0}
 .rectab th,.rectab td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;line-height:1.3}
 .rectab thead th{font-weight:400;font-size:13.5px;color:var(--muted);letter-spacing:.06em;border-bottom-color:var(--curb)}
 .rectab tbody th{font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:.08em;text-align:left;width:22%}
-.rectab td b{display:block;font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--err);white-space:nowrap}   /* 最短, in red */
-.rectab td .avg{display:block;font-size:11px;color:var(--muted);opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}   /* （平均：m:ss）, faint and small */   /* 平均クリア時間, under the best */
+.rectab td b{display:block;font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--ink);white-space:nowrap}   /* 最短 */
 .rectab td small{font-size:12.5px;color:var(--muted)}
 .rectab td.none{color:var(--muted)}.rectab tbody tr{height:44px}
 .recnote{margin:0}
@@ -567,8 +566,10 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalwarn{color:var(--shu);font-size:13.5px;margin:0;text-align:center}
 #chalRec,#chalMine{display:flex;flex-direction:column;gap:14px}
 /* あなたの記録: 今日の庭の記録 and すべての庭の記録 in one frame, under one big heading */
-.mycard .myhead{margin:0;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.16em;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.mycard h3.mysub{margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+.mycard h4.mysub{display:flex;align-items:center;gap:8px;margin:0;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.12em}   /* 小見出し under あなたの記録 */
+.mycard h4.mysub::before{content:"";width:3px;height:14px;background:var(--ink);flex-shrink:0}
+.mycard h4.mysub+.records{margin-top:-4px}
+.mycard #chalMine+h4.mysub{margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
 /* あなたの記録 */
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;letter-spacing:.06em}
@@ -660,6 +661,12 @@ header.top.compact .topbtns .topmenu .btn + .btn{border-top:1px solid var(--line
 header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(40,32,20,.06)}
 .intro.ask{width:min(340px,calc(100vw - 32px))}
 .intro.ask h2{font-size:21px;letter-spacing:.14em}
+#askNote{margin:1em 0}   /* as when it was a p */
+#askNote .delhd{margin:10px 0 2px;font-weight:700;color:var(--ink)}
+#askNote .delhd:first-child{margin-top:0}
+#askNote ul{margin:0;padding-left:1.3em;text-align:left}
+#askNote li{margin:0}
+#askNote .delend{margin:10px 0 0}   /* 記録を削除: what goes and what stays, as lists */
 .intro.pick{width:min(420px,calc(100vw - 32px))}
 .intro.pick h2{font-size:22px;letter-spacing:.14em}
 .pick .sublabel{margin-top:22px}
@@ -1257,7 +1264,9 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .loginbox[data-state="in"] .gbtn,.loginbox[data-state="out"] .loginacts{display:none}
 .loginacts{display:flex;flex-wrap:wrap;gap:8px}
 .loginacts .btn{font-size:14.5px;padding:6px 14px}
-.loginacts .logindel{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 60%,var(--line))}
+.recdel{display:flex;justify-content:flex-end;margin-top:-4px}
+.recdel .btn{font-size:14px;padding:5px 14px}
+.logindel{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 60%,var(--line))}
 .loginmsg:empty{display:none}
 #shareTop .small{margin:0 0 10px}
 /* the buttons sit just under the garden; on a phone they stay clear of the screen's curved edges */

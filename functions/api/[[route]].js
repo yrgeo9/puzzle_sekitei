@@ -18,7 +18,7 @@
 //   POST   /api/logout
 //   GET    /api/records           {data, updated}
 //   PUT    /api/records           {data}
-//   DELETE /api/account                           サーバーの記録を消してログアウト
+//   DELETE /api/account                           サーバーの記録を消す（ログインはそのまま）
 
 const OPEN_AT = Date.parse('2026-12-03T00:00:00+09:00');   // 利用規約・プライバシーポリシーの改定が効力を生じる時刻
 const COOKIE = 'sk_session', FLOW = 'sk_oauth', SESSION_DAYS = 30, FLOW_MIN = 10, MAX_BODY = 65536;
@@ -219,7 +219,7 @@ export async function onRequest({ request, env }) {
 
     const uid = await readSession(request, secret);
     if (route === 'me' && m === 'GET') return json({ signedIn: !!uid });
-    if (route === 'logout' && m === 'POST') return json({ ok: true }, 200, { 'Set-Cookie': clearSession });
+    if (route === 'logout' && m === 'POST') return json({ ok: true });
     if (!uid) return json({ error: 'signed out' }, 401, { 'Set-Cookie': clearSession });
 
     if (route === 'records' && m === 'GET') {
@@ -236,7 +236,7 @@ export async function onRequest({ request, env }) {
     }
     if (route === 'account' && m === 'DELETE') {
       await (await db(env)).prepare('DELETE FROM records WHERE id = ?1').bind(uid).run();
-      return json({ ok: true }, 200, { 'Set-Cookie': clearSession });
+      return json({ ok: true });
     }
     return json({ error: 'not found' }, 404);
   } catch (e) {
