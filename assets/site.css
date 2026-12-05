@@ -577,29 +577,26 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 0;text-align:center;align-items:center}
 .chalweek .head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:2px}
 .chalweek small{font-size:12.5px;color:var(--muted)}
-.chalweek .sun small{color:var(--shu)}
+.chalweek .sun small{color:var(--shu)}   /* 日: red */
+.chalweek .sat small{color:#2f5f96}   /* 土: blue (藍) */
 .chalweek i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px dashed var(--line);box-sizing:border-box;font-style:normal;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .chalweek .on i{background:var(--moss);border:0;color:var(--paper);font-weight:700}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-/* a row of the matrix: the 段 name and its 7 times, all the same height; the chosen 段 is one band across the row */
+/* a row of the matrix: the 段 name and its 7 times, all the same height (the chosen 段 is not marked here) */
 .chalweek .dan,.chalweek b{box-sizing:border-box;height:28px;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
 .chalweek .dan{appearance:none;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px 0 0 6px;white-space:nowrap}
-.chalweek .dan.sel{color:var(--ink);background:var(--sand)}
 .chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(10px,3.1vw,12.5px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.chalweek b.sel{background:var(--sand)}
-.chalweek b.sel.today{border-radius:0 6px 6px 0}
 .chalweek b.none{color:var(--muted);font-weight:400}
 .chalweek b.gave{color:var(--shu);font-size:clamp(8.5px,2.3vw,11px)}
 .chalweek b.best{color:var(--err)}
 /* 各段の最短クリア時間 (under the 7-day table) */
 .chalbest{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.chalbest div{background:var(--sand);border-radius:6px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.chalbest div{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
 .chalbest small{font-size:12px;color:var(--muted);font-weight:700}
-.chalbest div.sel small{color:var(--ink)}
-.chalbest b{font-family:var(--display);font-weight:700;font-size:16px;color:var(--err);font-variant-numeric:tabular-nums}
-.chalbest b.none{color:var(--muted);font-weight:400}   /* the fastest of the 7 days: in red */
+.chalbest b{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chalbest b.none{color:var(--muted);font-weight:400}
 .chalseg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
 .chalseg button{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:6px 4px;border-radius:999px;cursor:pointer}
 .chalseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -666,7 +663,8 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 #askNote .delhd:first-child{margin-top:0}
 #askNote ul{margin:0;padding-left:1.3em;text-align:left}
 #askNote li{margin:0}
-#askNote .delend{margin:10px 0 0}   /* 記録を削除: what goes and what stays, as lists */
+#askNote .delend{margin:-22px 0 14px}   /* right under the question */
+#askNote ul+.delhd{margin-top:14px}   /* 記録を削除: what goes and what stays, as lists */
 .intro.pick{width:min(420px,calc(100vw - 32px))}
 .intro.pick h2{font-size:22px;letter-spacing:.14em}
 .pick .sublabel{margin-top:22px}
@@ -698,8 +696,10 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics{margin:14px 0 22px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}   /* the same card as 今日の庭's */
 .basics .basicshead{margin:0;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.1em}
 .basics .basicslead{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
-.basics ol{margin:6px 0 0;padding-left:1.4em}
-.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6}
+.basics ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:basic}
+.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;counter-increment:basic;position:relative;padding-left:34px}
+.basics li::before{content:counter(basic,cjk-ideographic);position:absolute;left:0;top:0;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1}   /* 一・二・三 in a ring */
+.basics li+li::before{top:12px}
 .basics li b{display:block}
 .basics li span{display:block;color:var(--muted);font-size:13.5px}
 .basics li+li{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -727,7 +727,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .patintro .patpair{gap:16px}
 .patrow{counter-increment:tip;display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .patrow > .pattitle{order:-2;display:flex;align-items:flex-start;gap:9px;margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.55;letter-spacing:.04em;color:var(--ink)}
-.patrow > .pattitle::before{content:counter(tip);flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--shu);color:#fff;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:0}
+.patrow > .pattitle::before{content:counter(tip,cjk-ideographic);flex:none;display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 4px;margin-top:0;border:1.5px solid var(--shu);border-radius:999px;background:var(--panel);color:var(--shu);font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1}   /* 一・二・三 in a ring, like the 決まりごと */
 .patrow > .tags{order:-1;padding-left:31px}
 .patrow .patpair{margin-top:2px}
 @media (max-width:420px){.patrow{padding:12px 10px 14px}.patrow > .pattitle{font-size:14px}}
@@ -1155,7 +1155,7 @@ body.picking main,body.picking aside,body.picking .scrim{display:none!important}
 /* the sections' own spacing (each menu item opens them as a page of its own, at every width) */
 aside section[id]{scroll-margin-top:16px}
 aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,#termsTop){border-top:4px double var(--curb-dk);padding-top:38px;margin-top:8px}
-.sharebtn{margin-top:14px;padding:8px 26px}
+.sharebtn{margin-top:2px;font-size:14.5px;padding:6px 14px}   /* as large as ログアウト・記録を削除 */
 
 @media (max-width:820px){
   html,body{height:auto;overflow:visible;overscroll-behavior:auto}
@@ -1262,10 +1262,11 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gbtn[disabled]{opacity:.6;cursor:default}
 .gbtn .glogo{width:18px;height:18px;flex:none}
 .loginbox[data-state="in"] .gbtn,.loginbox[data-state="out"] .loginacts{display:none}
+.loginbox[data-state="out"] .loginlead-in,.loginbox:not([data-state="out"]) .loginlead-out{display:none}   /* the lead: signed out / signed in */
 .loginacts{display:flex;flex-wrap:wrap;gap:8px}
 .loginacts .btn{font-size:14.5px;padding:6px 14px}
 .recdel{display:flex;justify-content:flex-end;margin-top:-4px}
-.recdel .btn{font-size:14px;padding:5px 14px}
+.recdel .btn{font-size:14.5px;padding:6px 14px}
 .logindel{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 60%,var(--line))}
 .loginmsg:empty{display:none}
 #shareTop .small{margin:0 0 10px}
@@ -1509,6 +1510,21 @@ body.tutmode .boardwrap:has(.board[style*="--cols: 5"]),body.tutmode .boardwrap:
 /* the cells a mistake is about: a light red tint (wins over the green and amber lights) */
 .board .cell.errzone:not(.clue){background:color-mix(in srgb,var(--err) 15%,transparent)}
 .board.solved .cell.errzone{background:transparent}
+/* 遊び方 (the menu): 「石庭ぱずる」とは・決まりごと・所作 each in a card like 迷ったときは; each rule's figure on top, larger,
+   with 一・二・三 in a ring before its words. Only in the menu (the popup and the first screen keep theirs) */
+aside section[data-tab="rules"]:not(:has(.basics)){background:var(--panel);border:1px solid var(--line)!important;border-radius:10px;padding:18px 16px 16px!important;margin:0 0 -18px}   /* 34px (the menu's gap) - 18px = 16px between cards, as on 今日の庭 */
+aside section[data-tab="rules"] .legend{row-gap:14px}
+aside section[data-tab="rules"] .basics{margin-top:0;border-radius:10px}   /* 迷ったときは: the same gap and corners as the cards above */   /* 所作: a little more air between the rows */
+aside section[data-tab="rules"]:has(.basics){border-top:0!important;padding-top:0!important}
+aside section#rulesTop,html.tabview aside section#rulesTop{border-top:1px solid var(--line)!important;padding-top:18px!important}   /* the first card: html.tabview takes the top line off #rulesTop, so it is put back here */
+aside .intro-rules{counter-reset:rule;gap:0}
+aside .intro-rules li{counter-increment:rule;grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:10px;padding:16px 0;border-top:1px dashed var(--line)}
+aside .intro-rules li:first-child{border-top:0;padding-top:6px}
+aside .intro-rules li>:first-child{justify-self:center;width:max-content;margin-inline:auto}
+aside .intro-rules .cntfig{padding-left:21px}   /* as wide as the row numbers on its right (18px + 3px gap), so its board sits on the same centre as the other two */
+aside .intro-rules li>div:last-child>b::before{content:counter(rule,cjk-ideographic);display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;margin-right:8px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-size:13.5px;line-height:1;vertical-align:2px}
+aside .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
+aside .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
 
 /* ==== static pages (遊び方・コツ・規約等) ==== */
 :root{color-scheme:light}
@@ -1568,6 +1584,9 @@ body.docpage{display:block!important;max-width:1032px;margin:0 auto!important;bo
 .doc .faq section + section{padding-top:22px;margin-top:22px}
 .doc .exstep .patpair{margin:10px 0 8px}
 .doc .exstep figure{margin:0}
+.doc .exstep h2:has(.stepno)::before{display:none}
+.doc .stepno{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-size:13.5px;letter-spacing:0;line-height:1}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .doc .exnote{font-size:12.5px;color:var(--muted)}
 .doc .exstep .pat i.c{background:color-mix(in srgb,var(--shu) 14%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--shu) 75%,transparent)}
 .tipcards .exlink a{border-color:color-mix(in srgb,var(--shu) 45%,var(--line))}

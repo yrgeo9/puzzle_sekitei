@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-dtnrK1PKvcFQLC1xl38gCwEDPAtvzndVBr2Uz4fiGsM=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-HzdCwvGxfxS02euu5Q5IFXZCxw6Lw+z1CtwbQ481vJM=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -609,29 +609,26 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalweek{display:grid;grid-template-columns:minmax(30px,.9fr) repeat(7,minmax(0,1fr));gap:4px 0;text-align:center;align-items:center}
 .chalweek .head{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:2px}
 .chalweek small{font-size:12.5px;color:var(--muted)}
-.chalweek .sun small{color:var(--shu)}
+.chalweek .sun small{color:var(--shu)}   /* 日: red */
+.chalweek .sat small{color:#2f5f96}   /* 土: blue (藍) */
 .chalweek i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px dashed var(--line);box-sizing:border-box;font-style:normal;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .chalweek .on i{background:var(--moss);border:0;color:var(--paper);font-weight:700}
 .chalweek .today small{color:var(--ink);font-weight:700}
 .chalweek .today i{border:2px solid var(--ink)}
 .chalweek .today.on i{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
-/* a row of the matrix: the 段 name and its 7 times, all the same height; the chosen 段 is one band across the row */
+/* a row of the matrix: the 段 name and its 7 times, all the same height (the chosen 段 is not marked here) */
 .chalweek .dan,.chalweek b{box-sizing:border-box;height:28px;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
 .chalweek .dan{appearance:none;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:6px 0 0 6px;white-space:nowrap}
-.chalweek .dan.sel{color:var(--ink);background:var(--sand)}
 .chalweek b{font-family:var(--display);font-weight:700;font-size:clamp(10px,3.1vw,12.5px);letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-.chalweek b.sel{background:var(--sand)}
-.chalweek b.sel.today{border-radius:0 6px 6px 0}
 .chalweek b.none{color:var(--muted);font-weight:400}
 .chalweek b.gave{color:var(--shu);font-size:clamp(8.5px,2.3vw,11px)}
 .chalweek b.best{color:var(--err)}
 /* 各段の最短クリア時間 (under the 7-day table) */
 .chalbest{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.chalbest div{background:var(--sand);border-radius:6px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.chalbest div{background:transparent;border:1px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:1px}
 .chalbest small{font-size:12px;color:var(--muted);font-weight:700}
-.chalbest div.sel small{color:var(--ink)}
-.chalbest b{font-family:var(--display);font-weight:700;font-size:16px;color:var(--err);font-variant-numeric:tabular-nums}
-.chalbest b.none{color:var(--muted);font-weight:400}   /* the fastest of the 7 days: in red */
+.chalbest b{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chalbest b.none{color:var(--muted);font-weight:400}
 .chalseg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
 .chalseg button{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--muted);padding:6px 4px;border-radius:999px;cursor:pointer}
 .chalseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -698,7 +695,8 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 #askNote .delhd:first-child{margin-top:0}
 #askNote ul{margin:0;padding-left:1.3em;text-align:left}
 #askNote li{margin:0}
-#askNote .delend{margin:10px 0 0}   /* 記録を削除: what goes and what stays, as lists */
+#askNote .delend{margin:-22px 0 14px}   /* right under the question */
+#askNote ul+.delhd{margin-top:14px}   /* 記録を削除: what goes and what stays, as lists */
 .intro.pick{width:min(420px,calc(100vw - 32px))}
 .intro.pick h2{font-size:22px;letter-spacing:.14em}
 .pick .sublabel{margin-top:22px}
@@ -730,8 +728,10 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics{margin:14px 0 22px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}   /* the same card as 今日の庭's */
 .basics .basicshead{margin:0;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.1em}
 .basics .basicslead{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
-.basics ol{margin:6px 0 0;padding-left:1.4em}
-.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6}
+.basics ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:basic}
+.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;counter-increment:basic;position:relative;padding-left:34px}
+.basics li::before{content:counter(basic,cjk-ideographic);position:absolute;left:0;top:0;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1}   /* 一・二・三 in a ring */
+.basics li+li::before{top:12px}
 .basics li b{display:block}
 .basics li span{display:block;color:var(--muted);font-size:13.5px}
 .basics li+li{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -759,7 +759,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .patintro .patpair{gap:16px}
 .patrow{counter-increment:tip;display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .patrow > .pattitle{order:-2;display:flex;align-items:flex-start;gap:9px;margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.55;letter-spacing:.04em;color:var(--ink)}
-.patrow > .pattitle::before{content:counter(tip);flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--shu);color:#fff;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:0}
+.patrow > .pattitle::before{content:counter(tip,cjk-ideographic);flex:none;display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 4px;margin-top:0;border:1.5px solid var(--shu);border-radius:999px;background:var(--panel);color:var(--shu);font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1}   /* 一・二・三 in a ring, like the 決まりごと */
 .patrow > .tags{order:-1;padding-left:31px}
 .patrow .patpair{margin-top:2px}
 @media (max-width:420px){.patrow{padding:12px 10px 14px}.patrow > .pattitle{font-size:14px}}
@@ -1187,7 +1187,7 @@ body.picking main,body.picking aside,body.picking .scrim{display:none!important}
 /* the sections' own spacing (each menu item opens them as a page of its own, at every width) */
 aside section[id]{scroll-margin-top:16px}
 aside :is(section,.adslot) + section:is(#tipsTop,[data-tab="records"],#soundTop,#termsTop){border-top:4px double var(--curb-dk);padding-top:38px;margin-top:8px}
-.sharebtn{margin-top:14px;padding:8px 26px}
+.sharebtn{margin-top:2px;font-size:14.5px;padding:6px 14px}   /* as large as ログアウト・記録を削除 */
 
 @media (max-width:820px){
   html,body{height:auto;overflow:visible;overscroll-behavior:auto}
@@ -1294,10 +1294,11 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gbtn[disabled]{opacity:.6;cursor:default}
 .gbtn .glogo{width:18px;height:18px;flex:none}
 .loginbox[data-state="in"] .gbtn,.loginbox[data-state="out"] .loginacts{display:none}
+.loginbox[data-state="out"] .loginlead-in,.loginbox:not([data-state="out"]) .loginlead-out{display:none}   /* the lead: signed out / signed in */
 .loginacts{display:flex;flex-wrap:wrap;gap:8px}
 .loginacts .btn{font-size:14.5px;padding:6px 14px}
 .recdel{display:flex;justify-content:flex-end;margin-top:-4px}
-.recdel .btn{font-size:14px;padding:5px 14px}
+.recdel .btn{font-size:14.5px;padding:6px 14px}
 .logindel{color:var(--shu);border-color:color-mix(in srgb,var(--shu) 60%,var(--line))}
 .loginmsg:empty{display:none}
 #shareTop .small{margin:0 0 10px}
@@ -1541,6 +1542,21 @@ body.tutmode .boardwrap:has(.board[style*="--cols: 5"]),body.tutmode .boardwrap:
 /* the cells a mistake is about: a light red tint (wins over the green and amber lights) */
 .board .cell.errzone:not(.clue){background:color-mix(in srgb,var(--err) 15%,transparent)}
 .board.solved .cell.errzone{background:transparent}
+/* 遊び方 (the menu): 「石庭ぱずる」とは・決まりごと・所作 each in a card like 迷ったときは; each rule's figure on top, larger,
+   with 一・二・三 in a ring before its words. Only in the menu (the popup and the first screen keep theirs) */
+aside section[data-tab="rules"]:not(:has(.basics)){background:var(--panel);border:1px solid var(--line)!important;border-radius:10px;padding:18px 16px 16px!important;margin:0 0 -18px}   /* 34px (the menu's gap) - 18px = 16px between cards, as on 今日の庭 */
+aside section[data-tab="rules"] .legend{row-gap:14px}
+aside section[data-tab="rules"] .basics{margin-top:0;border-radius:10px}   /* 迷ったときは: the same gap and corners as the cards above */   /* 所作: a little more air between the rows */
+aside section[data-tab="rules"]:has(.basics){border-top:0!important;padding-top:0!important}
+aside section#rulesTop,html.tabview aside section#rulesTop{border-top:1px solid var(--line)!important;padding-top:18px!important}   /* the first card: html.tabview takes the top line off #rulesTop, so it is put back here */
+aside .intro-rules{counter-reset:rule;gap:0}
+aside .intro-rules li{counter-increment:rule;grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:10px;padding:16px 0;border-top:1px dashed var(--line)}
+aside .intro-rules li:first-child{border-top:0;padding-top:6px}
+aside .intro-rules li>:first-child{justify-self:center;width:max-content;margin-inline:auto}
+aside .intro-rules .cntfig{padding-left:21px}   /* as wide as the row numbers on its right (18px + 3px gap), so its board sits on the same centre as the other two */
+aside .intro-rules li>div:last-child>b::before{content:counter(rule,cjk-ideographic);display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;margin-right:8px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-size:13.5px;line-height:1;vertical-align:2px}
+aside .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
+aside .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
 </style>
 <style>
 :root{color-scheme:light}
@@ -1584,7 +1600,7 @@ button{touch-action:manipulation}
       <span class="seal" aria-hidden="true">石</span>
       <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
-    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn"><span class="gl">いつもの庭</span><span class="gl gl-alt" aria-hidden="true">庭へ戻る</span></button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
+    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn"><span class="gl">いつもの庭</span><span class="gl gl-alt" aria-hidden="true">庭へ戻る</span></button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
 <dialog class="intro pick" id="pick" aria-labelledby="pickTitle">
   <button type="button" class="close intro-x" id="pickX" aria-label="閉じる">×</button>
@@ -1691,13 +1707,13 @@ button{touch-action:manipulation}
     <section data-tab="rules">
       <h2>所作</h2>
       <div class="legend">
-        <div class="sw"><div class="s"></div></div><span>「石」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>して石を置く・取る</span>
-        <div class="sw"><div class="d"></div></div><span>「砂紋」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>（または右クリック）で「石なし」のマスに砂紋を引く・消す<br><span class="w-touch">なぞる</span><span class="w-pc">ドラッグする</span>と続けて引いたり消したりできます</span>
-        <span class="pm-mode" aria-hidden="true"><span class="mopt on"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt"><i class="modeicon ring"></i>砂紋</span></span><span>押すたびに、「石」モードと「砂紋」モードが切り替わります</span>
-        <span class="minibtn" aria-hidden="true">一手戻す</span><span>直前の操作を元に戻せます</span>
-        <span class="minibtn" aria-hidden="true">休憩</span><span>タイマーを一時停止できます</span>
-        <span class="minibtn" aria-hidden="true">洞察</span><span>次の一手とその理由を示します</span>
-        <span class="minibtn" aria-hidden="true">均す</span><span>置いた石と砂紋をすべて取り除きます</span>
+        <div class="sw"><div class="s"></div></div><span>「石」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span></span>
+        <div class="sw"><div class="d"></div></div><span>「砂紋」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック（または 右クリック）</span></span>
+        <span class="pm-mode" aria-hidden="true"><span class="mopt on"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt"><i class="modeicon ring"></i>砂紋</span></span><span>「石」モードと「砂紋」モードの切り替え</span>
+        <span class="minibtn" aria-hidden="true">一手戻す</span><span>直前の操作を元に戻す</span>
+        <span class="minibtn" aria-hidden="true">休憩</span><span>タイマーを一時停止</span>
+        <span class="minibtn" aria-hidden="true">洞察</span><span>次の一手とその理由を示す（ただし、記録に60秒追加）</span>
+        <span class="minibtn" aria-hidden="true">均す</span><span>石と砂紋をすべて取り除く</span>
       </div>
     </section>
     <section data-tab="rules">
@@ -1844,7 +1860,8 @@ button{touch-action:manipulation}
         <div class="recdel"><button class="btn logindel" type="button" id="recDel">記録を削除</button></div></div>
       <div class="chalcard loginbox" id="loginBox" data-state="out" hidden>
         <h3>記録の引き継ぎ</h3>
-        <p class="small">Googleアカウントでログインすると、記録を保存して、ほかの端末やブラウザでも続きから遊べるようになります。</p>
+        <p class="small loginlead-out">Googleアカウントでログインすると、記録を保存して、ほかの端末やブラウザでも続きから遊べるようになります。</p>
+        <p class="small loginlead-in">Googleアカウントでログインしています。記録はアカウントに保存され、ほかの端末やブラウザでも続きから遊べます。</p>
         <button class="gbtn" type="button" id="loginBtn"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Googleでログイン</span></button>
         <p class="small loginmsg" id="loginMsg" role="status" aria-live="polite"></p>
         <div class="loginacts"><button class="btn" type="button" id="loginOut">ログアウト</button></div>
@@ -1897,7 +1914,7 @@ button{touch-action:manipulation}
         <dt>特定商取引法</dt><dd>現在、商品の販売や有料サービスの提供は行っていないため、特定商取引法に基づく表記は掲載していません。今後、有料機能などを設ける場合は、申込受付の開始までに必要な事項を掲載します。</dd>
         <dt>お問い合わせ</dt><dd><a href="https://forms.gle/8PzQznwaLtBYLGqs6" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>からご連絡ください。</dd>
       </dl>
-      <p class="small docdate">最終更新日：2026年12月3日</p>
+
 
       <div class="policy" id="terms">
         <h3 class="sethead">利用規約</h3>
@@ -2205,13 +2222,13 @@ button{touch-action:manipulation}
       </div>
       <div class="ipage" data-ip="2">
     <div class="legend">
-      <div class="sw"><div class="s"></div></div><span>「石」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>して石を置く・取る</span>
-      <div class="sw"><div class="d"></div></div><span>「砂紋」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span>（または右クリック）で「石なし」のマスに砂紋を引く・消す<br><span class="w-touch">なぞる</span><span class="w-pc">ドラッグする</span>と続けて引いたり消したりできます</span>
-      <span class="pm-mode" aria-hidden="true"><span class="mopt on"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt"><i class="modeicon ring"></i>砂紋</span></span><span>押すたびに、「石」モードと「砂紋」モードが切り替わります</span>
-      <span class="minibtn" aria-hidden="true">一手戻す</span><span>直前の操作を元に戻せます</span>
-      <span class="minibtn" aria-hidden="true">休憩</span><span>タイマーを一時停止できます</span>
-      <span class="minibtn" aria-hidden="true">洞察</span><span>次の一手とその理由を示します</span>
-      <span class="minibtn" aria-hidden="true">均す</span><span>置いた石と砂紋をすべて取り除きます</span>
+      <div class="sw"><div class="s"></div></div><span>「石」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック</span></span>
+      <div class="sw"><div class="d"></div></div><span>「砂紋」モードで<span class="w-touch">タップ</span><span class="w-pc">クリック（または 右クリック）</span></span>
+      <span class="pm-mode" aria-hidden="true"><span class="mopt on"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt"><i class="modeicon ring"></i>砂紋</span></span><span>「石」モードと「砂紋」モードの切り替え</span>
+      <span class="minibtn" aria-hidden="true">一手戻す</span><span>直前の操作を元に戻す</span>
+      <span class="minibtn" aria-hidden="true">休憩</span><span>タイマーを一時停止</span>
+      <span class="minibtn" aria-hidden="true">洞察</span><span>次の一手とその理由を示す（ただし、記録に60秒追加）</span>
+      <span class="minibtn" aria-hidden="true">均す</span><span>石と砂紋をすべて取り除く</span>
     </div>
       </div>
     </div>
@@ -3189,7 +3206,7 @@ const MOVED=new WeakSet();   // gardens already touched this visit (for garden_f
 function apply(changes){ // [[i,newVal],...]
   const real=changes.filter(([i,v])=>S.cells[i]!==v);if(!real.length)return;
   clearFocus();   // any move ends a hint's highlight
-  S.hist.push(real.map(([i])=>[i,S.cells[i]]));
+  S.hist.push(real.map(([i])=>[i,S.cells[i]]));S.fut=[];   // a new move ends what Ctrl+Y could redo
   if(!S.tut)S.mistakes=(S.mistakes|0)+real.filter(([i,v])=>v===1&&!S.stone[i]).length;   // a stone where the answer has none
   real.forEach(([i,v])=>S.cells[i]=v);
   if(!S.tut&&!MOVED.has(S)){MOVED.add(S);track('garden_first_move',{...gardenParams(),seconds:Math.floor(S.time||0)});}
@@ -3272,8 +3289,17 @@ function setMode(m){mode=m;$('modeBtn').setAttribute('aria-pressed',m?'true':'fa
   $('optStone').classList.toggle('on',!m);$('optMark').classList.toggle('on',!!m);
   $('modeBtn').setAttribute('aria-label',m?'置くもの：砂紋（押すと石に切り替え）':'置くもの：石（押すと砂紋に切り替え）');if(typeof tutHl==='function')tutHl();}
 $('modeBtn').onclick=()=>setMode(mode?0:1);
-function undo(){if(!S||S.done||!S.started||!S.hist.length)return;if(!S.tut)S.undos=(S.undos|0)+1;clearFocus();S.hist.pop().forEach(([i,v])=>S.cells[i]=v);render();save();if(S.tut)tutShow();else showErrs();}
+function undo(){if(!S||S.done||!S.started||!S.hist.length)return;if(!S.tut)S.undos=(S.undos|0)+1;clearFocus();{const h=S.hist.pop();(S.fut||(S.fut=[])).push(h.map(([i])=>[i,S.cells[i]]));h.forEach(([i,v])=>S.cells[i]=v);}render();save();if(S.tut)tutShow();else showErrs();}
 $('undoBtn').onclick=undo;
+// やり直す (Ctrl+Y / Ctrl+Shift+Z): puts back what 一手戻す took away, until a new move is made
+function redo(){if(!S||S.done||!S.started||S.tut||!S.fut||!S.fut.length)return;clearFocus();const f=S.fut.pop();
+  S.hist.push(f.map(([i])=>[i,S.cells[i]]));f.forEach(([i,v])=>S.cells[i]=v);afterChange();}
+// keyboard: Ctrl+Z (⌘Z) 一手戻す, Ctrl+Y (Ctrl+Shift+Z, ⌘⇧Z) やり直す; only on the garden, not while typing or with a dialog open
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||view!=='game'||!S)return;
+  const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(document.querySelector('dialog[open]'))return;
+  const k=e.key.toLowerCase();
+  if(k==='z'&&!e.shiftKey){e.preventDefault();undo();}
+  else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo();}});
 function pauseGame(){
   if(!S||S.done||!S.started||S.tut||S.chal)return;   // 今日の庭 has no 休憩
   S.started=false;stopClock();save();Sound.hold(true);   // the music rests only during 休憩
@@ -4867,11 +4893,13 @@ const chalLockNote=dan=>{const D=DAN[dan];return !sizeOpen(D.N)?LOCK_SIZE[D.N]:D
 const chalReadyToPlay=()=>hasPlayed();
 function openChal(dan){const r=chalLocal().r;chalSel=dan||[1,2,3,4,5,6].find(i=>chalOpen(i)&&!(r[i]&&r[i].done))||1;
   closeSheet();if(pick.open)closePick();hideVeilIfWin();
+  store.set('sekitei:chalSeen',chalDay());chalBtnMark();   // this day's 今日の庭 has been looked at: the badge goes
   showView('chal');chalRender();chalReady.then(()=>{const fresh=chalSubDay===chalDay();chalSub();if(fresh&&chalDb&&chalDb.refresh)chalDb.refresh();});track('chal_open',{});}
 // leaving a solved garden's card for the page: the card comes back when the garden is shown again (tap on the board)
 function hideVeilIfWin(){if(S&&S.done&&!$('veil').hidden&&$('veilCard').classList.contains('win')){hideVeil();setMsg('庭をタップすると、「整いました」の画面に戻ります。');}}
-function chalBtnMark(){const b=$('topChal');if(b)b.classList.toggle('new',!chalPlayed(0));}
-chalBtnMark();
+// the badge on 今日の庭: a new day's gardens (3:00) not looked at yet; opening the 今日の庭 page once takes it away
+function chalBtnMark(){const b=$('topChal');if(b)b.classList.toggle('new',store.get('sekitei:chalSeen')!==chalDay());}
+chalBtnMark();setInterval(chalBtnMark,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chalBtnMark();});
 $('topChal').onclick=()=>{if(view==='chal'){toGame();return;}openChal();};
 {const tabs=$('chalTabs');for(let i=1;i<=6;i++){const b=document.createElement('button');b.type='button';b.dataset.dan=i;
   const nm=document.createElement('b');nm.textContent=DAN_NAME[i];const sm=document.createElement('small');sm.textContent=DAN_SHORT[i];b.append(nm,sm);
@@ -4893,7 +4921,7 @@ function chalRender(){
   else if(chalClockBad()){const w=chalClockBad();go.disabled=true;go.textContent=w==='wait'?'確認しています…':'今は挑戦できません';
     note.textContent=w==='wait'?'サーバーの時刻を確かめています。':w==='net'?'サーバーに接続できないため、今は挑戦できません。通信できる場所で、もう一度お試しください。':'この端末の日付または時刻がずれているため、挑戦できません。端末の設定で、日付と時刻を「自動」に戻してください。';}
   else if(att.st){go.disabled=false;go.textContent='つづきから挑戦する';note.textContent='途中の庭は、午前3時になるまでは、いつでも続けられます（3時を過ぎると続けられません）。ただし、時間は挑戦を始めたときから進み続けます（ほかの画面に移ったり、アプリを閉じたりしても止まりません）。';}
-  else{go.disabled=false;go.textContent='挑戦する';{const ul=chalEl('ul','chalrules');['整えた時間がみんなの記録に載ります。','洞察を使うと、1回につき60秒が加わります。','「今日の庭」では「休憩」は使えません。'].forEach(s=>ul.appendChild(chalEl('li','',s)));note.replaceChildren(ul);}}
+  else{go.disabled=false;go.textContent='挑戦する';{const ul=chalEl('ul','chalrules');['整えた時間がみんなの記録に載ります。','「洞察」を使うと、1回につき60秒が加わります。','「休憩」は使えません。'].forEach(s=>ul.appendChild(chalEl('li','',s)));note.replaceChildren(ul);}}
   // みんなの記録: 1位, the middle of everyone, me today; then 1–10位
   const box=$('chalRec');box.textContent='';
   const Y=chalView==='y'&&!!chalDb;if(Y)chalSubY();
@@ -5082,10 +5110,9 @@ const Login=(()=>{
   $('recDel').onclick=()=>{
     $('askTitle').textContent='記録を削除';phrase($('askText'),'これまでの記録を削除しますか？');
     {const list=(hd,items)=>{const u=chalEl('ul');for(const t of items)u.appendChild(chalEl('li','',t));return [chalEl('p','delhd',hd),u];};
-      $('askNote').replaceChildren(
-        ...list(loginSigned?'削除される記録（この端末とアカウント）':'削除される記録（この端末）',['すべての庭の最短クリア時間と回数','今日の庭の記録']),
-        ...list('残る記録',['選べるようになった庭の様式（石20・難しいなど）','今日の庭の挑戦状況（本日挑戦した段）','今日の庭で使う名前','みんなの記録に載った順位',...(loginSigned?['ほかの端末に保存した記録']:[])]),
-        chalEl('p','delend','削除した記録は元に戻せません。'));}
+      $('askNote').replaceChildren(chalEl('p','delend','削除した記録は元に戻せません。'),
+        ...list('削除される記録',['今日の庭の記録','すべての庭の最短クリア時間と回数']),
+        ...list('残る記録',['みんなの記録に載った順位','今日の庭の挑戦状況','今日の庭で使う名前','選べるようになった庭の様式']));}
     $('askYes').textContent='削除する';$('askNo').textContent='やめる';
     askDo=async()=>{const signed=loginSigned;
       if(signed){try{clearTimeout(pushT);pushT=null;if(running)await running;await call('account',{method:'DELETE'});}
