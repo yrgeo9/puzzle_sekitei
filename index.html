@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-mp1SSBMWrUQDA6DGhe/uLWqBdGZKf/MA9rSv9nU5HjY=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-96eeYomOllUsC4KwjTUsg8liabtKOptyW+fDxzXnIjE=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -327,7 +327,19 @@ aside p{margin:0}
 .card.start .startgo.guidego{align-self:stretch;justify-content:center;padding:10px 12px;font-size:15.5px;letter-spacing:.08em}.card .guideskip{margin-top:-2px}
 .winbtns{width:100%;display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;padding-top:11px;margin-top:2px;border-top:1px solid var(--line)}
 .winbtns.top{padding-top:0;margin-top:4px;border-top:0}
-.winbtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:14.5px;letter-spacing:.04em;justify-content:center;white-space:nowrap}
+.winbtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:min(14.5px,4vw);letter-spacing:.04em;justify-content:center;white-space:nowrap}
+.card.win .coach .btn{white-space:nowrap;font-size:min(14.5px,3.8vw)}
+/* 整いました on a short screen (fitCard): the same card, tighter */
+.card.win.tight{padding:11px 12px 10px;gap:6px}
+.card.win.tight h3{font-size:20px}
+.card.win.tight .wintotal{font-size:21px}
+.card.win.tight .winmeta{line-height:1.45}
+.card.win.tight .coach{padding:7px 10px}
+.card.win.tight .coach b{font-size:14px;line-height:1.4}
+.card.win.tight .coach span{font-size:12px;line-height:1.5}
+.card.win.tight .coach .btn{margin-top:6px;padding:6px}
+.card.win.tight .winbtns .btn{padding:6px 4px}
+.card.win.tight .winbtns{padding-top:8px}
 .spinner{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);border-top-color:var(--ink);animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -1413,8 +1425,8 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .cell.focus.moss:not(.clue){background:rgba(111,154,74,.28)}
 .cell.clue.focus.moss .mo{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--hl)}
 /* 整いました: the two ways on */
-#sameBtn,#nextBtn{white-space:normal;line-height:1.35;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}   /* what it does, and under it (smaller, fainter) the style or 「ルールを選びなおす」; a long style name may take two lines */
-#sameBtn .wb-s,#nextBtn .wb-s{font-size:.84em;opacity:.72;letter-spacing:.02em;font-weight:inherit}
+#sameBtn,#nextBtn,#chalBack,#usualBtn{white-space:normal;line-height:1.35;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}   /* what it does, and under it (smaller, fainter) the style or 「ルールを選びなおす」; a long style name may take two lines */
+#sameBtn .wb-s,#nextBtn .wb-s,#chalBack .wb-s,#usualBtn .wb-s{font-size:.84em;opacity:.72;letter-spacing:.02em;font-weight:inherit}
 
 
 /* the first 石20 garden: two stones in every row and column */
@@ -4493,9 +4505,17 @@ function chalGoneAsk(){const dan=chalGone&&chalGone.dan;chalGone=null;
 // ---- veil / win ----
 // solid = the garden is covered completely (loading / before start); otherwise the board shows through
 function showVeil(html,solid){$('veilCard').className='card';$('veilCard').innerHTML=tw(html);$('veil').classList.toggle('solid',!!solid);$('veil').hidden=false;fitCard();}
-function fitCard(){const c=$('veilCard');if(!c)return;c.style.transform='';if($('veil').hidden||c.classList.contains('start'))return;
-  const r=c.getBoundingClientRect(),vw=document.documentElement.clientWidth,m=8;let d=0;
-  if(r.right>vw-m)d=vw-m-r.right;if(r.left+d<m)d=m-r.left;if(Math.abs(d)>.5)c.style.transform=`translateX(${Math.round(d)}px)`;}
+function fitCard(){const c=$('veilCard');if(!c)return;c.style.transform='';c.classList.remove('tight');c.style.maxHeight='';c.style.overflowY='';
+  if($('veil').hidden||c.classList.contains('start'))return;
+  fitGarden();   // the card's words may make the page under it taller: the garden is fitted again first, so the page still ends at the window's bottom
+  const vw=document.documentElement.clientWidth,vh=innerHeight,m=8;
+  // too tall for the screen (a short phone, the コツ box under the time): a tighter layout first, then a scroll inside the card
+  if(c.classList.contains('win')&&c.getBoundingClientRect().height>vh-2*m){c.classList.add('tight');
+    if(c.getBoundingClientRect().height>vh-2*m){c.style.maxHeight=(vh-2*m)+'px';c.style.overflowY='auto';}}
+  const r=c.getBoundingClientRect();let d=0,e=0;
+  if(r.right>vw-m)d=vw-m-r.right;if(r.left+d<m)d=m-r.left;
+  if(r.bottom>vh-m)e=vh-m-r.bottom;if(r.top+e<m)e=m-r.top;   // up and down too: the whole card stays on the screen
+  if(Math.abs(d)>.5||Math.abs(e)>.5)c.style.transform=`translate(${Math.round(d)}px,${Math.round(e)}px)`;}
 // 整いました's time: the record, large; with 洞察, under it (small, faint) the timer's 「10:34(+2:00)」
 function winTimeHtml(){const pen=S.tut?0:Math.min(S.time,(S.hints|0)*CHAL_PENALTY);
   if(!pen)return `<div class="wintotal">${fmt(S.time)}</div>`;
@@ -4527,15 +4547,15 @@ function coachHtml(fresh){if(S.tut||S.chal||S.replay)return '';const key=keyOf(S
   return `<div class="coach"><b>解き方のコツで、決まり手を学んでみませんか？</b><span>よく出る形を覚えておくと、次の一手がぐっと見つけやすくなります。</span><button type="button" class="btn" id="coachBtn">解き方のコツを見る（${sec?sec.dataset.tip:''}）</button></div>`;}
 function showWin(again){
   setTime();
-  showVeil(`<h3>整いました</h3>${gardenHead()}${winTimeHtml()}${S.replay?`<p class="replaynote">${REPLAY_NOTE}</p>`:''}
+  showVeil(`<h3>整いました</h3>${gardenHead()}${winTimeHtml()}${S.replay?`<p class="replaynote">${REPLAY_NOTE}</p>`:''}${S.chal?chalWinHtml():''}
     <div class="winbtns top"><button type="button" class="btn" id="viewBtn">庭を眺める</button><button type="button" class="btn" id="shareBtn">共有</button></div>
-    ${coachHtml(!again)}${S.chal?`${chalWinHtml()}<div class="winbtns"><button type="button" class="btn primary" id="chalBack">今日の庭へ戻る</button></div>`:`<div class="winbtns"><button type="button" class="btn primary" id="sameBtn"><span class="wb-h">同じ様式で続ける</span><span class="wb-s">${styleParts(S.N,S.toro,S.diff).map(s=>s.replace(/（.*?）/,'')).join('・')}</span></button><button type="button" class="btn primary" id="nextBtn"><span class="wb-h">違う様式で続ける</span><span class="wb-s">ルールを選びなおす</span></button></div>`}`);
+    ${coachHtml(!again)}${S.chal?`<div class="winbtns"><button type="button" class="btn primary" id="chalBack"><span class="wb-h">今日の庭へ</span><span class="wb-s">段の一覧に戻る</span></button><button type="button" class="btn primary" id="usualBtn"><span class="wb-h">いつもの庭へ</span><span class="wb-s">様式を選んで遊ぶ</span></button></div>`:`<div class="winbtns"><button type="button" class="btn primary" id="sameBtn"><span class="wb-h">同じ様式で続ける</span><span class="wb-s">${styleParts(S.N,S.toro,S.diff).map(s=>s.replace(/（.*?）/,'')).join('・')}</span></button><button type="button" class="btn primary" id="nextBtn"><span class="wb-h">違う様式で続ける</span><span class="wb-s">ルールを選びなおす</span></button></div>`}`);
   $('veilCard').classList.add('win');fitCard();
   const text=shareText(),url=shareUrl();
   $('shareBtn').onclick=()=>{const b=$('shareBtn');track('share',{content_type:'result',method:typeof navigator.share==='function'?'share_sheet':'copy',...gardenParams()});
     shareOrCopy(text+'\n'+url,()=>{b.textContent='コピーしました';setTimeout(()=>{if(b.isConnected)b.textContent='共有';},2000);});};
   // 同じ様式で続ける: no popup, a new garden of the same size and difficulty
-  if(S.chal){$('chalBack').onclick=()=>openChal(S.chal);}else{
+  if(S.chal){$('chalBack').onclick=()=>openChal(S.chal);$('usualBtn').onclick=()=>openPick(false);}else{
   $('sameBtn').onclick=()=>{if(isDaySeed(S.seed)){const q=savedPick()||curPick();store.set('sekitei:pick',{...q,size:S.N,diff:S.diff,toro:!!S.toro});}
     track('garden_select',{...gardenParams(),mode:'same_style'});
     start(S.N,S.diff,randomSeed(S.N,S.diff),true);};
@@ -4783,11 +4803,13 @@ function chalDone(){const dan=S.chal,sec=Math.min(86399,Math.max(1,Math.floor(S.
   const day=S.cd||chalDay();chalMark(dan,{st:1,done:1});chalHistSet(day,dan,{sec,h});chalBtnMark();track('chal_clear',{dan,seconds:sec,hints:h});
   chalSend(dan,sec,day).then(ok=>{if(!ok&&chalDb)toast('記録を送れませんでした。この端末には残っています。',4000);});}
 // the 整いました card of a 今日の庭 garden
+// with 洞察: a second line 「（洞察○回分の m:ss を含む）」
+const chalHintNote=()=>S.hints?`<br>（洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含む）`:'';
 function chalWinHtml(){const dan=S.chal;
   if(chalLate()){const [y,m,d]=S.cd.split('-').map(Number);   // finished after 3:00: it went into that day's みんなの記録
-    return `<p class="chalwin">${m}月${d}日の${DAN_NAME[dan]}の記録として、みんなの記録に載せました。${S.hints?`<br>洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含みます`:''}</p>`;}
+    return `<p class="chalwin">${m}月${d}日の${DAN_NAME[dan]}の記録として、みんなの記録に載せました${chalHintNote()}</p>`;}
   const b=chalBadges(dan),r=S.hints?null:chalRank(dan);
-  return `<p class="chalwin">${r?`今日の${DAN_NAME[dan]}で ${r.rank}位 / ${r.n}人（上位${r.pct}%）`:'みんなの記録に載せました。'}${S.hints?`<br>洞察${S.hints}回分の ${fmt(S.hints*CHAL_PENALTY)} を含みます`:''}</p>`
+  return `<p class="chalwin">${r?`今日の${DAN_NAME[dan]}で ${r.rank}位 / ${r.n}人（上位${r.pct}%）`:'みんなの記録に載せました'}${chalHintNote()}</p>`
     +(b.length?`<div class="winbadges">${b.map(([t,c])=>`<span class="chalbadge ${c}">${t}</span>`).join('')}</div>`:'');}
 // a 段 can be played once its style is open in 庭の様式 (石8つ・石20・灯籠あり・難しい, opened step by step as gardens are solved)
 const chalOpen=dan=>{const D=DAN[dan];return sizeOpen(D.N)&&(!D.t||OPEN.toro)&&(!D.d||OPEN.hard);};

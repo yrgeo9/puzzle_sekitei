@@ -295,7 +295,19 @@ aside p{margin:0}
 .card.start .startgo.guidego{align-self:stretch;justify-content:center;padding:10px 12px;font-size:15.5px;letter-spacing:.08em}.card .guideskip{margin-top:-2px}
 .winbtns{width:100%;display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;padding-top:11px;margin-top:2px;border-top:1px solid var(--line)}
 .winbtns.top{padding-top:0;margin-top:4px;border-top:0}
-.winbtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:14.5px;letter-spacing:.04em;justify-content:center;white-space:nowrap}
+.winbtns .btn{flex:1 1 0;min-width:0;padding:8px 4px;font-size:min(14.5px,4vw);letter-spacing:.04em;justify-content:center;white-space:nowrap}
+.card.win .coach .btn{white-space:nowrap;font-size:min(14.5px,3.8vw)}
+/* 整いました on a short screen (fitCard): the same card, tighter */
+.card.win.tight{padding:11px 12px 10px;gap:6px}
+.card.win.tight h3{font-size:20px}
+.card.win.tight .wintotal{font-size:21px}
+.card.win.tight .winmeta{line-height:1.45}
+.card.win.tight .coach{padding:7px 10px}
+.card.win.tight .coach b{font-size:14px;line-height:1.4}
+.card.win.tight .coach span{font-size:12px;line-height:1.5}
+.card.win.tight .coach .btn{margin-top:6px;padding:6px}
+.card.win.tight .winbtns .btn{padding:6px 4px}
+.card.win.tight .winbtns{padding-top:8px}
 .spinner{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);border-top-color:var(--ink);animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -1381,8 +1393,8 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .cell.focus.moss:not(.clue){background:rgba(111,154,74,.28)}
 .cell.clue.focus.moss .mo{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--hl)}
 /* 整いました: the two ways on */
-#sameBtn,#nextBtn{white-space:normal;line-height:1.35;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}   /* what it does, and under it (smaller, fainter) the style or 「ルールを選びなおす」; a long style name may take two lines */
-#sameBtn .wb-s,#nextBtn .wb-s{font-size:.84em;opacity:.72;letter-spacing:.02em;font-weight:inherit}
+#sameBtn,#nextBtn,#chalBack,#usualBtn{white-space:normal;line-height:1.35;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}   /* what it does, and under it (smaller, fainter) the style or 「ルールを選びなおす」; a long style name may take two lines */
+#sameBtn .wb-s,#nextBtn .wb-s,#chalBack .wb-s,#usualBtn .wb-s{font-size:.84em;opacity:.72;letter-spacing:.02em;font-weight:inherit}
 
 
 /* the first 石20 garden: two stones in every row and column */
