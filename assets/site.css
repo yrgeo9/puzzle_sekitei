@@ -517,6 +517,9 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalcard h3::before{content:"";width:5px;height:5px;background:var(--shu);flex-shrink:0}
 .chalcard h3 em{margin-left:auto;font-style:normal;font-family:var(--body);font-weight:400;font-size:13.5px;letter-spacing:.04em;color:var(--muted)}
 .chalsel{align-items:center;text-align:center;border-top:3px solid var(--ink)}
+/* the chosen 段 and みんなの記録: one frame (the 段's card runs on into the records, with a line between) */
+.chalsel{border-bottom:0;border-radius:6px 6px 0 0}
+.chalsel+.chalcard{margin-top:-16px;border-top:1px dashed var(--line);border-radius:0 0 6px 6px}
 .chalselname{margin:0;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.2em;padding-left:.2em}
 .chalsel #chalStyle{margin-top:-8px}
 .chalbadges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -524,8 +527,13 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalbadge{font-size:13.5px;letter-spacing:.06em;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--moss) 14%,transparent);color:var(--moss);font-weight:700}
 .chalbadge.shu{background:color-mix(in srgb,var(--shu) 11%,transparent);color:var(--shu)}
 .chalgo{justify-content:center;padding:14px;font-size:18px;letter-spacing:.2em;width:100%;max-width:360px}
+.chalgo{flex-direction:column;gap:2px;height:56px;padding-top:0;padding-bottom:0;line-height:1.2}   /* 挑戦する and 本日は挑戦済み（2 lines）: the same height */
+.chalgo small{font-size:12.5px;letter-spacing:.06em;line-height:1.2}   /* 本日は挑戦済み / （午前3時に更新） */
 .chalgo:disabled{opacity:1;background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default;box-shadow:none}
 .chalnote{margin:-6px 0 0;color:var(--muted);line-height:1.6;font-size:13.5px}
+.chalnote:empty{display:none}
+.chalnote ul.chalrules{display:inline-block;margin:0;padding-left:1.2em;text-align:left}   /* the three notes under 挑戦する, as a list */
+.chalnote ul.chalrules li{margin:0}
 /* stat tiles */
 .chaltiles{display:grid;gap:8px}
 .chaltiles.three{grid-template-columns:repeat(3,1fr)}
@@ -558,6 +566,9 @@ html.tabview aside[data-tab="chal"] section#chalTop{display:flex!important}
 .chalempty{color:var(--muted);font-size:14.5px;margin:4px 0;text-align:center;line-height:1.8;white-space:pre-line}
 .chalwarn{color:var(--shu);font-size:13.5px;margin:0;text-align:center}
 #chalRec,#chalMine{display:flex;flex-direction:column;gap:14px}
+/* あなたの記録: 今日の庭の記録 and すべての庭の記録 in one frame, under one big heading */
+.mycard .myhead{margin:0;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:.16em;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.mycard h3.mysub{margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
 /* あなたの記録 */
 .chalpart{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .chalsub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;letter-spacing:.06em}
