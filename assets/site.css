@@ -415,8 +415,7 @@ html:not(.tabview):not(.doc) .sitefoot>div{display:inline;margin:0 0 0 12px!impo
 .intro{border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);padding:0;
   width:min(440px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;box-sizing:border-box;
   box-shadow:0 30px 60px -24px rgba(40,30,10,.4)}
-.intro::before{content:"";display:block;height:10px;background:var(--sand);background-image:repeating-linear-gradient(0deg,transparent 0 2px,var(--rake) 2px 3px);border-bottom:1px solid var(--line)}
-.intro-x{position:absolute;top:16px;right:10px;z-index:1}
+.intro-x{position:absolute;top:6px;right:10px;z-index:1}
 .intro-x:hover{color:var(--ink)}
 .intro::backdrop{background:rgba(40,36,28,.35)}
 .intro-body{padding:20px 22px 20px;display:flex;flex-direction:column;gap:12px}
@@ -448,8 +447,8 @@ aside .intro-rules{margin:0 0 8px}
   .ipage .intro-rules{gap:10px;padding:4px 0}
   .ipage .intro-rules li{grid-template-columns:58px minmax(0,1fr);gap:12px}
   .ipage .intro-rules .mini{grid-template-columns:repeat(var(--c),calc(54px / var(--c)))}
-  .ipage .intro-rules .mini.toro{grid-template-columns:repeat(var(--c),18px)}
-  .ipage .intro-rules li.torule{grid-template-columns:72px minmax(0,1fr)}
+  .ipage .intro-rules .mini.toro{grid-template-columns:repeat(var(--c),15px)}
+  .ipage .intro-rules li.torule{grid-template-columns:80px minmax(0,1fr)}
   .ipage .intro-rules b{font-size:15.5px;line-height:1.45}
   .ipage .intro-rules span{font-size:13.5px;line-height:1.5}
   .ipage .legend{font-size:14.5px}
@@ -468,8 +467,8 @@ aside .intro-rules{margin:0 0 8px}
 .mini i.x::after{rotate:-45deg}
 .mini.lit i.m{background:var(--sand);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='5' viewBox='0 0 44 5' preserveAspectRatio='none'%3E%3Cpath d='M0 -10.5Q11 -16 22 -10.5T44 -10.5M0 -5.5Q11 -11 22 -5.5T44 -5.5M0 -0.5Q11 -6 22 -0.5T44 -0.5M0 4.5Q11 -1 22 4.5T44 4.5M0 9.5Q11 4 22 9.5T44 9.5M0 14.5Q11 9 22 14.5T44 14.5M0 19.5Q11 14 22 19.5T44 19.5' fill='none' stroke='%23e2ddd1' stroke-width='1'/%3E%3C/svg%3E");background-size:44px 5px}
 .mini.lit{background-image:linear-gradient(color-mix(in srgb,var(--moss) 20%,transparent),color-mix(in srgb,var(--moss) 20%,transparent)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='5' viewBox='0 0 44 5' preserveAspectRatio='none'%3E%3Cpath d='M0 -10.5Q11 -16 22 -10.5T44 -10.5M0 -5.5Q11 -11 22 -5.5T44 -5.5M0 -0.5Q11 -6 22 -0.5T44 -0.5M0 4.5Q11 -1 22 4.5T44 4.5M0 9.5Q11 4 22 9.5T44 9.5M0 14.5Q11 9 22 14.5T44 14.5M0 19.5Q11 14 22 19.5T44 19.5' fill='none' stroke='%23e2ddd1' stroke-width='1'/%3E%3C/svg%3E");background-size:auto,44px 5px}
-.mini.toro{grid-template-columns:repeat(var(--c),22px)}
-.intro-rules li.torule{grid-template-columns:88px minmax(0,1fr)}
+.mini.toro{grid-template-columns:repeat(var(--c),19px)}
+.intro-rules li.torule{grid-template-columns:100px minmax(0,1fr)}
 .mini i.r{background:color-mix(in srgb,var(--moss) 18%,transparent)}
 .mini.toro i.r{background:rgba(246,206,72,.36)}
 .mini i.l{display:block}.mini i.l svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -698,7 +697,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics .basicslead{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:basic}
 .basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;counter-increment:basic;position:relative;padding-left:34px}
-.basics li::before{content:counter(basic,cjk-ideographic);position:absolute;left:0;top:0;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1}   /* 一・二・三 in a ring */
+.basics li::before{content:counter(basic,cjk-ideographic);position:absolute;left:0;top:0;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--shu);border-radius:50%;background:var(--shu);color:#fff;font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1}   /* 一・二・三 in a ring */
 .basics li+li::before{top:12px}
 .basics li b{display:block}
 .basics li span{display:block;color:var(--muted);font-size:13.5px}
@@ -730,7 +729,7 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .patintro .patpair{gap:16px}
 .patrow{counter-increment:tip;display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .patrow > .pattitle{order:-2;display:flex;align-items:flex-start;gap:9px;margin:0;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.55;letter-spacing:.04em;color:var(--ink)}
-.patrow > .pattitle::before{content:counter(tip,cjk-ideographic);flex:none;display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 4px;margin-top:0;border:1.5px solid var(--shu);border-radius:999px;background:var(--panel);color:var(--shu);font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1}   /* 一・二・三 in a ring, like the 決まりごと */
+.patrow > .pattitle::before{content:counter(tip,cjk-ideographic);flex:none;display:grid;place-items:center;box-sizing:border-box;min-width:24px;height:24px;padding:0 4px;margin-top:0;border:1.5px solid var(--shu);border-radius:999px;background:var(--shu);color:#fff;font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1}   /* 一・二・三 in a ring, like the 決まりごと */
 .patrow > .tags{order:-1;padding-left:31px}
 .patrow .patpair{margin-top:2px}
 @media (max-width:420px){.patrow{padding:12px 10px 14px}.patrow > .pattitle{font-size:14px}}
@@ -819,8 +818,6 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
   aside{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:80%;overflow:hidden;display:flex;flex-direction:column;
     background:var(--panel);border-radius:6px 6px 0 0;box-shadow:0 -10px 30px -12px rgba(40,30,10,.3);width:auto;max-width:none;margin-top:0;justify-self:stretch;
     padding:0;transform:translateY(105%);visibility:hidden}
-  aside::before{content:"";flex:none;display:block;height:6px;
-    background:var(--sand);background-image:repeating-linear-gradient(0deg,transparent 0 2px,var(--rake) 2px 3px)}
   .sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:28px;
     padding:18px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
   aside :is(section,.adslot) + section{border-top:0;padding-top:0}
@@ -1437,7 +1434,7 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .card .tensub{margin:0;text-align:center;line-height:1.7}
 .tennote{margin-top:2px;font-size:13.5px!important;color:var(--muted);opacity:.85}
 @media (max-width:820px){.tenrule{font-size:15.5px}.mini.tenmini{grid-template-columns:repeat(10,12px)}}
-.torofig .mini.toro{grid-template-columns:repeat(4,30px)}
+.torofig .mini.toro{grid-template-columns:repeat(5,26px)}
 
 /* the first screen: a 石6つ garden solved one move at a time */
 #gateBoard .gb-cell{fill:var(--sand);stroke:color-mix(in srgb,var(--curb-dk) 55%,transparent);stroke-width:.6}
@@ -1528,25 +1525,38 @@ aside section[data-tab="rules"] .legend{row-gap:14px}
 aside section[data-tab="rules"] .basics{margin-top:0;border-radius:10px}   /* 迷ったときは: the same gap and corners as the cards above */   /* 所作: a little more air between the rows */
 aside section[data-tab="rules"]:has(.basics){border-top:0!important;padding-top:0!important}
 aside section#rulesTop,html.tabview aside section#rulesTop{border-top:1px solid var(--line)!important;padding-top:18px!important}   /* the first card: html.tabview takes the top line off #rulesTop, so it is put back here */
-aside .intro-rules{counter-reset:rule;gap:0}
-aside .intro-rules li{counter-increment:rule;grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:10px;padding:16px 0;border-top:1px dashed var(--line)}
-aside .intro-rules li:first-child{border-top:0;padding-top:6px}
-aside .intro-rules li>:first-child{justify-self:center;width:max-content;margin-inline:auto}
-aside .intro-rules .cntfig{padding-left:21px}   /* as wide as the row numbers on its right (18px + 3px gap), so its board sits on the same centre as the other two */
-aside .intro-rules li>div:last-child>b::before{content:counter(rule,cjk-ideographic);display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;margin-right:8px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-size:13.5px;line-height:1;vertical-align:2px}
-aside .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
-aside .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
+aside .intro-rules,.gate-learn .intro-rules{counter-reset:rule;gap:0}
+aside .intro-rules li,.gate-learn .intro-rules li{counter-increment:rule;grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:10px;padding:16px 0;border-top:1px dashed var(--line)}
+aside .intro-rules li:first-child,.gate-learn .intro-rules li:first-child{border-top:0;padding-top:6px}
+aside .intro-rules li>:first-child,.gate-learn .intro-rules li>:first-child{justify-self:center;width:max-content;margin-inline:auto}
+aside .intro-rules .cntfig,.gate-learn .intro-rules .cntfig{padding-left:21px}   /* as wide as the row numbers on its right (18px + 3px gap), so its board sits on the same centre as the other two */
+aside .intro-rules li>div:last-child>b::before,.gate-learn .intro-rules li>div:last-child>b::before{content:counter(rule,cjk-ideographic);display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;margin-right:8px;border:1.5px solid var(--shu);border-radius:50%;background:var(--shu);color:#fff;font-size:13.5px;line-height:1;vertical-align:2px}
+aside .intro-rules .mini[style*="--c:5"]:not(.toro),.gate-learn .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
+aside .intro-rules .mini[style*="--c:5"] i.m,.gate-learn .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
+/* 追加の決まりごと（石20・灯籠）: no numbers */
+:root .exhead{margin-top:18px}
+:root aside .intro-rules.exrules{counter-reset:none}
+:root .exrules li.tenli{grid-template-columns:104px minmax(0,1fr)}
+:root .exrules .mini.tenmini{grid-template-columns:repeat(10,12px);border-width:3px}
+:root .exrules .mini.toro{grid-template-columns:repeat(5,24px)}
+:root aside .intro-rules.exrules li>div:last-child>b::before{content:none;display:none}
+:root .exrules li>div:first-child{justify-self:start}
 
 /* 設定 in the header menu (a gear), and the language (設定 and the first screen's top right) */
 #topSnd{display:none!important}
 .topset{display:inline-flex;align-items:center}
 .topset svg.gear{width:17px;height:17px;flex:none;margin-right:7px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-.langrow{display:flex;gap:8px;margin-top:6px}
-.langopt{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;background:var(--panel)}
-.langopt.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.langrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+/* the same shape as the switches above (.toggle): small corners, the display face, the same height */
+.langopt{display:inline-flex;align-items:center;justify-content:center;min-width:104px;box-sizing:border-box;padding:5px 12px;line-height:1.55;
+  font-family:var(--display);font-weight:500;font-size:15.5px;letter-spacing:.06em;border:1px solid var(--line);border-radius:2px;color:var(--ink);text-decoration:none;background:var(--panel)}
+.langopt.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 a.langopt:hover{border-color:var(--ink)}
-.langsw{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:60;font:500 12.5px/1 var(--body);letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none}
+.langsw{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:60;font:500 12.5px/1 var(--body);letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none}
 .langsw:hover{border-color:var(--ink)}
+/* while the first screen is open, only it scrolls, and its scrollbar sits at the window's edge
+   (the page keeps a strip for its own scrollbar, html scrollbar-gutter:stable; not while the first screen covers it) */
+html:has(#gate:not([hidden])),html.gateopen{overflow:hidden;scrollbar-gutter:auto}
 
 /* ==== static pages (遊び方・コツ・規約等) ==== */
 :root{color-scheme:light}
