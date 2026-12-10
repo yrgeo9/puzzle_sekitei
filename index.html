@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-aiLPzSLvXE5DHFVd3RTL952QCVfuucGTN91VK60zW64=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-r3d4YBrQJYJYWM38T7JAzxHmMajRtteEpG9edHPmdGU=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -23,6 +23,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://puzzle-sekitei.jp/">
+<link rel="alternate" hreflang="ja" href="https://puzzle-sekitei.jp/">
+<link rel="alternate" hreflang="en" href="https://puzzle-sekitei.jp/en/">
+<link rel="alternate" hreflang="x-default" href="https://puzzle-sekitei.jp/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
@@ -742,6 +745,9 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics .bfig figcaption{font-size:11.5px;letter-spacing:.04em}
 .basics .bfig .goalarrow{margin-bottom:16px;font-size:14.5px}
 @media (max-width:360px){.basics .bfig .mini{grid-template-columns:repeat(var(--c),17px)}}
+/* the one-row figures (6 cells, two of them side by side) fit the narrow column: smaller cells */
+.basics .bfig .mini[style*="--c:6"]{grid-template-columns:repeat(6,16px)}
+@media (max-width:360px){.basics .bfig .mini[style*="--c:6"]{grid-template-columns:repeat(6,13px)}}
 .card .drillnote{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
 /* a group of tips: a heading with a rule running out to the right */
 .patgroup{display:flex;align-items:center;gap:10px;margin:18px 0 0;line-height:1.5;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.08em;color:var(--shu)}
@@ -1524,11 +1530,14 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-learn .intro-rules{margin:0 0 8px;padding-left:0}
 .gate-learn .basics{margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){.gate-learn{animation:none}}
-/* the introduction video (first screen, 「石庭ぱずる」とは): muted, looping while in view; 音を出す turns its sound on */
+/* the introduction video (first screen, 「石庭ぱずる」とは): its still, with a play button; it plays (with sound) only when pressed */
 .gate-video{position:relative;margin:16px auto 0;width:min(100%,280px);aspect-ratio:9/16;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfaf7}
 .gate-video video{display:block;width:100%;height:100%;object-fit:cover}
-.gate-vsnd{position:absolute;right:8px;bottom:8px;font:inherit;font-size:12.5px;line-height:1.4;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer}
-.gate-vsnd[aria-pressed="true"]{border-color:var(--ink)}
+.gate-vplay{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:rgba(31,31,28,.06);cursor:pointer}
+.gate-vplay svg{width:68px;height:68px;padding:16px 14px 16px 18px;border-radius:50%;background:rgba(31,31,28,.78);fill:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
+.gate-vplay:hover svg{transform:scale(1.06)}
+.gate-vplay:focus-visible{outline:2px solid var(--shu);outline-offset:-4px}
+.gate-vplay[hidden]{display:none}
 .gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
 .gate-foot a{color:inherit;text-underline-offset:3px}
 .gate-foot a+a::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line);text-decoration:none}
@@ -1562,6 +1571,17 @@ aside .intro-rules .cntfig{padding-left:21px}   /* as wide as the row numbers on
 aside .intro-rules li>div:last-child>b::before{content:counter(rule,cjk-ideographic);display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;margin-right:8px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-size:13.5px;line-height:1;vertical-align:2px}
 aside .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
 aside .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
+
+/* 設定 in the header menu (a gear), and the language (設定 and the first screen's top right) */
+#topSnd{display:none!important}
+.topset{display:inline-flex;align-items:center}
+.topset svg.gear{width:17px;height:17px;flex:none;margin-right:7px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.langrow{display:flex;gap:8px;margin-top:6px}
+.langopt{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;background:var(--panel)}
+.langopt.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+a.langopt:hover{border-color:var(--ink)}
+.langsw{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:60;font:500 12.5px/1 var(--body);letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none}
+.langsw:hover{border-color:var(--ink)}
 </style>
 <style>
 :root{color-scheme:light}
@@ -1605,7 +1625,7 @@ button{touch-action:manipulation}
       <span class="seal" aria-hidden="true">石</span>
       <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
-    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn"><span class="gl">いつもの庭</span><span class="gl gl-alt" aria-hidden="true">庭へ戻る</span></button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
+    <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button><button class="btn topset" type="button" data-jump="soundTop"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg><span>設定</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn"><span class="gl">いつもの庭</span><span class="gl gl-alt" aria-hidden="true">庭へ戻る</span></button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
 <dialog class="intro pick" id="pick" aria-labelledby="pickTitle">
   <button type="button" class="close intro-x" id="pickX" aria-label="閉じる">×</button>
@@ -1897,6 +1917,8 @@ button{touch-action:manipulation}
         <div class="optrow"><button type="button" class="toggle" id="optErr" aria-pressed="true"><span>誤りを示す</span><b>入</b></button>
           <p class="small">切にすると、石を置き終えたときだけ示します。</p></div>
       </div>
+      <h3 class="sethead">言語</h3>
+      <div class="langrow" role="group" aria-label="言語"><span class="langopt on" aria-current="true">日本語</span><a class="langopt" href="en/index.html" hreflang="en" lang="en">English</a></div>
     </section>
     <!-- no ad on 規約等: it sits above that section, and the tab views hide it there -->
     <div class="adslot" data-ad="sheet"><span class="adlabel">広告</span><div class="adbox"></div></div>
@@ -2132,6 +2154,7 @@ button{touch-action:manipulation}
   </div>
 </dialog>
 <div class="gate" id="gate" hidden>
+  <a class="langsw" id="langSw" href="en/index.html" hreflang="en" lang="en">English</a>
   <div class="gate-in">
     <div class="brand gate-brand"><span class="seal" aria-hidden="true">石</span><span class="gate-name">石庭ぱずる</span></div>
     <svg class="gate-art gate-garden" viewBox="84 14 152 152" aria-hidden="true">
@@ -2158,8 +2181,8 @@ button{touch-action:manipulation}
         <p class="goalnote">庭に石を置いていくパズルです。<br>3つの<b>決まりごと</b>を守って、石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>
         <div class="goalfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
         <figure class="gate-video">
-          <video id="gateVideo" src="media/intro.mp4" poster="media/intro-poster.jpg" muted loop playsinline preload="none" aria-label="紹介動画（15秒）：石を置いていき、最後の石で庭が整うようす"></video>
-          <button type="button" class="gate-vsnd" id="gateVSnd" aria-pressed="false">音を出す</button>
+          <video id="gateVideo" src="media/intro.mp4" poster="media/intro-poster.jpg" playsinline preload="none" aria-label="紹介動画（15秒）：石を置いていき、最後の石で庭が整うようす"></video>
+          <button type="button" class="gate-vplay" id="gateVPlay" aria-label="紹介動画を再生（15秒・音あり）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
         </figure>
       </section>
       <section>
@@ -5217,15 +5240,13 @@ else{
 
 // ---- the first screen: the drawing is a 石6つ garden (mosses 0 and 1 only, like every 石6つ garden) solved one move at a time, over and over ----
 // It plays only while the first screen is shown; with reduced motion, the solved garden stands still.
-// ---- the introduction video on the first screen: plays (muted) only while it is in view; 音を出す turns its sound on.
-// Out of view (or the first screen left), it pauses and goes quiet again. With reduced motion it waits for its own play button.
+// ---- the introduction video on the first screen: only its still and a play button until it is pressed; then it plays
+// with sound and its own controls. Out of view (or the first screen left) it pauses; at its end the play button returns.
 (function gateVideo(){
-  const v=document.getElementById('gateVideo'),b=document.getElementById('gateVSnd');if(!v||!b)return;
-  const setSnd=on=>{v.muted=!on;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'音を消す':'音を出す';};
-  b.onclick=()=>{setSnd(v.muted);if(!v.muted&&v.paused)v.play().catch(()=>{});};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;v.loop=false;b.hidden=true;return;}
-  if(!('IntersectionObserver' in window))return;
-  new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)v.play().catch(()=>{});else{v.pause();setSnd(false);}}},{threshold:.35}).observe(v);
+  const v=document.getElementById('gateVideo'),b=document.getElementById('gateVPlay');if(!v||!b)return;
+  b.onclick=()=>{b.hidden=true;v.controls=true;v.muted=false;v.play().catch(()=>{b.hidden=false;v.controls=false;});};
+  v.addEventListener('ended',()=>{v.controls=false;v.currentTime=0;b.hidden=false;});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting&&!v.paused)v.pause();},{threshold:.2}).observe(v);
 })();
 (function gateAnim(){
   const g=document.getElementById('gateBoard');if(!g)return;

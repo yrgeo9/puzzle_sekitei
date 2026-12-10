@@ -710,6 +710,9 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics .bfig figcaption{font-size:11.5px;letter-spacing:.04em}
 .basics .bfig .goalarrow{margin-bottom:16px;font-size:14.5px}
 @media (max-width:360px){.basics .bfig .mini{grid-template-columns:repeat(var(--c),17px)}}
+/* the one-row figures (6 cells, two of them side by side) fit the narrow column: smaller cells */
+.basics .bfig .mini[style*="--c:6"]{grid-template-columns:repeat(6,16px)}
+@media (max-width:360px){.basics .bfig .mini[style*="--c:6"]{grid-template-columns:repeat(6,13px)}}
 .card .drillnote{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
 /* a group of tips: a heading with a rule running out to the right */
 .patgroup{display:flex;align-items:center;gap:10px;margin:18px 0 0;line-height:1.5;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.08em;color:var(--shu)}
@@ -1492,11 +1495,14 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-learn .intro-rules{margin:0 0 8px;padding-left:0}
 .gate-learn .basics{margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){.gate-learn{animation:none}}
-/* the introduction video (first screen, 「石庭ぱずる」とは): muted, looping while in view; 音を出す turns its sound on */
+/* the introduction video (first screen, 「石庭ぱずる」とは): its still, with a play button; it plays (with sound) only when pressed */
 .gate-video{position:relative;margin:16px auto 0;width:min(100%,280px);aspect-ratio:9/16;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfaf7}
 .gate-video video{display:block;width:100%;height:100%;object-fit:cover}
-.gate-vsnd{position:absolute;right:8px;bottom:8px;font:inherit;font-size:12.5px;line-height:1.4;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer}
-.gate-vsnd[aria-pressed="true"]{border-color:var(--ink)}
+.gate-vplay{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:rgba(31,31,28,.06);cursor:pointer}
+.gate-vplay svg{width:68px;height:68px;padding:16px 14px 16px 18px;border-radius:50%;background:rgba(31,31,28,.78);fill:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .15s}
+.gate-vplay:hover svg{transform:scale(1.06)}
+.gate-vplay:focus-visible{outline:2px solid var(--shu);outline-offset:-4px}
+.gate-vplay[hidden]{display:none}
 .gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
 .gate-foot a{color:inherit;text-underline-offset:3px}
 .gate-foot a+a::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line);text-decoration:none}
@@ -1530,6 +1536,17 @@ aside .intro-rules .cntfig{padding-left:21px}   /* as wide as the row numbers on
 aside .intro-rules li>div:last-child>b::before{content:counter(rule,cjk-ideographic);display:inline-grid;place-items:center;box-sizing:border-box;width:26px;height:26px;margin-right:8px;border:1.5px solid var(--shu);border-radius:50%;background:var(--panel);color:var(--shu);font-size:13.5px;line-height:1;vertical-align:2px}
 aside .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
 aside .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
+
+/* 設定 in the header menu (a gear), and the language (設定 and the first screen's top right) */
+#topSnd{display:none!important}
+.topset{display:inline-flex;align-items:center}
+.topset svg.gear{width:17px;height:17px;flex:none;margin-right:7px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.langrow{display:flex;gap:8px;margin-top:6px}
+.langopt{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;background:var(--panel)}
+.langopt.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+a.langopt:hover{border-color:var(--ink)}
+.langsw{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:60;font:500 12.5px/1 var(--body);letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);text-decoration:none}
+.langsw:hover{border-color:var(--ink)}
 
 /* ==== static pages (遊び方・コツ・規約等) ==== */
 :root{color-scheme:light}

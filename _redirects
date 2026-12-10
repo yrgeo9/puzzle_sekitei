@@ -22,3 +22,5 @@
 /features /intro/ 301
 /g/:code /?c=:code 302
 /g/:code/ /?c=:code 302
+/en/g/:code /en/?c=:code 302
+/en/g/:code/ /en/?c=:code 302
