@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-HzdCwvGxfxS02euu5Q5IFXZCxw6Lw+z1CtwbQ481vJM=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-aiLPzSLvXE5DHFVd3RTL952QCVfuucGTN91VK60zW64=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -1524,6 +1524,11 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .gate-learn .intro-rules{margin:0 0 8px;padding-left:0}
 .gate-learn .basics{margin:0 0 14px}
 @media (prefers-reduced-motion:reduce){.gate-learn{animation:none}}
+/* the introduction video (first screen, 「石庭ぱずる」とは): muted, looping while in view; 音を出す turns its sound on */
+.gate-video{position:relative;margin:16px auto 0;width:min(100%,280px);aspect-ratio:9/16;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fbfaf7}
+.gate-video video{display:block;width:100%;height:100%;object-fit:cover}
+.gate-vsnd{position:absolute;right:8px;bottom:8px;font:inherit;font-size:12.5px;line-height:1.4;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer}
+.gate-vsnd[aria-pressed="true"]{border-color:var(--ink)}
 .gate-foot{width:100%;margin-top:2px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:13px;line-height:1.7;color:var(--muted);letter-spacing:.04em;animation:gateMenu .8s ease-out 1.8s both}
 .gate-foot a{color:inherit;text-underline-offset:3px}
 .gate-foot a+a::before{content:"\FF5C";display:inline-block;margin:0 6px;color:var(--line);text-decoration:none}
@@ -2152,6 +2157,10 @@ button{touch-action:manipulation}
         <h2>「石庭ぱずる」とは</h2>
         <p class="goalnote">庭に石を置いていくパズルです。<br>3つの<b>決まりごと</b>を守って、石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>
         <div class="goalfig" aria-hidden="true"><figure><div class="mini plain" style="--c:4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tray"><i class="gs"></i><i class="gs"></i><i class="gs"></i><i class="gs"></i></div><figcaption>はじめ</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:4"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><div class="tray"><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i><i class="gs e"></i></div><figcaption>完成</figcaption></figure></div>
+        <figure class="gate-video">
+          <video id="gateVideo" src="media/intro.mp4" poster="media/intro-poster.jpg" muted loop playsinline preload="none" aria-label="紹介動画（15秒）：石を置いていき、最後の石で庭が整うようす"></video>
+          <button type="button" class="gate-vsnd" id="gateVSnd" aria-pressed="false">音を出す</button>
+        </figure>
       </section>
       <section>
         <h2>決まりごと</h2>
@@ -5208,6 +5217,16 @@ else{
 
 // ---- the first screen: the drawing is a 石6つ garden (mosses 0 and 1 only, like every 石6つ garden) solved one move at a time, over and over ----
 // It plays only while the first screen is shown; with reduced motion, the solved garden stands still.
+// ---- the introduction video on the first screen: plays (muted) only while it is in view; 音を出す turns its sound on.
+// Out of view (or the first screen left), it pauses and goes quiet again. With reduced motion it waits for its own play button.
+(function gateVideo(){
+  const v=document.getElementById('gateVideo'),b=document.getElementById('gateVSnd');if(!v||!b)return;
+  const setSnd=on=>{v.muted=!on;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'音を消す':'音を出す';};
+  b.onclick=()=>{setSnd(v.muted);if(!v.muted&&v.paused)v.play().catch(()=>{});};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;v.loop=false;b.hidden=true;return;}
+  if(!('IntersectionObserver' in window))return;
+  new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)v.play().catch(()=>{});else{v.pause();setSnd(false);}}},{threshold:.35}).observe(v);
+})();
 (function gateAnim(){
   const g=document.getElementById('gateBoard');if(!g)return;
   const NS='http://www.w3.org/2000/svg',C=24,X0=88,Y0=18,COLS='654321',ROWS='一二三四五六';
