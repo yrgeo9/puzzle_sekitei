@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ksS/RR3A0115PlfbLPi/a3x+nvUNCMnzCie1lQRhgSk=' 'sha256-Hpq1Duu0U8S5q/YP4CumraVd/Rfd9s+q/eVMunIQz8Q=' 'sha256-HeF8mDGocrYnsW+EA7fHJhe5OvatzXcoa/BqMWY6rII=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-ksS/RR3A0115PlfbLPi/a3x+nvUNCMnzCie1lQRhgSk=' 'sha256-Hi+4ciYNtuZDHLtbXuuBhLca8aC/86xui3kWFLi7+YA=' 'sha256-HeF8mDGocrYnsW+EA7fHJhe5OvatzXcoa/BqMWY6rII=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="Sekitei is a free logic puzzle set in a Japanese zen garden. Place stones so that every row and column has its share, no two stones touch, and each moss number counts the stones around it. Every garden can be solved by logic alone. Plays in your browser on phone or PC, no sign-up.">
@@ -1595,7 +1595,7 @@ a.langopt:hover{border-color:var(--ink)}
 html:has(#gate:not([hidden])),html.gateopen{overflow:hidden;scrollbar-gutter:auto}
 
 /* 英語版：使わない所を隠す */
-html.en .gate-video,html.en #gateLearn,html.en .tutgo,html.en [data-tut],html.en #loginBox,html.en .loginbox,
+html.en .gate-video,html.en #gateLearn,html.en .tutgo,html.en [data-tut],
 html.en [data-tab="tips"],html.en #tipsDesk,html.en [data-tab="terms"],html.en [data-jump="termsTop"],
 html.en .gate-learn .basics,html.en .gate-learn .goalnote span,
 html.en .ad,html.en .adslot,html.en [data-ad]{display:none!important}
@@ -1917,12 +1917,12 @@ button{touch-action:manipulation}
         <h4 class="mysub">Best times</h4><div class="records" id="records"></div>
         <div class="recdel"><button class="btn logindel" type="button" id="recDel">Delete records</button></div></div>
       <div class="chalcard loginbox" id="loginBox" data-state="out" hidden>
-        <h3>記録の引き継ぎ</h3>
-        <p class="small loginlead-out">Googleアカウントでログインすると、記録を保存して、ほかの端末やブラウザでも続きから遊べるようになります。</p>
-        <p class="small loginlead-in">Googleアカウントでログインしています。記録はアカウントに保存され、ほかの端末やブラウザでも続きから遊べます。</p>
-        <button class="gbtn" type="button" id="loginBtn"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Googleでログイン</span></button>
+        <h3>Sync records</h3>
+        <p class="small loginlead-out">Sign in with your Google account to save your records and pick up where you left off on other devices and browsers.</p>
+        <p class="small loginlead-in">You're signed in with your Google account. Your records are saved to it, so you can pick up where you left off on other devices and browsers.</p>
+        <button class="gbtn" type="button" id="loginBtn"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button>
         <p class="small loginmsg" id="loginMsg" role="status" aria-live="polite"></p>
-        <div class="loginacts"><button class="btn" type="button" id="loginOut">ログアウト</button></div>
+        <div class="loginacts"><button class="btn" type="button" id="loginOut">Sign out</button></div>
       </div>
       <div class="chalcard" id="shareTop">
         <h3>Share</h3>
@@ -4744,7 +4744,7 @@ function renderRecords(){
   const table=(d,cap)=>`<div class="recblk"><table class="rectab"><thead><tr><th class="cap">${cap}</th><th>No lanterns</th><th>Lanterns</th></tr></thead><tbody>`
     +[6,8,10].map(N=>`<tr><th>${SIZES[N].name}</th>${cell(rec[N+':'+d])}${cell(rec[N+':'+d+':t'])}</tr>`).join('')+'</tbody></table></div>';
   $('records').innerHTML=table(0,'Normal')+table(1,'Hard')
-    +`<p class="small recnote">* Solving a garden you played recently (even one you left unfinished) does not count.<br>* Your records are kept only on this device. Clearing this site's data (cookies etc.) in your browser deletes them.</p>`;
+    +`<p class="small recnote">* Solving a garden you played recently (even one you left unfinished) does not count.<br>* ${loginSigned?'Your records are also saved to your account.':'Your records are kept only on this device. Clearing this site\'s data (cookies etc.) in your browser deletes them.'}</p>`;
   // 今日の庭 (header button): only for someone who has solved a garden, like the one on the first screen
   const tc=$('topChal');if(tc){const show=hasPlayed()?'':'none';if(tc.style.display!==show){tc.style.display=show;if(typeof fitTitle==='function')fitTitle();}}
 }
@@ -5175,8 +5175,8 @@ const Login=(()=>{
     running=(async()=>{try{const r=await call('records'),d=merge(local(),r&&r.data);apply(d);
         await call('records',{method:'PUT',body:JSON.stringify({data:d})});
         server=d;syncedAt=Date.now();say('in','');}
-      catch(e){if(e===401){say('out','ログインの期限が切れました。もう一度ログインしてください。');return;}
-        say('in','');}})();
+      catch(e){if(e===401){say('out','Your sign-in has expired. Please sign in again.');return;}
+        say('in','Couldn\'t save your records to the server. They\'ll be saved the next time they change.');}})();
     try{await running;}finally{running=null;}
     if(again){again=false;sync();}}
   // a finished garden, a 今日の庭 record, a new style: sent a moment later (several changes go together)
@@ -5192,9 +5192,9 @@ const Login=(()=>{
   const back2=()=>{if(loginSigned&&Date.now()-syncedAt>20000)sync();};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else back2();});
   addEventListener('pageshow',e=>{if(e.persisted)back2();});
-  $('loginBtn').onclick=()=>{$('loginBtn').disabled=true;track('login_start',{});location.href=API+'google/start';};
+  $('loginBtn').onclick=()=>{$('loginBtn').disabled=true;track('login_start',{});location.href=API+'google/start?to=en';};
   $('loginOut').onclick=async()=>{try{await call('logout',{method:'POST'});}catch(e){}
-    clearTimeout(pushT);say('out','ログアウトしました。この端末の記録は、そのまま残ります。');};
+    clearTimeout(pushT);say('out','Signed out. The records on this device stay as they are.');};
   // 記録を削除: the records here (and on the server when signed in); 庭の様式 opened, today's attempts, the name and the
   // gardens marked as played stay, and the person stays signed in
   $('recDel').onclick=()=>{
@@ -5218,9 +5218,9 @@ const Login=(()=>{
     call('config').then(c=>{if(!c||!c.ready)return null;box.hidden=false;return call('me');})
       .then(m=>{if(!m)return;
         if(m.signedIn){box.dataset.state='load';$('loginMsg').textContent='Loading records…';
-          if(back==='ok'){toast('ログインしました。記録を引き継いでいます。',2600);track('login_done',{});}sync();}
-        else{say('out',back==='error'?'ログインできませんでした。時間をおいてもう一度お試しください。':'');
-          if(back==='error')toast('ログインできませんでした',2400);}})
+          if(back==='ok'){toast('Signed in. Syncing your records.',2600);track('login_done',{});}sync();}
+        else{say('out',back==='error'?'Couldn\'t sign in. Please try again later.':'');
+          if(back==='error')toast('Couldn\'t sign in',2400);}})
       .catch(()=>{});
   return {mergeRec,mergeOpen,mergeChal,mergeHist,merge,sync};
 })();

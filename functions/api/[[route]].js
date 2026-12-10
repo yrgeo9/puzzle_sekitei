@@ -13,7 +13,7 @@
 //
 //   GET    /api/config            {ready}        ログインが使えるか（設定がそろっていなければ false）
 //   GET    /api/me                {signedIn}
-//   GET    /api/google/start      Google のログイン画面へ（state・PKCE・nonce を短い Cookie に入れる）
+//   GET    /api/google/start      Google のログイン画面へ（state・PKCE・nonce を短い Cookie に入れる）。?to=en なら英語版（/en/）へ戻す
 //   GET    /api/google/callback   Google から戻る → ログイン状態の Cookie → /?login=ok（失敗は /?login=error）
 //   POST   /api/logout
 //   GET    /api/records           {data, updated}
@@ -190,7 +190,8 @@ export async function onRequest({ request, env }) {
     // ---- Google のログイン画面へ。求める範囲は openid だけ
     if (route === 'google/start' && m === 'GET') {
       const state = random(24), verifier = random(48), nonce = random(24);
-      const flow = await seal({ s: state, v: verifier, n: nonce, e: Math.floor(Date.now() / 1000) + FLOW_MIN * 60 }, secret);
+      const en = url.searchParams.get('to') === 'en';   // the English page (/en/): back there
+      const flow = await seal({ s: state, v: verifier, n: nonce, e: Math.floor(Date.now() / 1000) + FLOW_MIN * 60, ...(en ? { r: 'en' } : {}) }, secret);
       const q = new URLSearchParams({
         client_id: env.GOOGLE_CLIENT_ID, redirect_uri: callback, response_type: 'code', scope: 'openid',
         state, nonce, code_challenge: await sha256(verifier), code_challenge_method: 'S256', prompt: 'select_account',
@@ -199,9 +200,10 @@ export async function onRequest({ request, env }) {
     }
     // ---- Google から戻ったところ: code を ID トークンに換えて確かめ、ログイン状態にする
     if (route === 'google/callback' && m === 'GET') {
-      const fail = () => redirect('/?login=error', [clearFlow]);
       const flow = await unseal(request, FLOW, secret), code = url.searchParams.get('code');
-      if (!flow || !code || url.searchParams.get('state') !== flow.s) return url.searchParams.get('error') ? redirect('/?login=cancel', [clearFlow]) : fail();
+      const home = flow && flow.r === 'en' ? '/en/' : '/';
+      const fail = () => redirect(home + '?login=error', [clearFlow]);
+      if (!flow || !code || url.searchParams.get('state') !== flow.s) return url.searchParams.get('error') ? redirect(home + '?login=cancel', [clearFlow]) : fail();
       const r = await fetch(TOKEN_URL, {
         method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({
@@ -214,7 +216,7 @@ export async function onRequest({ request, env }) {
       const sub = await verifyIdToken(t && t.id_token, env.GOOGLE_CLIENT_ID, flow.n);
       if (!sub) return fail();
       const v = await seal({ u: await userId(sub), e: Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400 }, secret);
-      return redirect('/?login=ok', [clearFlow, sessionCookie(v)]);
+      return redirect(home + '?login=ok', [clearFlow, sessionCookie(v)]);
     }
 
     const uid = await readSession(request, secret);
