@@ -8,8 +8,12 @@
 //
 //   GET  /api/chal?day=YYYY-MM-DD   {day, rows:[{id, name, t:{段:秒}, hidden?}], admin}   その日の記録
 //   POST /api/chal                  {day, name, t:{段:秒}, h:{段:洞察の回数}}   自分の記録（段ごとに最初の1回だけ受け付ける）
-//        始めた時刻が届いている段は、「サーバーの時刻で数えた経過時間＋洞察1回につき60秒」より短い時間にはしない
-//        （端末の時計を戻して時間を縮めることはできない）
+//        時間は「サーバーの時刻で数えた経過時間＋洞察1回につき60秒」（run）より短くしない（端末の時計を戻して時間を縮めることはできない）。
+//        おかしな記録でも、エラーは返さず、いつもどおり受け付けたように答える（本人の一覧にはそのまま載る）。ほかの人には見せない：
+//          ・始めた時刻が届いていない、または申告の時間が run より START_SLACK 秒を超えて長い（解き終わる直前に /start を送った）段は、
+//            疑わしい記録としてその段だけ見せない（chal_shadow）。段ごとの判定は chal_judge に残す（端末ごと、新しい順）
+//          ・疑わしい記録が BAN_RUN 回続く、または直近 BAN_WINDOW 回のうち BAN_COUNT 回以上 → その端末をずっと除外（chal_ban。管理の「除外」と同じ）
+//        除外された端末やその段の記録は、本人と管理者にだけ見える。
 //   POST /api/chal/start            {day, dan}                その段を始めた（サーバーの時刻で、最初の1回だけ覚える）
 //   POST /api/chal/name             {day, name}               お名前を変える（その日の記録があるとき）
 //   POST /api/chal/hide             {id, hidden}              管理: その人を除外する／戻す（X-Admin-Token）
@@ -20,6 +24,8 @@ const sha = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)))
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const KEEP_DAYS = 60;                          // 記録は60日で消す
 const MIN_SEC = { 1: 5, 2: 8, 3: 8, 4: 12, 5: 8, 6: 12 };   // これより速い記録は受け付けない（段ごと）
+const START_SLACK = 15;   // 端末の時間がサーバーで数えた経過時間より長くてよい秒数（通信の遅れのぶん）
+const BAN_RUN = 3, BAN_WINDOW = 10, BAN_COUNT = 4;   // 疑わしい記録が3回続く、または直近10回のうち4回以上で、その端末をずっと除外
 const PER_KEY = 30, PER_IP = 120;              // 1日に受け付ける書き込みの回数
 const MAX_BODY = 4096;
 
@@ -77,6 +83,9 @@ async function db(env) {
       D.prepare('CREATE TABLE IF NOT EXISTS chal (day TEXT NOT NULL, pid TEXT NOT NULL, name TEXT NOT NULL, t TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, pid))'),
       D.prepare('CREATE TABLE IF NOT EXISTS chal_ban (pid TEXT PRIMARY KEY, at INTEGER NOT NULL)'),
       D.prepare('CREATE TABLE IF NOT EXISTS chal_rate (k TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL)'),
+      D.prepare('CREATE TABLE IF NOT EXISTS chal_judge (pid TEXT NOT NULL, day TEXT NOT NULL, dan TEXT NOT NULL, bad INTEGER NOT NULL, at INTEGER NOT NULL)'),
+      D.prepare('CREATE INDEX IF NOT EXISTS chal_judge_pid ON chal_judge (pid, at)'),
+      D.prepare('CREATE TABLE IF NOT EXISTS chal_shadow (day TEXT NOT NULL, pid TEXT NOT NULL, dan TEXT NOT NULL, PRIMARY KEY (day, pid, dan))'),
       D.prepare('CREATE TABLE IF NOT EXISTS chal_start (day TEXT NOT NULL, pid TEXT NOT NULL, dan TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (day, pid, dan))'),
     ]);
     ready = true;
@@ -118,11 +127,18 @@ export async function onRequest({ request, env }) {
       const day = url.searchParams.get('day');
       if (!DAY.test(day || '') || !daysRead().includes(day)) return json({ error: 'day' }, 400);
       const res = await D.prepare('SELECT c.pid, c.name, c.t, b.pid AS ban FROM chal c LEFT JOIN chal_ban b ON b.pid = c.pid WHERE c.day = ?1 ORDER BY c.at LIMIT 2000').bind(day).all();
+      const sh = await D.prepare('SELECT pid, dan FROM chal_shadow WHERE day = ?1').bind(day).all();
+      const shadow = {};
+      for (const r of sh.results || []) (shadow[r.pid] = shadow[r.pid] || []).push(r.dan);
+      const me = await pidOf(request.headers.get('X-Chal-Key'));   // the player's own record is always shown to them as it is
       const rows = [];
       for (const r of res.results || []) {
-        if (r.ban && !admin) continue;
+        const self = r.pid === me;
+        if (r.ban && !admin && !self) continue;
         const o = { id: r.pid, name: r.name, t: JSON.parse(r.t) };
-        if (r.ban) o.hidden = true;
+        if (!admin && !self && shadow[r.pid]) { for (const k of shadow[r.pid]) delete o.t[k]; if (!Object.keys(o.t).length) continue; }
+        if (r.ban && admin) o.hidden = true;
+        if (admin && shadow[r.pid]) o.shadow = shadow[r.pid];
         rows.push(o);
       }
       return json({ day, rows, admin });
@@ -162,9 +178,27 @@ export async function onRequest({ request, env }) {
       const t = { ...(row ? JSON.parse(row.t) : {}) }, add = cleanTimes(b.t), hints = cleanHints(b.h);
       // the server's own count from the start it was told of: the time is never shorter than that (plus 60 s for each 洞察)
       const st = await D.prepare('SELECT dan, at FROM chal_start WHERE day = ?1 AND pid = ?2').bind(b.day, pid).all();
-      for (const r of st.results || []) if (r.dan in add) add[r.dan] = Math.min(86399, Math.max(add[r.dan], Math.floor((now - r.at) / 1000) + 60 * (hints[r.dan] || 0)));
-      for (const k in add) if (!(k in t)) t[k] = add[k];
+      const began = {}, quiet = [];
+      for (const r of st.results || []) began[r.dan] = r.at;
+      const judged = [];
+      for (const k in add) {
+        if (k in t) continue;   // already kept: the first one stays
+        if (!(k in began)) { t[k] = add[k]; quiet.push(k); judged.push([k, 1]); continue; }   // no start for this 段: kept, shown only to the player
+        const run = Math.floor((now - began[k]) / 1000) + 60 * (hints[k] || 0);   // each 洞察 adds 60 s on the device too
+        const bad = add[k] > run + START_SLACK;   // the start was sent after the 段 was begun
+        if (bad) quiet.push(k);
+        judged.push([k, bad ? 1 : 0]);
+        t[k] = Math.min(86399, Math.max(add[k], run));
+      }
       if (!Object.keys(t).length) return json({ error: 'times' }, 400);
+      // no error either way: the player is not told
+      for (const k of quiet) await D.prepare('INSERT INTO chal_shadow (day, pid, dan) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING').bind(b.day, pid, k).run();
+      for (const [k, bad] of judged) await D.prepare('INSERT INTO chal_judge (pid, day, dan, bad, at) VALUES (?1, ?2, ?3, ?4, ?5)').bind(pid, b.day, k, bad, now).run();
+      if (quiet.length) {
+        const last = (await D.prepare('SELECT bad FROM chal_judge WHERE pid = ?1 ORDER BY at DESC, rowid DESC LIMIT ?2').bind(pid, BAN_WINDOW).all()).results || [];
+        const run3 = last.length >= BAN_RUN && last.slice(0, BAN_RUN).every(r => r.bad), many = last.filter(r => r.bad).length >= BAN_COUNT;
+        if (run3 || many) await D.prepare('INSERT INTO chal_ban (pid, at) VALUES (?1, ?2) ON CONFLICT(pid) DO NOTHING').bind(pid, now).run();
+      }
       await D.prepare('INSERT INTO chal (day, pid, name, t, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(day, pid) DO UPDATE SET name = excluded.name, t = excluded.t')
         .bind(b.day, pid, name, JSON.stringify(t), now).run();
       // ときどき古いものを片づける（記録は60日、回数の数え表は2日）
@@ -173,6 +207,8 @@ export async function onRequest({ request, env }) {
           D.prepare('DELETE FROM chal WHERE day < ?1').bind(dayOf(now - KEEP_DAYS * 864e5)),
           D.prepare('DELETE FROM chal_rate WHERE day < ?1').bind(dayOf(now - 2 * 864e5)),
           D.prepare('DELETE FROM chal_start WHERE day < ?1').bind(dayOf(now - 3 * 864e5)),
+          D.prepare('DELETE FROM chal_shadow WHERE day < ?1').bind(dayOf(now - KEEP_DAYS * 864e5)),
+          D.prepare('DELETE FROM chal_judge WHERE day < ?1').bind(dayOf(now - KEEP_DAYS * 864e5)),
         ]);
       }
       return json({ ok: true, id: pid, t });

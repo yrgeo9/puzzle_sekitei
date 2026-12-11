@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-P1JpeOKaI+pl7E1ZX8jxtdft24nWlMOO/UJk5n+UB7w=' 'sha256-kl3dysIhGYtaGv1JPsLsEBLYDvnSd9yKJz0LIrDyd9o=' 'sha256-HeF8mDGocrYnsW+EA7fHJhe5OvatzXcoa/BqMWY6rII=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-P1JpeOKaI+pl7E1ZX8jxtdft24nWlMOO/UJk5n+UB7w=' 'sha256-uOIeW2AN6zEKvMEzDWg/jHg+I68ZBU9wzs2+8NO+kX0=' 'sha256-HeF8mDGocrYnsW+EA7fHJhe5OvatzXcoa/BqMWY6rII=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="Sekitei is a free logic puzzle set in a Japanese zen garden. Place stones so that every row and column has its share, no two stones touch, and each moss number counts the stones in the 8 cells around it. Every garden can be solved by logic alone. Plays in your browser on phone or PC, no sign-up.">
@@ -1597,7 +1597,7 @@ a.langopt:hover{border-color:var(--ink)}
 html:has(#gate:not([hidden])),html.gateopen{overflow:hidden;scrollbar-gutter:auto}
 
 /* 英語版：使わない所を隠す */
-html.en .gate-video,html.en #gateLearn,html.en .tutgo,html.en [data-tut],
+html.en .gate-video,html.en .tutgo:not([data-tut]),
 html.en .gate-learn .basics,html.en .gate-learn .goalnote span,
 html.en .ad,html.en .adslot,html.en [data-ad]{display:none!important}
 html.en ruby rt{display:none}
@@ -1794,6 +1794,7 @@ button{touch-action:manipulation}
           <li><b>Just enough open cells</b><div class="goalfig bfig" aria-hidden="true"><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="r"></i><i class="k"></i></div><figcaption>One open cell, moss "1"</figcaption></figure><span class="goalarrow">→</span><figure><div class="mini plain" style="--c:3"><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="m">1</i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i></div><figcaption>A stone there</figcaption></figure></div></li>
         </ol>
       </div>
+      <button class="btn tutgo" type="button" data-tut>Learn the basics</button>
     </section>
     <section data-tab="tips" id="tipsTop" class="tipsnav">
       <h2>Solving Tips</h2>
@@ -2001,7 +2002,7 @@ button{touch-action:manipulation}
       <button type="button" class="btn gate-chal" id="gateChal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>Daily Garden</span></button>
     </div>
     <div class="gate-menu" id="gateFirst" hidden>
-      <button type="button" class="btn primary gf-b" id="gateLearn"><span class="gc-h">はじめる</span><span class="gc-s">小さな庭で、遊び方を1つずつ覚えます（約1分）</span></button>
+      <button type="button" class="btn primary gf-b" id="gateLearn"><span class="gc-h">Start</span><span class="gc-s">Learn the 3 rules in a tiny garden (1 min)</span></button>
       <button type="button" class="gate-link gf-skip" id="gatePlay">Play</button>
     </div>
     <!-- gate-learn: 遊び方の「石庭ぱずる」とは・決まりごと・所作・迷ったときは の写し（build_terms.py が遊び方から作り直します。ここは直接直さないでください） -->
@@ -2084,7 +2085,7 @@ button{touch-action:manipulation}
     </div>
     <div class="introbtns">
       <button class="btn primary intro-go" id="introNext" type="button" autofocus>次へ</button>
-      <button class="btn primary intro-go" id="introTut" type="button">練習用の庭で試す</button>
+      <button class="btn primary intro-go" id="introTut" type="button">Try the basics</button>
       <button class="btn intro-go" id="introGo" type="button">庭に入る</button>
     </div>
   </div>
@@ -4049,45 +4050,45 @@ const DRILLS={
 // 1・2: answer 5一 1二 3三 6四 4五 2六 (1: five stones in, 2六 left / 2: 3三 only; its eight neighbours, its row and column raked)
 // 3: answer 5一 3二 1三 6四 2五 4六; 苔 4四「0」 and 4三「1」 inside the garden; 5一 is in with its marks (neighbours, row 一, column 5): 3二 is left
 const INTRO_L=[
-  {phase:'石庭ぱずるの基本',title:'どの行にも、どの列にも、石を1個置く',idea:'石は、どの行にも、どの列にも1個ずつ置きます。石が入ると、その行・列の○が黒くなります。',
+  {phase:'Rule',title:'One stone in every row and column',idea:'A full row or column turns its ○ black.',
    N:6,K:1,st:'.O..../.....O/...O../O...../..O.../......',stones:[1,11,15,18,26,34],want:{'2六':1},
    lit1:k=>[...k.row(5),...k.col(4)],lit2:k=>[...k.row(5),...k.col(4)],
    guide:[
-     {kind:'info',hl:['board'],lit:k=>[],text:'ようこそ「石庭ぱずる」へ。\nこれが「庭」です。ここに石を置いていきます。決まりごとは3つだけです。'},
-     {kind:'info',hl:['colLabels','rowLabels'],lit:k=>[],text:'1つ目の決まりごとです。\nどの行にも、どの列にも、石を1個置きます。庭の上と右にある○が、その列・行に置く石の数です。'},
-     {kind:'info',lit:k=>[...k.row(5),...k.col(4)],text:'石が入った行・列は、○が黒くなっています。\nまだ石がないのは、六の行と2の列だけです。'},
-     {kind:'do',lit:k=>[k.idx('2六')],text:'六の行と2の列が交わる2六をタップして、石を置きましょう。'}],
-   focus:'六の行と2の列を見てみましょう。',why:'石がまだないのは、六の行と2の列だけです。',act:'2六に石を置きましょう。'},
-  {phase:'石庭ぱずるの基本',title:'石どうしは隣り合わない（斜めを含む）',idea:'石どうしは、ななめも含めて隣り合いません。石を置いたら、まわりの8マスと、その行・列の残りに砂紋を引いておくと、石を置けるマスが分かりやすくなります。',
+     {kind:'info',hl:['board'],lit:k=>[],text:'Welcome to Sekitei.\nPlace stones in this garden. Just 3 rules.'},
+     {kind:'info',hl:['colLabels','rowLabels'],lit:k=>[],text:'Rule 1: one stone in every row and column.'},
+     {kind:'info',lit:k=>[...k.row(5),...k.col(4)],text:'Full lines turn ● black.\nRow 6 and column E are still open.'},
+     {kind:'do',lit:k=>[k.idx('2六')],text:'Tap E6.'}],
+   focus:'Look at row 6 and column E. ',why:'Only they have no stone yet. ',act:'Place a stone on E6.'},
+  {phase:'Rule',title:'Stones never touch, diagonals included',idea:'Rake around each stone and along its row and column.',
    N:6,K:1,st:'....../....../...O../....../....../......',stones:[1,11,15,18,26,34],
    want:{'4二':2,'3二':2,'2二':2,'4三':2,'2三':2,'4四':2,'3四':2,'2四':2,'6三':2,'5三':2,'1三':2,'3一':2,'3五':2,'3六':2},
    lit1:k=>[k.idx('3三'),...k.ring('3三')],lit2:k=>[...k.ring('3三'),...k.row(2),...k.col(3)],
    guide:[
-     {kind:'info',lit:k=>[k.idx('3三'),...k.ring('3三')],text:'2つ目の決まりごとです。\n石のまわりの8マス（ななめも含みます）には、石を置けません。'},
-     {kind:'do',want:{'4二':2,'3二':2,'2二':2,'4三':2,'2三':2,'4四':2,'3四':2,'2四':2},lit:k=>k.ring('3三'),text:'石が入らないマスには「砂紋」を引いて、印にしておきます。\n下のボタンで「砂紋」に切り替えて、3三のまわりの光っている8マスをタップしましょう。'},
-     {kind:'do',lit:k=>[k.idx('6三'),k.idx('5三'),k.idx('1三'),k.idx('3一'),k.idx('3五'),k.idx('3六')],text:'1つ目の決まりごとから、石が置かれた行と列にはもう石は入りません。\n光っている6マスにも、砂紋を引きましょう。'}],
-   focus:'3三の石のまわりと、三の行・3の列を見てみましょう。',why:'石のまわりの8マス（ななめも含みます）と、石が入った行・列の残りには、石を置けません。',act:'3三のまわりの8マスと、三の行・3の列の残りに、砂紋を引きましょう。'},
-  {phase:'石庭ぱずるの基本',title:'苔に書いてある数は、斜めを含む周囲8マスの石の数',idea:'苔の数は、まわり8マスにある石の数です。苔の上には石を置けず、苔そのものは石として数えません。',
+     {kind:'info',lit:k=>[k.idx('3三'),...k.ring('3三')],text:'Rule 2: stones never touch,\ndiagonals included.'},
+     {kind:'do',want:{'4二':2,'3二':2,'2二':2,'4三':2,'2三':2,'4四':2,'3四':2,'2四':2},lit:k=>k.ring('3三'),text:'Rake = no stone here.\nSwitch to Rake, then tap the 8 lit cells.'},
+     {kind:'do',lit:k=>[k.idx('6三'),k.idx('5三'),k.idx('1三'),k.idx('3一'),k.idx('3五'),k.idx('3六')],text:'Row 3 and column D are full (Rule 1).\nRake the 6 lit cells.'}],
+   focus:'Look around D3, and along row 3 and column D. ',why:'No stone can go next to a stone, or in its row or column. ',act:'Rake those cells.'},
+  {phase:'Rule',title:'Moss number = stones in the 8 cells around it',idea:'No stone goes on moss, and moss is not a stone.',
    N:6,K:1,st:'xOxxxx/xxx.../.x1.../.x0.../.x..../.x....',stones:[1,9,17,18,28,32],want:{'3二':1},
    lit1:k=>[k.idx('4四'),...k.ring('4四')],lit2:k=>[k.idx('4三'),...k.ring('4三')],
    guide:[
-     {kind:'info',lit:k=>[k.idx('4四'),k.idx('4三')],text:'3つ目の決まりごとです。\n緑の丸が「苔」です。苔の上には、石を置けません。'},
-     {kind:'info',lit:k=>[k.idx('5一'),...k.ring('5一'),...k.row(0),...k.col(1)],text:'5一の石のまわりと、一の行・5の列には、もう砂紋が引いてあります。'},
-     {kind:'info',lit:k=>[k.idx('4四'),...k.ring('4四')],text:'苔に書いてある数は、まわりの8マスにある石の数です。\n4四の苔は「0」なので、まわりには石が1つも入りません。'},
-     {kind:'do',want:{'3三':2,'3四':2,'4五':2,'3五':2},lit:k=>[k.idx('3三'),k.idx('3四'),k.idx('4五'),k.idx('3五')],text:'4四の苔のまわりで空いている4マスに、砂紋を引きましょう。'},
-     {kind:'info',lit:k=>[k.idx('4三'),...k.ring('4三')],text:'4三の苔は「1」なので、まわりに石が1つ入ります。\n砂紋を引いたので、まわりで空いているのは3二だけです。'},
-     {kind:'do',lit:k=>[k.idx('3二')],text:'「石」に切り替えて、3二に石を置きましょう。'}],
-   focus:'4三の苔「1」を見てみましょう。',why:'4四の苔「0」のまわりと、5一の石のまわり・一の行・5の列には石が入らないので、4三のまわりで空いているのは3二だけです。',act:'3二に石を置きましょう。'}].map(drillCh);
-DRILLS.intro={list:INTRO_L,short:'はじめての庭',name:'はじめての庭',seed:860,noStart:true,intro:'',
-  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石どうしは隣り合わない（斜めを含む）<br>・苔に書いてある数は、斜めを含む周囲8マスの石の数</span>次は、<b>石6つ（6×6マス）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
+     {kind:'info',lit:k=>[k.idx('4四'),k.idx('4三')],text:'Rule 3: green circles are moss.\nNo stone goes on moss.'},
+     {kind:'info',lit:k=>[k.idx('5一'),...k.ring('5一'),...k.row(0),...k.col(1)],text:'Already raked: around B1, row 1 and column B.'},
+     {kind:'info',lit:k=>[k.idx('4四'),...k.ring('4四')],text:'Moss number = stones in the 8 cells around it.\nC4 is "0": no stones around it.'},
+     {kind:'do',want:{'3三':2,'3四':2,'4五':2,'3五':2},lit:k=>[k.idx('3三'),k.idx('3四'),k.idx('4五'),k.idx('3五')],text:'Rake the 4 lit cells.'},
+     {kind:'info',lit:k=>[k.idx('4三'),...k.ring('4三')],text:'C3 is "1": one stone around it.\nOnly D2 is left.'},
+     {kind:'do',lit:k=>[k.idx('3二')],text:'Switch to Stone and tap D2.'}],
+   focus:'Look at the "1" on C3. ',why:'Every other cell around it is ruled out. ',act:'Place a stone on D2.'}].map(drillCh);
+DRILLS.intro={list:INTRO_L,short:'First garden',name:'First garden',seed:860,noStart:true,intro:'',
+  end:()=>'<span class=introsum>1. One stone in every row and column<br>2. Stones never touch, diagonals included<br>3. Moss number = stones in the 8 cells around it</span>Next: a real <b>6 Stones</b> garden.<br>Stuck? Press <b>Hint</b>.'};
 const DR=()=>tut&&DRILLS[tut.lesson];
 const LS=()=>{const D=DR();return D?{steps:[D.list[tut.ch]],short:D.short,drill:true}:LESSONS[tut?tut.lesson:'basic'];};
 const tDone=st=>st.info?!!(tut&&tut.seen&&tut.seen.has(st)):st.free?false:Object.entries(st.want).every(([i,v])=>(st.stoneDone&&v!==1)||S.cells[i]===v);
 const tStep=()=>{const T=LS().steps;let k=0;while(k<T.length-1&&tDone(T[k]))k++;return k;};
 function tutAllow(i,target){const st=LS().steps[tStep()];if(st.info)return false;if(st.solve&&tut.g==null)return true;{const g=tutG();if(g&&g.kind!=='do')return false;if(g&&g.want)return g.want[i]===target;}if(st.free)return true;if(st.opt&&st.opt.has(i)&&target!==1)return true;if(st.okStone&&st.okStone.has(i)&&target!==2)return true;return st.want[i]===target;}
-const DRILL_START='この盤面で、次に決まる一手を探してみましょう。';
+const DRILL_START='Find the next move.';
 // while 洞察 still has more to tell (the first two of its three hints), say so under the hint
-const DRILL_MORE='\nもっとヒントが欲しい場合はもう一度「洞察」を押してください。';
+const DRILL_MORE='\nPress Hint again for more.';
 function drillMsg(c){const h=tut.hint;return h===0?DRILL_START:h===1?c.focus+DRILL_MORE:h===2?c.focus+c.why+DRILL_MORE:c.why+c.act;}
 // a drill's 2×2 blocks, tinted and framed once the hint explains them
 function drillBlocks(st){cellEls.forEach(e=>e.classList.remove('blk','blkf','et','eb','el','er'));if(!st||!st.blocks||!tut||tut.hint<2)return;
@@ -4152,7 +4153,7 @@ function tutHintMove(){const st=LS().steps[tStep()];if(!st||!st.want)return;
   const left=Object.entries(st.want).filter(([i,v])=>S.cells[i]!==v);
   const e=st.stoneDone?left.find(([i,v])=>v===1):left[0];if(!e)return;const i=+e[0],v=e[1];
   S.hints++;chalPenalty();apply([[i,v]]);flash(i);Sound.play('hint');
-  if(!S.done&&$('veil').hidden)setMsg(`${cellName(i)}に${v===1?'石を置きました':'砂紋を引きました'}。`+(msgText?'\n'+msgText:''));}
+  if(!S.done&&$('veil').hidden)setMsg(`${v===1?'Stone placed on':'Raked'} ${cellName(i)}.`+(msgText?'\n'+msgText:''));}
 // a practice garden left untouched for a while: a reminder that 洞察 is there
 const IDLE_MS=20000;let idleT=null;
 // no words; 洞察 stands out instead, until the next move (any tap or key) or for IDLE_HL_MS
@@ -4163,12 +4164,12 @@ function tutIdle(){clearTimeout(idleT);idleHlOff();if(!tut||!S||!S.tut)return;
     $('hintBtn').classList.add('idlehl');idleOffT=setTimeout(idleHlOff,IDLE_HL_MS);},IDLE_MS);}
 addEventListener('pointerdown',()=>{if(tut)tutIdle();},true);addEventListener('keydown',()=>{if(tut)tutIdle();},true);
 function tutNudge(i,target){const st=LS().steps[tStep()],w=st.want&&st.want[i];if(st.tapc){setMsg(`${st.tapc}の苔をタップしてみてください。`);clearTimeout(nudgeT);nudgeT=setTimeout(()=>{if(S&&S.tut&&!S.done)tutShow();},1600);return;}if(st.info){tutSeen();return;}{const g=tutG();if(g&&g.kind==='info'){drillNext();return;}}
-  if(DR()&&w===undefined){setMsg('そのマスは、まだ決まりません。');clearTimeout(nudgeT);
+  if(DR()&&w===undefined){setMsg('Not that cell yet.');clearTimeout(nudgeT);
     nudgeT=setTimeout(()=>{if(S&&S.tut&&!S.done){if(tut.hint<3)tut.hint++;tutShow();}},1600);return;}
-  let t=st.lit().includes(i)?'そのマスはまだ決まりません。説明をもう一度読んでみましょう。':'光っているマスを見てください。';
-  if(w===2&&target===1)t='砂紋を引くには、下のボタンで「砂紋」に切り替えます。';
-  else if(w===1&&target===2)t='石を置くには、下のボタンで「石」に切り替えます。';
-  else if(w!==undefined&&target===0)t='そのマスはもう済んでいます。';
+  let t=st.lit().includes(i)?'Not that cell yet.':'Look at the lit cells.';
+  if(w===2&&target===1)t='Switch to Rake first.';
+  else if(w===1&&target===2)t='Switch to Stone first.';
+  else if(w!==undefined&&target===0)t='That cell is done.';
   if(w!==undefined&&target!==0){$('modeBtn').classList.remove('nudge');void $('modeBtn').offsetWidth;$('modeBtn').classList.add('nudge');}
   setMsg(t);focusCells(st.lit(),0);clearTimeout(nudgeT);nudgeT=setTimeout(()=>{if(S&&S.tut&&!S.done)tutShow();},2600);}
 function tutCheck(){
@@ -4231,7 +4232,7 @@ function tutWin(){tutHl();track('tutorial_complete',{lesson:tut?tut.lesson:''});
   $('veilCard').classList.add('win');fitCard();
   $('tutAgain').onclick=()=>tutStart(tut.lesson,true);$('tutEnd').onclick=tutLeave;tutView(tutWin);}
 // 庭を眺める on a cleared lesson: the card steps aside to show the finished board; a tap on the board brings it back
-function tutView(card){S.reshow=card;$('viewBtn').onclick=()=>{hideVeil();setMsg('盤面をタップすると、結果の画面に戻ります。');};}
+function tutView(card){S.reshow=card;$('viewBtn').onclick=()=>{hideVeil();setMsg('Tap the garden to come back.');};}
 // one chapter of a drill: its board, then a card naming the pattern (after a solved chapter: お見事)
 // a drill takes, besides the cells it asks for, any other cell the board as given already decides
 // (砂紋 where no stone can go, a stone where one must): those may be filled in too, though only the asked cells finish it
@@ -4256,15 +4257,15 @@ function drillChapter(ch,go){
   $('tutGo').onclick=()=>{S.started=true;hideVeil();tutShow();};}
 // a drill chapter solved: お見事, over the finished board
 function drillDone(){S.done=true;tutHl();cellEls.forEach(e=>e.classList.remove('lamp'));const D=DR(),c=D.list[tut.ch],n=tut.ch+2;
-  showVeil(`<p class="vlabel">お見事</p><p class="startgoal"><b>${c.title}</b>${c.idea}</p>
-    <div class="winbtns pair"><button type="button" class="btn" id="viewBtn">View garden</button><button class="btn primary" id="tutGo" type="button">次へ（${n}問目）</button></div>`);
+  showVeil(`<p class="vlabel">Well done</p><p class="startgoal"><b>${c.title}</b>${c.idea}</p>
+    <div class="winbtns pair"><button type="button" class="btn" id="viewBtn">View garden</button><button class="btn primary" id="tutGo" type="button">Next (${n}/${D.list.length})</button></div>`);
   $('veilCard').classList.add('start');
   $('tutGo').onclick=()=>drillChapter(tut.ch+1,true);tutView(drillDone);}
 function drillWin(again){S.done=true;if(again!==true){Sound.play('clear',.15);track('tutorial_complete',{lesson:tut?tut.lesson:''});}const D=DR();
   showVeil(`<h3>Complete</h3>
-    <p class="tutgoal">${tut.lesson==='intro'?'お見事です！3つの決まりごとを覚えました。':'お見事です！全'+D.list.length+'問、すべて解ききりました。'}<br>${D.end(D.list.length)}</p>
+    <p class="tutgoal">${tut.lesson==='intro'?'You know all 3 rules.':'All '+D.list.length+' solved.'}<br>${D.end(D.list.length)}</p>
     <div class="winbtns top"><button type="button" class="btn" id="viewBtn">View garden</button></div>
-    <div class="winbtns"><button type="button" class="btn" id="tutAgain">もう一度練習する</button><button type="button" class="btn primary" id="tutEnd">${tut.lesson==='intro'?'石6つの庭に行く':'庭に戻る'}</button></div>`);
+    <div class="winbtns"><button type="button" class="btn" id="tutAgain">Again</button><button type="button" class="btn primary" id="tutEnd">${tut.lesson==='intro'?'Play 6 Stones':'Back to garden'}</button></div>`);
   $('veilCard').classList.add('win');fitCard();
   $('tutAgain').onclick=()=>tutStart(tut.lesson);$('tutEnd').onclick=tutLeave;tutView(()=>drillWin(true));}
 // back to the garden that was open before (the first visit then goes on to 庭の様式)
@@ -4278,9 +4279,9 @@ function tutLeave(){const t=tut;if(!t)return;const b=t.back;
   }
 function tutOff(){if(!tut)return;tut=null;idleHlOff();document.body.classList.remove('tutmode');document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));clearTimeout(nudgeT);clearTimeout(idleT);focusCells([]);drillBlocks(null);$('time').hidden=false;$('tutQuit').hidden=true;}
 $('tutQuit').onclick=()=>{if(!tut)return;if(S&&S.done){tutLeave();return;}
-  $('askTitle').textContent='練習をやめる';phrase($('askText'),'練習をやめますか？');
+  $('askTitle').textContent='Quit practice';phrase($('askText'),'Quit practice?');
   $('askNote').textContent='';
-  $('askYes').textContent='やめる';$('askNo').textContent='練習を続ける';askDo=()=>{tutQuitTrack('quit_button');tutLeave();};
+  $('askYes').textContent='Quit';$('askNo').textContent='Keep going';askDo=()=>{tutQuitTrack('quit_button');tutLeave();};
   try{hintAsk.showModal();}catch(e){hintAsk.setAttribute('open','');}Sound.play('tap');};
 document.querySelectorAll('[data-tut]').forEach(b=>b.onclick=()=>tutStart('intro'));
 // the 砂紋 in the コツ figures: every other column shows the second half of the wave, so a wave spans two cells
@@ -4636,7 +4637,9 @@ function chalSiteDb(key){
   // every 30 seconds while the 今日の庭 page is in front
   const loop=()=>{clearTimeout(pollT);pollT=setTimeout(async()=>{if(!listeners.size)return;if(!document.hidden&&view==='chal')await refresh();loop();},30000);};
   const post=(p,body)=>fetch('/api/chal'+p,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw {code:r.status};return r.json();});
-  return {refresh,once:fetchDay,start:(d,dan)=>post('/start',{day:d,dan}).catch(()=>null),collection:()=>({
+  return {refresh,once:fetchDay,start:async(d,dan)=>{for(const w of [0,2000,6000,15000,40000]){if(w)await new Promise(r=>setTimeout(r,w));
+      try{return await post('/start',{day:d,dan});}catch(e){if(e&&e.code&&e.code<500)return null;}}return null;},   // tried again while it does not get through: a 段 with no start is not taken into みんなの記録
+    collection:()=>({
     where:(f,op,d)=>({onSnapshot:(ok,ng)=>{day=d;const l={ok,ng:ng||(()=>{})};listeners.add(l);refresh();loop();return ()=>listeners.delete(l);}}),
     doc:id=>({
       get:async()=>{const d=chalDay();if(day!==d){day=d;await get(d);}const r=rows.find(x=>x.id===id);return {exists:!!r,data:()=>r?r.v:null};},

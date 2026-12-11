@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-4CLna5vyegrjQx3SpF1UCRULBGFDYVP7yYSAM9Bc/RI=' 'sha256-0qnTxvjhmZPTC8d7gN61ThX5SDdZznrhzfvMPSTIRZo=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-4CLna5vyegrjQx3SpF1UCRULBGFDYVP7yYSAM9Bc/RI=' 'sha256-AiVsiB0mC4ZdZqlCXV3+4dxG+bJHambt7kuEaovXNlo=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -4846,7 +4846,9 @@ function chalSiteDb(key){
   // every 30 seconds while the 今日の庭 page is in front
   const loop=()=>{clearTimeout(pollT);pollT=setTimeout(async()=>{if(!listeners.size)return;if(!document.hidden&&view==='chal')await refresh();loop();},30000);};
   const post=(p,body)=>fetch('/api/chal'+p,{method:'POST',headers:hdr(),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw {code:r.status};return r.json();});
-  return {refresh,once:fetchDay,start:(d,dan)=>post('/start',{day:d,dan}).catch(()=>null),collection:()=>({
+  return {refresh,once:fetchDay,start:async(d,dan)=>{for(const w of [0,2000,6000,15000,40000]){if(w)await new Promise(r=>setTimeout(r,w));
+      try{return await post('/start',{day:d,dan});}catch(e){if(e&&e.code&&e.code<500)return null;}}return null;},   // tried again while it does not get through: a 段 with no start is not taken into みんなの記録
+    collection:()=>({
     where:(f,op,d)=>({onSnapshot:(ok,ng)=>{day=d;const l={ok,ng:ng||(()=>{})};listeners.add(l);refresh();loop();return ()=>listeners.delete(l);}}),
     doc:id=>({
       get:async()=>{const d=chalDay();if(day!==d){day=d;await get(d);}const r=rows.find(x=>x.id===id);return {exists:!!r,data:()=>r?r.v:null};},
