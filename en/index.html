@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-P1JpeOKaI+pl7E1ZX8jxtdft24nWlMOO/UJk5n+UB7w=' 'sha256-uOIeW2AN6zEKvMEzDWg/jHg+I68ZBU9wzs2+8NO+kX0=' 'sha256-HeF8mDGocrYnsW+EA7fHJhe5OvatzXcoa/BqMWY6rII=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-P1JpeOKaI+pl7E1ZX8jxtdft24nWlMOO/UJk5n+UB7w=' 'sha256-RA9/fkYbOZtur1yeyAqHwj8yb2S5xYqDAlRz3c/H7oc=' 'sha256-HeF8mDGocrYnsW+EA7fHJhe5OvatzXcoa/BqMWY6rII=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="Sekitei is a free logic puzzle set in a Japanese zen garden. Place stones so that every row and column has its share, no two stones touch, and each moss number counts the stones in the 8 cells around it. Every garden can be solved by logic alone. Plays in your browser on phone or PC, no sign-up.">
@@ -3054,7 +3054,7 @@ document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.tar
   const m=/^(intro|faq|tips\/example|rules|tips)\/$/.exec(a.getAttribute('href')||'');if(m)track('read_page_click',{page:m[1]});});
 let visitClears=0;
 // closing (or leaving) the page with a garden in play and unsolved: sent once, by beacon, so it gets out as the page goes
-addEventListener('pagehide',()=>{tutQuitTrack('page_close');if(S&&S.started&&gardenHasProgress())track('garden_abandon',{...gardenParams(),...playParams(),progress:progressPct(),reason:'page_close',transport_type:'beacon'});});   // fallback when sessionStorage is closed
+addEventListener('pagehide',()=>{if(langHop)return;tutQuitTrack('page_close');if(S&&S.started&&gardenHasProgress())track('garden_abandon',{...gardenParams(),...playParams(),progress:progressPct(),reason:'page_close',transport_type:'beacon'});});   // fallback when sessionStorage is closed
 const MOVED=new WeakSet();   // gardens already touched this visit (for garden_first_move)
 function apply(changes){ // [[i,newVal],...]
   const real=changes.filter(([i,v])=>S.cells[i]!==v);if(!real.length)return;
@@ -5046,6 +5046,25 @@ try{const q=new URLSearchParams(location.search);
     if(SIZES[N]&&sd)shared={N,d,sd,t:q.get('t')==='1'};
     history.replaceState(null,'',location.pathname);}}catch(e){}
 const firstVisit=store.get('sekitei:intro')!==1;
+// 日本語 ⇄ English: the page the player was on comes back in the other language — the same garden (the two pages keep
+// the same saved gardens), and the same 遊び方・コツ・設定・規約等・今日の庭・庭を変える, or the garden with its clock running.
+// Kept in sessionStorage (this tab only) for a minute.
+let langHop=false;
+const hop=(()=>{try{const h=JSON.parse(sessionStorage.getItem('sekitei:hop')||'null');sessionStorage.removeItem('sekitei:hop');
+  return h&&typeof h==='object'&&Date.now()-h.at<60000?h:null;}catch(e){return null;}})();
+function hopGo(){try{
+    const tip=TIPS.find(t=>!t.hidden);   // a part of 解き方のコツ open (else its contents)
+    const h={at:Date.now(),gate:!$('gate').hidden,pick:document.getElementById('pick').open,view,tip:view==='tips'&&tip?tip.id:'',y:Math.round(scrollY),
+      play:!!(S&&!S.tut&&S.started&&!S.done&&$('veil').hidden&&$('gate').hidden)};   // a garden under way (its clock waits while a page is open)
+    if(S&&!S.tut)save();langHop=true;sessionStorage.setItem('sekitei:hop',JSON.stringify(h));}catch(e){}}
+document.querySelectorAll('a.langopt[href],a.langsw[href]').forEach(a=>a.addEventListener('click',hopGo));
+function hopBack(h){
+  // no 再開する card: the garden goes on as it was (the card comes up a moment after the page; it is pressed once it is there)
+  if(h.play){let n=0;const go=()=>{const b=$('startBtn');if(b&&b.dataset.resume&&!$('veil').hidden&&S&&!S.started){b.click();return;}if(++n<40)setTimeout(go,50);};go();}
+  if(h.pick){openPick(false);return;}
+  if(h.view==='chal'){openChal();return;}
+  if(['rules','tips','terms','sound'].includes(h.view)){showView(h.view);if(h.view==='tips'&&h.tip&&$(h.tip))showTip(h.tip,false);
+    requestAnimationFrame(()=>scrollTo(0,h.y||0));}}
 // ?tut=basic|toro|adv|adv10 opens that lesson directly (linked from the 遊び方・コツ pages of the site)
 let adminTut=null;try{const q=new URLSearchParams(location.search);if(['basic','normal','normal10','adv','adv10','toro'].includes(q.get('tut'))){adminTut=q.get('tut');history.replaceState(null,'',location.pathname);}}catch(e){}
 // a shared link goes straight to its garden (after the welcome, on a first visit)
@@ -5061,6 +5080,7 @@ else{
   if(last&&typeof last==='object'&&SIZES[last.N]){if(last.t===1&&!toro)setToro(true);start(last.N,last.d,last.seed);}else start(6,0,randomSeed(6,0));
   // then the choice of garden: straight away, or after はじめの説明 on a first visit
   if(adminTut)tutStart(adminTut);
+  else if(hop&&!hop.gate)setTimeout(()=>hopBack(hop),0);
   else if(firstVisit)openFirst();else openGate();}   // the first visit opens on two doors
 })();
 
