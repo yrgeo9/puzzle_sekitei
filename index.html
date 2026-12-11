@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-HC2vSSkRcqsCeGxh6M/Ii3dl2wZ2aIK7oqHjQ+B/d+s=' 'sha256-v2yvZWPWndMa1Ue9DtWrDmPvGukEOeu95MFT6fKEr2Y=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-4CLna5vyegrjQx3SpF1UCRULBGFDYVP7yYSAM9Bc/RI=' 'sha256-0qnTxvjhmZPTC8d7gN61ThX5SDdZznrhzfvMPSTIRZo=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -731,9 +731,9 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics .basicshead{margin:0;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.1em}
 .basics .basicslead{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:basic}
-.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;counter-increment:basic;position:relative;padding-left:34px}
-.basics li::before{content:counter(basic,cjk-ideographic);position:absolute;left:0;top:0;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--shu);border-radius:50%;background:var(--shu);color:#fff;font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1}   /* 一・二・三 in a ring */
-.basics li+li::before{top:12px}
+.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;position:relative;padding-left:20px}
+.basics li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--shu)}   /* 迷ったときは: a bullet, not a number */
+.basics li+li::before{top:calc(12px + .62em)}
 .basics li b{display:block}
 .basics li span{display:block;color:var(--muted);font-size:13.5px}
 .basics li+li{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -1569,7 +1569,8 @@ aside .intro-rules li>div:last-child>b::before,.gate-learn .intro-rules li>div:l
 aside .intro-rules .mini[style*="--c:5"]:not(.toro),.gate-learn .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
 aside .intro-rules .mini[style*="--c:5"] i.m,.gate-learn .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
 /* 追加の決まりごと（石20・灯籠）: no numbers */
-:root .exhead{margin-top:18px}
+:root .exhead{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.intro-rules li b .exnum{display:inline;margin:0;padding:0;font:inherit;letter-spacing:inherit;color:var(--shu)}   /* 追加の決まりごと：石20 — the 2個 that differs from the basic rule */
 :root aside .intro-rules.exrules{counter-reset:none}
 :root .exrules li.tenli{grid-template-columns:104px minmax(0,1fr)}
 :root .exrules .mini.tenmini{grid-template-columns:repeat(10,12px);border-width:3px}
@@ -1616,7 +1617,7 @@ button{touch-action:manipulation}
 </defs></svg>
 <noscript><div style="max-width:640px;margin:24px auto;padding:0 16px;line-height:1.8">
   <h1>石庭ぱずる</h1>
-  <p>苔の数字を手がかりに、庭に石を置いていく無料のパズルゲーム、ロジックパズル（論理パズル）です。どの行・どの列にも石を1個ずつ置き、石どうしは隣り合わず、苔の数字はまわりにある石の数を表します。どの盤面も、推理だけで解けます。</p>
+  <p>苔の数字を手がかりに、庭に石を置いていく無料のパズルゲーム、ロジックパズル（論理パズル）です。どの行・どの列にも石を1個ずつ置き、石どうしは斜めも含めて隣り合わず、苔の数字は斜めを含む周囲8マスにある石の数を表します。どの盤面も、推理だけで解けます。</p>
   <p>遊ぶには JavaScript を有効にしてください。</p>
 </div></noscript>
 <script type="application/ld+json">
@@ -1633,7 +1634,7 @@ button{touch-action:manipulation}
   <header class="top">
     <div class="brand" id="brandHome" title="庭へ戻る">
       <span class="seal" aria-hidden="true">石</span>
-      <h1><a href="./" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
+      <h1><a href="/" class="brandlink"><ruby>石<rt>せき</rt>庭<rt>てい</rt></ruby>ぱずる</a></h1>
     </div>
     <div class="topbtns"><div class="topmenu" id="topMenu"><button class="btn" type="button" data-jump="rulesTop">遊び方</button><button class="btn" type="button" id="tipsDesk">コツ</button><button class="btn topsnd" type="button" id="topSnd" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.5h3.5l4.5-4v13l-4.5-4H3.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span>音</span></button><button class="btn" type="button" data-jump="termsTop">規約等</button><button class="btn topset" type="button" data-jump="soundTop"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg><span>設定</span></button></div><button class="btn chalbtn" type="button" id="topChal" style="display:none"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg><span>今日の庭</span></button><button class="btn em" type="button" id="gardenBtn"><span class="gl">いつもの庭</span><span class="gl gl-alt" aria-hidden="true">庭へ戻る</span></button><button class="menubtn" type="button" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="topMenu"><i></i><i></i><i></i></button></div>
   </header>
@@ -1696,7 +1697,7 @@ button{touch-action:manipulation}
         <button class="btn mode" id="modeBtn" aria-pressed="false" title="置くものを切り替え（マウスでは、左クリックで石・右クリックで砂紋）"><span class="mopt on" id="optStone"><i class="modeicon"></i>石</span><span class="msep" aria-hidden="true"></span><span class="mopt" id="optMark"><i class="modeicon ring"></i>砂紋</span></button>
         <button class="btn" id="undoBtn" title="一手戻す">一手戻す</button>
         <button class="btn two" id="pauseBtn" title="タイマーを一時停止"><span>休憩</span><small>一時停止</small></button>
-        <button class="btn two" id="hintBtn" title="次に推理できる一手を教わる"><span>洞察</span><small>ヒント</small></button>
+        <button class="btn two" id="hintBtn" title="次に推理できる一手を教わる（記録に60秒追加）"><span>洞察</span><small>ヒント</small></button>
         <button type="button" class="btn two danger" id="resetBtn" title="置いた石と砂紋をすべて取り除く" hidden><span>均す</span><small>リセット</small></button>
       </div>
     </div>
@@ -1730,18 +1731,18 @@ button{touch-action:manipulation}
         </li>
         <li>
           <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div><b>石のまわりに石は置かれません</b></div>
+          <div><b>石どうしは隣り合いません（斜めも含みます）</b></div>
         </li>
         <li>
           <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div><b>苔に書いてある数は、まわりにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
+          <div><b>苔に書いてある数は、斜めを含む周囲8マスにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
         </li>
 
       </ol>
       <!-- exrules: build_terms.py が TENFIG・TORO_FIG から作ります。直接直さない -->
       <h2 class="exhead">追加の決まりごと：石20</h2>
       <ol class="intro-rules exrules">
-        <li class="tenli"><div aria-hidden="true"><div class="mini tenmini" style="--c:10"><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div><div><b>どの行にも、どの列にも、石を2個置きます</b><span>石どうしが隣り合わない決まりは同じです。</span></div></li>
+        <li class="tenli"><div aria-hidden="true"><div class="mini tenmini" style="--c:10"><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div><div><b>どの行にも、どの列にも、石を<span class="exnum">2個</span>置きます</b><span>石どうしが隣り合わない決まりは同じです。</span></div></li>
       </ol>
       <h2 class="exhead">追加の決まりごと：灯籠</h2>
       <ol class="intro-rules exrules">
@@ -1799,7 +1800,7 @@ button{touch-action:manipulation}
       <div class="pats">
         <div class="patintro"><h4 class="pattitle">1つの行・列には、石が2つずつ入る</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:10;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s h"></i><i></i><i></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="s h"></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s h"></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="h"></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="h"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i class="h"></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>七</span><span>八</span><span>九</span><span>十</span></div></div><figcaption>三の行にも、3の列にも、石が2つ</figcaption></figure></div><p class="small">石20（10×10マス）では、<b>どの行にも、どの列にも、石を2つずつ</b>置きます。盤の端の○も、行・列ごとに2つずつ並んでいます。石どうしが隣り合わない（ななめも含みます）ことは、石6つ・石8つと同じです。</p></div>
         <h3 class="patgroup">盤面</h3>
-        <p class="small">行・列に置く石の数と、「石のまわりに石は置かれない」決まりから決まる形です。</p>
+        <p class="small">行・列に置く石の数と、「石どうしは隣り合わない」決まりから決まる形です。</p>
         <div class="patrow"><h4 class="pattitle">候補が3マス続きなら、両端に石</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:1;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><div class="patrows"><span>三</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:1;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="k"></i><i class="s c"></i><i class="k c"></i><i class="s c"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i></div><div class="patrows"><span>三</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">隣り合わずに石2つが入るのは、<b>両端（8三・6三）だけ</b>。</p></div>
         <div class="patrow"><h4 class="pattitle">互いに隣り合うマスには、石は1つまで</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:1;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="h"></i><i class="k"></i><i class="k"></i></div><div class="patrows"><span>三</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:1;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s c"></i><i class="k"></i><i class="k"></i></div><div class="patrows"><span>三</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">2マス続き（9三・8三）には石が1つまで。<b>もう1つは3三</b>。</p><p class="small">互いに隣り合うマス（2マス続き、L字の3マス、2×2など）には石が1つしか入らない。そこで足りない分は、ほかの候補に入る。</p></div>
         <h3 class="patgroup">苔</h3>
@@ -1922,12 +1923,12 @@ button{touch-action:manipulation}
       <h3 class="sethead">音</h3>
       <div class="snd">
         <button type="button" class="toggle" id="allToggle" aria-pressed="true"><span>すべての音</span><b id="allState">入</b></button>
-        <input type="range" id="allVol" min="0" max="1" step="0.05" value="0.7" aria-label="全体の音量">
+        <input type="range" id="allVol" min="0" max="1" step="0.05" value="0.5" aria-label="全体の音量">
         <span class="sndsep" aria-hidden="true"></span>
         <button type="button" class="toggle" id="bgmToggle" aria-pressed="true"><span>BGM</span><b id="bgmState">入</b></button>
-        <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.7" aria-label="BGMの音量">
+        <input type="range" id="bgmVol" min="0" max="1" step="0.05" value="0.5" aria-label="BGMの音量">
         <button type="button" class="toggle" id="seToggle" aria-pressed="true"><span>効果音</span><b id="seState">入</b></button>
-        <input type="range" id="seVol" min="0" max="1" step="0.05" value="0.7" aria-label="効果音の音量">
+        <input type="range" id="seVol" min="0" max="1" step="0.05" value="0.5" aria-label="効果音の音量">
       </div>
       <p class="small" id="soundNote" style="margin-top:8px">画面に触れると鳴り始めます。iPhoneの消音モード中は鳴りません。</p>
       <h3 class="sethead">盤面</h3>
@@ -1936,7 +1937,7 @@ button{touch-action:manipulation}
           <p class="small">切にしても、記録には残ります。</p></div>
       </div>
       <h3 class="sethead">言語</h3>
-      <div class="langrow" role="group" aria-label="言語"><span class="langopt on" aria-current="true">日本語</span><a class="langopt" href="en/index.html" hreflang="en" lang="en">English</a></div>
+      <div class="langrow" role="group" aria-label="言語"><span class="langopt on" aria-current="true">日本語</span><a class="langopt" href="/en/" hreflang="en" lang="en">English</a></div>
     </section>
     <!-- no ad on 規約等: it sits above that section, and the tab views hide it there -->
     <div class="adslot" data-ad="sheet"><span class="adlabel">広告</span><div class="adbox"></div></div>
@@ -1947,29 +1948,7 @@ button{touch-action:manipulation}
       <ul class="readlinks faqfirst"><li><a href="faq/"><b>よくある質問</b><span>料金、記録の保存、難しさ、スマホでの遊び方などの疑問に答えます。</span></a></li></ul>
       <h3 class="sethead" id="newsTop">お知らせ</h3>
       <p class="small">利用規約やプライバシーポリシーを変更するときは、変更の内容と、変更が効力を生じる日を、事前にここでお知らせします。</p>
-      <div class="news" id="news">
-      <article class="newsitem">
-        <p class="newsdate">2026年12月11日</p>
-        <h4>利用規約を改定しました</h4>
-        <p class="small">2026年12月11日に、利用規約を改定しました。英語版の公開にあわせて、お住まいの国や地域の法令によって利用者が受けられる保護を、規約の上でも明らかにするための改定です。</p>
-        <p class="small"><em>効力発生日</em>2026年12月11日</p>
-        <details class="newsmore"><summary>改定の内容</summary>
-        <p class="small">第10条（保証と損害賠償）に、次の第3項を加えました。</p>
-        <ol class="small kou" start="3">
-          <li>前項の規定は、お住まいの国または地域の法令により責任の制限が認められない場合には、その限度で適用しません。</li>
-        </ol>
-        <p class="small">第13条（準拠法・裁判管轄）に、次の第3項を加えました。</p>
-        <ol class="small kou" start="3">
-          <li>前2項の規定にかかわらず、利用者が消費者である場合、お住まいの国または地域の法令のうち、合意によって適用を除外できない規定は、利用者に適用されます。また、利用者は、その法令が認める場合には、お住まいの国または地域の裁判所に訴えを起こすことができます。</li>
-        </ol>
-        </details>
-      </article>
-      <article class="newsitem">
-        <p class="newsdate">2026年12月10日</p>
-        <h4>プライバシーポリシーを改定しました</h4>
-        <p class="small">欧州経済領域（EEA）・英国・スイスにお住まいの方への説明（第9条）と、これらの地域からのアクセスで解析用の Cookie を使わないこと（第7条）を加えました。</p>
-      </article>
-      </div>
+      <div class="news" id="news"><p class="small newsnone">現在、お知らせはありません。</p></div>
       <h3 class="sethead" id="aboutTop">このサイトについて</h3>
       <dl class="about">
         <dt>名称</dt><dd>石庭ぱずる（せきていぱずる）</dd>
@@ -2209,7 +2188,7 @@ button{touch-action:manipulation}
   </div>
 </dialog>
 <div class="gate" id="gate" hidden>
-  <a class="langsw" id="langSw" href="en/index.html" hreflang="en" lang="en">English</a>
+  <a class="langsw" id="langSw" href="/en/" hreflang="en" lang="en">English</a>
   <div class="gate-in">
     <div class="brand gate-brand"><span class="seal" aria-hidden="true">石</span><span class="gate-name">石庭ぱずる</span></div>
     <svg class="gate-art gate-garden" viewBox="84 14 152 152" aria-hidden="true">
@@ -2249,11 +2228,11 @@ button{touch-action:manipulation}
           </li>
           <li>
             <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div><b>石のまわりに石は置かれません</b></div>
+            <div><b>石どうしは隣り合いません（斜めも含みます）</b></div>
           </li>
           <li>
             <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div><b>苔に書いてある数は、まわりにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
+            <div><b>苔に書いてある数は、斜めを含む周囲8マスにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
           </li>
 
         </ol>
@@ -2288,11 +2267,11 @@ button{touch-action:manipulation}
       </li>
       <li>
         <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div><b>石のまわりに石は置かれません</b></div>
+        <div><b>石どうしは隣り合いません（斜めも含みます）</b></div>
       </li>
       <li>
         <div class="mini plain" style="--c:5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="r s"></i><i class="r k"></i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="m">2</i><i class="r k"></i><i></i><i></i><i class="r k"></i><i class="r k"></i><i class="r s"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div><b>苔に書いてある数は、まわりにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
+        <div><b>苔に書いてある数は、斜めを含む周囲8マスにある石の数です</b><span>ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</span></div>
       </li>
     </ol>
       </div>
@@ -2472,13 +2451,15 @@ const Sound=(function(){
   const AC=window.AudioContext||window.webkitAudioContext;
   const PREF_KEY='sekitei:sound';
   const vol=(v,d)=>{v=Number(v);return Number.isFinite(v)&&v>=0&&v<=1?v:d;};
-  // every slider starts at 70%; the K factors make that the right loudness (master .7 × BGM .7 × BGM_K = the old .35, × SE .7 × SE_K = the old .7)
-  const BGM_K=.35/.49*.8,SE_K=.7/.49;   // BGM: 80% of the old loudness (2026-12-05), the slider positions unchanged
-  const MASTER_K=.7;   // the whole game 30% quieter than before (v3.0.4), the 音量 slider still reads the same
-  let prefs={bgm:true,se:true,bgmVol:.7,seVol:.7,mute:false,vol:.7,v:3};
+  // every slider starts at 50% (2026-12-11; before, 70%); the K factors make that the same loudness as the old 70%
+  // (×1.4 each: master .5 × BGM .5 × BGM_K = the old .7 × .7 × the old BGM_K)
+  const UP=.7/.5,BGM_K=.35/.49*.8*UP,SE_K=.7/.49*UP;   // BGM: 80% of the old loudness (2026-12-05)
+  const MASTER_K=.7*UP;   // the whole game 30% quieter than before (v3.0.4)
+  let prefs={bgm:true,se:true,bgmVol:.5,seVol:.5,mute:false,vol:.5,v:4};
   try{const p=JSON.parse(localStorage.getItem(PREF_KEY));
-    // volumes saved before the 70% scale (no v:3) are left behind; on/off and 消音 are kept
-    if(p&&typeof p==='object'){const nv=p.v===3;prefs={bgm:p.bgm!==false,se:p.se!==false,bgmVol:nv?vol(p.bgmVol,.7):.7,seVol:nv?vol(p.seVol,.7):.7,mute:p.mute===true,vol:nv?vol(p.vol,.7):.7,v:3};}}catch(e){}
+    // v:4 is the 50% scale; v:3 volumes (the 70% scale) move down by 1.4 so they sound the same; older ones are left behind; on/off and 消音 are kept
+    if(p&&typeof p==='object'){const f=p.v===4?1:p.v===3?1/UP:0,cv=x=>f?vol(x,.5/f)*f:.5;
+      prefs={bgm:p.bgm!==false,se:p.se!==false,bgmVol:cv(p.bgmVol),seVol:cv(p.seVol),mute:p.mute===true,vol:cv(p.vol),v:4};}}catch(e){}
   const savePrefs=()=>{try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){}};
 
   // ---- optional recorded files (same-origin, plain file names only) ----
@@ -2933,7 +2914,7 @@ const SICON={
   // the moss mound and the lantern drawn as on the board
   moss:'<span class="smoss">3</span>',
   toro:'<span class="storo"><svg viewBox="0 0 40 40"><g transform="translate(20 20) scale(1.05) translate(-20 -23.4)"><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z" fill="url(#toroO)"/><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><text x="20" y="29" text-anchor="middle">1</text></g></svg></span>'};
-const startRules=(K,t)=>`<div class="startrules"><b>決まりごと</b><ul class="sicons"><li><i>${SICON.line(K)}</i>どの行にも、どの列にも、石を${K}つだけ置く</li><li><i>${SICON.apart}</i>石のまわりに石は置かれない</li><li><i>${SICON.moss}</i>苔に書いてある数は、まわりにある石の数</li>${t?`<li><i>${SICON.toro}</i>灯籠に書いてある数は、光の中にある石の数</li>`:''}</ul></div>`;
+const startRules=(K,t)=>`<div class="startrules"><b>決まりごと</b><ul class="sicons"><li><i>${SICON.line(K)}</i>どの行にも、どの列にも、石を${K}つだけ置く</li><li><i>${SICON.apart}</i>石どうしは隣り合わない（斜めを含む）</li><li><i>${SICON.moss}</i>苔に書いてある数は、斜めを含む周囲8マスの石の数</li>${t?`<li><i>${SICON.toro}</i>灯籠に書いてある数は、光の中にある石の数</li>`:''}</ul></div>`;
 // the garden's style as small chips (the size in ink), and the goal with one pebble for each stone to set
 const styleHtml=parts=>`<div class="gstyle"><span>${parts.map(x=>`<span>${x}</span>`).join('<span class="sep">・</span>')}</span></div>`;
 const startGoal=n=>`<div class="stgoal"><b class="sh">完成条件</b><p><span class="kw">決まりごと</span>を守りながら、石を${n}個置ききる</p><div class="stpebbles${n>10?' many':''}">${'<i></i>'.repeat(n)}</div></div>`;
@@ -2993,7 +2974,7 @@ function showStart(){
     ${startGoal(S.N*S.K)}
     ${startRules(S.K,S.toro)}
     <button class="btn primary startgo" id="startBtn" type="button">${resumed?'再開する':'はじめる'}</button>`,true);
-  $('veilCard').classList.add('start');
+  $('veilCard').classList.add('start');if(resumed)$('startBtn').dataset.resume='1';
   $('startBtn').onclick=()=>{if(S&&!S.tut)track('garden_start',gardenParams());if(S&&S.chal&&!S.done)chalBegin();S.started=true;backToPick=false;gLabel();hideVeil();$('time').style.visibility='';startClock();};
 }
 
@@ -3178,8 +3159,8 @@ function build(){$('resetBtn').hidden=!!(S&&S.tut);setAddr();
       el.setAttribute('role','gridcell');
       if(S.clue[i]>=TORO){el.classList.add('clue','toro');const v=S.clue[i]-TORO;
         el.innerHTML=`<svg class="to" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20) scale(.9) translate(-20 -23.6)"><ellipse cx="21" cy="39.1" rx="16" ry="1.8" fill="#3c3424" opacity=".2"/><path d="M20 2.45C21.19 3.55 21.79 4.4 21.28 5.42H18.72C18.21 4.4 18.81 3.55 20 2.45Z" fill="url(#toroJ)"/><path d="M.8 16.2C3 12.6 10 7 20 6.4C30 7 37 12.6 39.2 16.2C39.4 16.8 39 17.2 38.4 17.2H1.6C1 17.2 .6 16.8 .8 16.2Z" fill="url(#toroK)"/><path d="M1.6 17.2H38.4L37.2 18.2H2.8Z" fill="#4e4c48"/><path d="M4.8 13.4C8 10.6 12.4 8.4 17 7.4C13.4 9 9.6 11.4 6.6 14.2Z" fill="#7a8a4e"/><path d="M9.6 18.2H30.4V29.4H9.6Z" fill="url(#toroC)"/><path class="op" d="M12.2 29.3V22.64A10 10 0 0 1 27.8 22.64V29.3Z"/><path d="M12.2 29.3H27.8V28.9H12.2Z" fill="#4e4c48" opacity=".5"/><text x="20" y="28.55" text-anchor="middle">${v}</text><path d="M7.6 29.4H32.4L31.4 31.4H8.6Z" fill="url(#toroC)"/><path d="M10 31.4H14L11 38.8H6.4Z" fill="#b6b3ad"/><path d="M26 31.4H30L33.6 38.8H29Z" fill="#6a6661"/><path d="M18.2 31.4H21.8L21.4 35.6H18.6Z" fill="#4e4c48"/></g></svg>`;
-        el.setAttribute('aria-label',`灯籠 ${v}`);el.tabIndex=-1;}
-      else if(S.clue[i]>=0){el.classList.add('clue');const h=(i*2654435761>>>0),q=k=>45+((h>>>k)&15)%8;el.innerHTML=`<div class="mo" style="border-radius:${q(0)}% ${100-q(0)}% ${q(4)}% ${100-q(4)}% / ${q(8)}% ${q(12)}% ${100-q(12)}% ${100-q(8)}%;rotate:${(h%16)-8}deg"></div><span>${S.clue[i]}</span>`;el.setAttribute('aria-label',`苔 ${S.clue[i]}`);el.tabIndex=-1;}
+        el.setAttribute('aria-label',`${cellName(i)} 灯籠 ${v}`);el.tabIndex=-1;}
+      else if(S.clue[i]>=0){el.classList.add('clue');const h=(i*2654435761>>>0),q=k=>45+((h>>>k)&15)%8;el.innerHTML=`<div class="mo" style="border-radius:${q(0)}% ${100-q(0)}% ${q(4)}% ${100-q(4)}% / ${q(8)}% ${q(12)}% ${100-q(12)}% ${100-q(8)}%;rotate:${(h%16)-8}deg"></div><span>${S.clue[i]}</span>`;el.setAttribute('aria-label',`${cellName(i)} 苔 ${S.clue[i]}`);el.tabIndex=-1;}
       else{
         const h=(i*2654435761>>>0);
         el.innerHTML=`<div class="st ${stoneLook(h)}" style="${stoneStyle(h)}"></div><div class="dot"></div>`;
@@ -3919,7 +3900,7 @@ const {idx:tIdx,row:tRow,col:tCol,ring:tRing,want:tWant}=tKit(6);
 const TSTEPS=[
   {info:true,lit:()=>[],hl:['board'],text:'上にあるのが「庭」です。\nここに、石を置いていきます。'},
   {info:true,lit:()=>[],hl:['colLabels','rowLabels'],text:'庭の上と右にある○は、その列・行に置く石の数です。\nこの庭では、どの行・列にも石を1つずつ置きます。'},
-  {info:true,lit:()=>[tIdx('4一'),tIdx('6二'),tIdx('5四')],text:'緑の丸が「苔」です。\n書いてある数は、まわりにある石の数です。'},
+  {info:true,lit:()=>[tIdx('4一'),tIdx('6二'),tIdx('5四')],text:'緑の丸が「苔」です。\n書いてある数は、斜めを含むまわり8マスにある石の数です。'},
   {info:true,lit:()=>[],hl:['goal'],text:'庭の下に並んでいるのが、これから置く石です。\n6個すべて置ききれば、完成です。'},
   {info:true,lit:()=>[],hl:['modeBtn'],text:'下の［石｜砂紋］のボタンで、置くものを切り替えます。\n押すたびに「石」と「砂紋」が入れ替わります。'},
   {info:true,tapc:'4一',lit:()=>[tIdx('4一')],text:'では、始めましょう。\nまず、4一の苔「0」をタップしてみてください。\n苔をタップすると、そのまわりのマスが光ります。'},
@@ -4287,7 +4268,7 @@ const INTRO_L=[
      {kind:'info',lit:k=>[...k.row(5),...k.col(4)],text:'石が入った行・列は、○が黒くなっています。\nまだ石がないのは、六の行と2の列だけです。'},
      {kind:'do',lit:k=>[k.idx('2六')],text:'六の行と2の列が交わる2六をタップして、石を置きましょう。'}],
    focus:'六の行と2の列を見てみましょう。',why:'石がまだないのは、六の行と2の列だけです。',act:'2六に石を置きましょう。'},
-  {phase:'石庭ぱずるの基本',title:'石のまわりに石は置かれない',idea:'石どうしは、ななめも含めて隣り合いません。石を置いたら、まわりの8マスと、その行・列の残りに砂紋を引いておくと、石を置けるマスが分かりやすくなります。',
+  {phase:'石庭ぱずるの基本',title:'石どうしは隣り合わない（斜めを含む）',idea:'石どうしは、ななめも含めて隣り合いません。石を置いたら、まわりの8マスと、その行・列の残りに砂紋を引いておくと、石を置けるマスが分かりやすくなります。',
    N:6,K:1,st:'....../....../...O../....../....../......',stones:[1,11,15,18,26,34],
    want:{'4二':2,'3二':2,'2二':2,'4三':2,'2三':2,'4四':2,'3四':2,'2四':2,'6三':2,'5三':2,'1三':2,'3一':2,'3五':2,'3六':2},
    lit1:k=>[k.idx('3三'),...k.ring('3三')],lit2:k=>[...k.ring('3三'),...k.row(2),...k.col(3)],
@@ -4296,7 +4277,7 @@ const INTRO_L=[
      {kind:'do',want:{'4二':2,'3二':2,'2二':2,'4三':2,'2三':2,'4四':2,'3四':2,'2四':2},lit:k=>k.ring('3三'),text:'石が入らないマスには「砂紋」を引いて、印にしておきます。\n下のボタンで「砂紋」に切り替えて、3三のまわりの光っている8マスをタップしましょう。'},
      {kind:'do',lit:k=>[k.idx('6三'),k.idx('5三'),k.idx('1三'),k.idx('3一'),k.idx('3五'),k.idx('3六')],text:'1つ目の決まりごとから、石が置かれた行と列にはもう石は入りません。\n光っている6マスにも、砂紋を引きましょう。'}],
    focus:'3三の石のまわりと、三の行・3の列を見てみましょう。',why:'石のまわりの8マス（ななめも含みます）と、石が入った行・列の残りには、石を置けません。',act:'3三のまわりの8マスと、三の行・3の列の残りに、砂紋を引きましょう。'},
-  {phase:'石庭ぱずるの基本',title:'苔に書いてある数は、まわりにある石の数',idea:'苔の数は、まわり8マスにある石の数です。苔の上には石を置けず、苔そのものは石として数えません。',
+  {phase:'石庭ぱずるの基本',title:'苔に書いてある数は、斜めを含む周囲8マスの石の数',idea:'苔の数は、まわり8マスにある石の数です。苔の上には石を置けず、苔そのものは石として数えません。',
    N:6,K:1,st:'xOxxxx/xxx.../.x1.../.x0.../.x..../.x....',stones:[1,9,17,18,28,32],want:{'3二':1},
    lit1:k=>[k.idx('4四'),...k.ring('4四')],lit2:k=>[k.idx('4三'),...k.ring('4三')],
    guide:[
@@ -4308,7 +4289,7 @@ const INTRO_L=[
      {kind:'do',lit:k=>[k.idx('3二')],text:'「石」に切り替えて、3二に石を置きましょう。'}],
    focus:'4三の苔「1」を見てみましょう。',why:'4四の苔「0」のまわりと、5一の石のまわり・一の行・5の列には石が入らないので、4三のまわりで空いているのは3二だけです。',act:'3二に石を置きましょう。'}].map(drillCh);
 DRILLS.intro={list:INTRO_L,short:'はじめての庭',name:'はじめての庭',seed:860,noStart:true,intro:'',
-  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石のまわりに石は置かれない<br>・苔に書いてある数は、まわりにある石の数</span>次は、<b>石6つ（6×6マス）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
+  end:()=>'<span class=introsum>・どの行にも、どの列にも、石を1個置く<br>・石どうしは隣り合わない（斜めを含む）<br>・苔に書いてある数は、斜めを含む周囲8マスの石の数</span>次は、<b>石6つ（6×6マス）の庭</b>で、実際に解いてみましょう。<br>迷ったときは「洞察」を押すと、次の一手が分かります。'};
 const DR=()=>tut&&DRILLS[tut.lesson];
 const LS=()=>{const D=DR();return D?{steps:[D.list[tut.ch]],short:D.short,drill:true}:LESSONS[tut?tut.lesson:'basic'];};
 const tDone=st=>st.info?!!(tut&&tut.seen&&tut.seen.has(st)):st.free?false:Object.entries(st.want).every(([i,v])=>(st.stoneDone&&v!==1)||S.cells[i]===v);
@@ -4435,8 +4416,8 @@ function tutPrimer(p){
   const P=[
     {h:'「石庭ぱずる」とは',body:`<p class="pm-lead">庭に石を置いていくパズルです。<br>3つの<b>決まりごと</b>を守って、<br>石<i class="ico-stone" aria-hidden="true"></i>をすべて置けば完成です。</p>`},
     {h:'決まりごと 1',body:`<div class="pm-fig">${fig(0)}</div><p class="pm-rule">どの行にも、どの列にも、<br>石を1個置きます</p><p class="pm-plain">盤の端にある○の数が、<br>その行・列に置く石の数です。</p>`},
-    {h:'決まりごと 2',body:`<div class="pm-fig">${fig(1)}</div><p class="pm-rule">石のまわりに<br>石は置かれません</p>`},
-    {h:'決まりごと 3',body:`<div class="pm-fig">${fig(2)}</div><p class="pm-rule">苔に書いてある数は、<br>まわりにある石の数です</p><p class="pm-sub">ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</p>`},
+    {h:'決まりごと 2',body:`<div class="pm-fig">${fig(1)}</div><p class="pm-rule">石どうしは隣り合いません<br>（斜めも含みます）</p>`},
+    {h:'決まりごと 3',body:`<div class="pm-fig">${fig(2)}</div><p class="pm-rule">苔に書いてある数は、斜めを含む<br>周囲8マスにある石の数です</p><p class="pm-sub">ただし苔は、石<i class="ico-stone" aria-hidden="true"></i>としては数えません。<br>苔を<span class="w-touch">タップ</span><span class="w-pc">クリック</span>すると、まわりのマスが光ります。</p>`},
     {h:'石の無いマスには砂紋',body:`<div class="pm-fig wide">${rk()}</div><p class="pm-rule">「砂紋」は、石を置けないと<br>分かったマスにつける印です</p><p class="pm-sub pm-how"><span class="pm-mode" role="img" aria-label="石｜砂紋の切り替えボタン"><span class="mopt"><i class="modeicon"></i>石</span><span class="msep"></span><span class="mopt on"><i class="modeicon ring"></i>砂紋</span></span>に切り替えて、<br>盤面をタップすると引けます</p>`},
     {h:'とりあえずやってみましょう',body:`<p class="pm-lead">まずは練習用の庭で実践してみましょう。<br>できるだけ丁寧にご説明するようにしますね。</p><p class="pm-sub">間違えても大丈夫です。<br>もう一度タップすれば取り消せます。</p>`}];
   if(p<0)p=P.length+p;
@@ -5241,7 +5222,8 @@ function openGate(){setAddr(true);
   $('gateMenu').hidden=false;$('gateFirst').hidden=true;
   const g=$('gate');g.hidden=false;gateShown('title');Sound.hold(true);   // no music on the return screen (button sounds still play); it begins as the screen is left
   const leave=()=>{Sound.hold(false);g.classList.add('leave');setTimeout(()=>{g.hidden=true;g.classList.remove('leave');},420);};
-  $('gateCont').onclick=()=>{if(chalGone){chalGoneAsk();return;}gateChoice('continue');leave();};   // the garden is already open behind, on its card (再開する)
+  $('gateCont').onclick=()=>{if(chalGone){chalGoneAsk();return;}gateChoice('continue');leave();
+    const b=$('startBtn');if(b&&b.dataset.resume&&!$('veil').hidden)b.click();};   // the garden waits behind on its 再開する card: つづきから presses it, so the clock starts as the garden appears
   $('gateNew').onclick=()=>{gateChoice('new_garden');leave();openPick(true);};
   $('gateChal').onclick=()=>{gateChoice('challenge');leave();openChal();};
   {const show=chalReadyToPlay();$('gateChal').style.display=show?'':'none';document.querySelector('.gate-sep2').style.display=show?'':'none';}

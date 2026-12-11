@@ -696,9 +696,9 @@ header.top.compact.menuopen::after{content:"";position:fixed;inset:0;z-index:-1;
 .basics .basicshead{margin:0;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.1em}
 .basics .basicslead{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.6}
 .basics ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:basic}
-.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;counter-increment:basic;position:relative;padding-left:34px}
-.basics li::before{content:counter(basic,cjk-ideographic);position:absolute;left:0;top:0;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:1.5px solid var(--shu);border-radius:50%;background:var(--shu);color:#fff;font-family:var(--display);font-size:12.5px;font-weight:700;line-height:1}   /* 一・二・三 in a ring */
-.basics li+li::before{top:12px}
+.basics li{margin:8px 0 0;font-size:14.5px;line-height:1.6;position:relative;padding-left:20px}
+.basics li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--shu)}   /* 迷ったときは: a bullet, not a number */
+.basics li+li::before{top:calc(12px + .62em)}
 .basics li b{display:block}
 .basics li span{display:block;color:var(--muted);font-size:13.5px}
 .basics li+li{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 14%,transparent)}
@@ -1534,7 +1534,8 @@ aside .intro-rules li>div:last-child>b::before,.gate-learn .intro-rules li>div:l
 aside .intro-rules .mini[style*="--c:5"]:not(.toro),.gate-learn .intro-rules .mini[style*="--c:5"]:not(.toro){grid-template-columns:repeat(5,24px)}
 aside .intro-rules .mini[style*="--c:5"] i.m,.gate-learn .intro-rules .mini[style*="--c:5"] i.m{font-size:15px}
 /* 追加の決まりごと（石20・灯籠）: no numbers */
-:root .exhead{margin-top:18px}
+:root .exhead{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.intro-rules li b .exnum{display:inline;margin:0;padding:0;font:inherit;letter-spacing:inherit;color:var(--shu)}   /* 追加の決まりごと：石20 — the 2個 that differs from the basic rule */
 :root aside .intro-rules.exrules{counter-reset:none}
 :root .exrules li.tenli{grid-template-columns:104px minmax(0,1fr)}
 :root .exrules .mini.tenmini{grid-template-columns:repeat(10,12px);border-width:3px}
