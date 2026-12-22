@@ -1597,11 +1597,11 @@ a.langopt:hover{border-color:var(--ink)}
 html:has(#gate:not([hidden])),html.gateopen{overflow:hidden;scrollbar-gutter:auto}
 
 /* 英語版：使わない所を隠す */
-html.en .gate-video,html.en .tutgo:not([data-tut]),
+html.en .gate-video,html.en .tutgo:not([data-tut]):not(.tutsub),
 html.en .gate-learn .basics,html.en .gate-learn .goalnote span,
 html.en .ad,html.en .adslot,html.en [data-ad]{display:none!important}
 html.en ruby rt{display:none}
-html.en .readmore,html.en .faqfirst,html.en .gate-guide{display:none!important}
+html.en .readlinks b,html.en .gate-guide b{letter-spacing:.03em}
 html.en .gate-sub{margin:10px 0 0;text-align:center;font-family:var(--display);font-size:14.5px;letter-spacing:.08em;color:var(--muted)}
 
 html.en aside .intro-rules li>div:last-child>b::before,html.en .gate-learn .intro-rules li>div:last-child>b::before{content:counter(rule)}
@@ -1795,7 +1795,9 @@ button{touch-action:manipulation}
         </ol>
       </div>
       <button class="btn tutgo" type="button" data-tut>Learn the basics</button>
+      <a class="btn tutgo tutsub" href="/en/tips/example/" data-go="en/tips/example">Solve a garden step by step</a>
     </section>
+    <section data-tab="rules" class="readmore"><h2>Read more</h2><ul class="readlinks"><li><a href="/en/intro/"><b>What is Sekitei?</b><span>The three rules, how the logic works and what makes it different</span></a></li><li><a href="/en/tips/example/"><b>Solve a garden step by step</b><span>One 6 Stones garden, from the first move to the last stone</span></a></li><li><a href="/en/modes/"><b>Garden types</b><span>Sizes, lanterns and difficulty: 12 kinds of garden, and how they open</span></a></li><li><a href="/en/faq/"><b>Frequently asked questions</b><span>Price, sign-up, phones, getting stuck and where records are saved</span></a></li><li><a href="/en/author/"><b>About the maker</b><span>Who makes Sekitei, and how it began</span></a></li></ul></section>
     <section data-tab="tips" id="tipsTop" class="tipsnav">
       <h2>Solving Tips</h2>
       <ol class="tipnav" id="tipNav" aria-label="Solving Tips contents"></ol>
@@ -2036,6 +2038,7 @@ button{touch-action:manipulation}
       </section>
     </div>
     <!-- /gate-learn -->
+    <nav class="gate-guide" data-site="1" aria-label="About Sekitei"><a href="/en/intro/" data-go="en/intro"><b>What is Sekitei?</b><span>The three rules, how the logic works and what makes it different</span></a><a href="/en/modes/" data-go="en/modes"><b>Garden types</b><span>Sizes, lanterns and difficulty: 12 kinds of garden, and how they open</span></a><a href="/en/author/" data-go="en/author"><b>About the maker</b><span>Who makes Sekitei, and how it began</span></a></nav>
     <footer class="gate-foot"><nav class="footnav" aria-label="Legal"><a href="/en/terms/">Terms of Use</a><a href="/en/privacy/">Privacy Policy</a></nav><div>© Sekitei</div></footer>
   </div>
   </div>
