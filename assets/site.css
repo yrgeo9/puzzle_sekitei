@@ -1392,6 +1392,12 @@ html.tabview aside section:is(#rulesTop,#tipsTop,[data-tab="records"],#soundTop,
 .pick .seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:8px 4px;margin:0;border:0;border-left:1px solid var(--line);
   border-bottom:0;font-size:15.5px;color:var(--ink);font-weight:500;transition:background .15s,color .15s}
 .pick .seg button:first-child{border-left:0}
+/* each choice with a small picture: the stones of the garden (6, 8 or 20), the lantern (or none), a low hill or steep peaks */
+.pick .seg button[aria-pressed="true"]{--pkbg:var(--shu)}.pick .seg button.locked[aria-pressed="true"]{--pkbg:#9a958d}
+.pick .seg .pkico{width:28px;height:28px;flex-shrink:0;pointer-events:none}
+.pick .toroSeg button,.pick .diffSeg button{gap:8px}
+.pick .sizeSeg button{flex-direction:column;gap:4px;padding:8px 4px 7px}
+.pick .sizeSeg button.locked::before{position:absolute;top:7px;right:7px}
 .pick .seg button:hover{background:rgba(60,50,30,.05)}
 .pick .seg button[aria-pressed="true"]{background:var(--shu);color:#fff;font-weight:700;border-left-color:var(--shu)}
 .pick .seg button[aria-pressed="true"]+button{border-left-color:var(--shu)}
