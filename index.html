@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-4CLna5vyegrjQx3SpF1UCRULBGFDYVP7yYSAM9Bc/RI=' 'sha256-boAZjPjCzb0+9R6AmK+ylHercNs0YsDWOdWDNhXE3Dw=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-H4VolUVzAzl2puuQNn9fU8KSKX3/MeM8VnWhk8HGtBQ=' 'sha256-4CLna5vyegrjQx3SpF1UCRULBGFDYVP7yYSAM9Bc/RI=' 'sha256-kYsyn1XtmZvivlK99OZiJNd7xM+5h7QqfELRf3AQP3I=' 'sha256-+R7pnIRLI8kfmf7xP1w2nuLk8AT3VVh1wG8szeXnAw8=' 'strict-dynamic' https://www.googletagmanager.com; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-adsense-account" content="ca-pub-5888401648545585">
 <meta name="description" content="石庭ぱずるは、ブラウザで無料で遊べる和風のパズルゲームです。苔の数字を手がかりに枯山水の庭へ石を置く、ロジックパズル（論理パズル）。登録不要でスマホ・PC対応、頭の体操や暇つぶしにも。">
@@ -40,8 +40,8 @@
   --panel:#ffffff;
   --sand:#f2efe8;        /* white gravel */
   --rake:#e2ddd1;        /* rake lines */
-  --groove:rgba(120,108,86,.22);   /* grid: the shaded side of a pressed line */
-  --ridge:rgba(255,255,255,.6);   /* grid: its lit side */
+  --groove:rgba(120,108,86,.12);   /* grid: the shaded side of a pressed line, faint so that the sand reads as one surface */
+  --ridge:rgba(255,255,255,.28);   /* grid: its lit side */
   --curb:#d3cdc0;        /* stone curb around the garden */
   --curb-dk:#bdb6a7;
   --line:#e2ded4;        /* hairlines */
@@ -124,7 +124,7 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 /* where the grooves cross: a small pressed point, like the pegs of a stretched string */
 .rake .rr{transition:opacity .5s ease}
 .rake .rr path{stroke:color-mix(in srgb,var(--rake) 80%,#b5aa94)}
-.rake circle.knot{transition:opacity .8s;fill:rgba(120,108,86,.28);stroke:var(--ridge);stroke-width:calc(var(--px,.03)*.8)}
+.rake circle.knot{transition:opacity .8s;fill:rgba(120,108,86,.1);stroke:var(--ridge);stroke-width:calc(var(--px,.03)*.8)}
 .cell{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;background:transparent;cursor:pointer;
   box-shadow:inset -1px -1px 0 var(--groove),inset 1px 1px 0 var(--ridge);font:inherit;color:inherit}
 .cell.edgeR{box-shadow:inset 0 -1px 0 var(--groove),inset 1px 1px 0 var(--ridge)}
@@ -148,14 +148,14 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
    smoothed (the rake lines stop), and the ring itself is a groove: shaded inside, lit on its lower lip */
 .cell .dot{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-sizing:border-box;
   background:var(--sand);border:1.5px solid rgba(110,98,76,.58);
-  box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 var(--ridge),0 0 0 3.5px var(--sand);
+  box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 rgba(255,255,255,.6),0 0 0 3.5px var(--sand);
   opacity:0;transform:scale(.55);transition:opacity .12s,transform .16s ease-out}
 .cell.mark .dot{opacity:1;transform:scale(1)}
 .cell{transition:box-shadow .8s}
 .board.solved .cell{box-shadow:none}
 .board.solved .rake .knot{opacity:0}
 .board.solved .cell.mark .dot{opacity:0;transform:scale(.55);transition:opacity .5s,transform .5s}
-.cell.focus .dot{background:transparent;box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 var(--ridge)}
+.cell.focus .dot{background:transparent;box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 rgba(255,255,255,.6)}
 /* moss island: an organic mound rather than a square tile */
 .cell.clue{cursor:default}
 .cell.clue::before{content:none}
@@ -1027,6 +1027,9 @@ header.top.menuopen{z-index:55}
 @media (max-width:820px){.veil .card .vlabel.tuttitle{font-size:17px}}
 /* in a practice garden the message box keeps one height, so 次へ always sits in the same place */
 .hintmsg{position:relative}
+/* a long hint on a small screen: lines a little closer, the full width of the screen, and lines filled to the end */
+.hintmsg.snug{line-height:1.28!important;max-width:none;letter-spacing:0}
+.hintmsg.snug .ph span{display:inline}
 .hintmsg.hasnext{padding-bottom:40px;box-sizing:border-box}
 /* a practice garden on a wide screen: room for a few lines, and more when an explanation runs long (never over the buttons) */
 @media (min-width:821px){body.tutmode .hintmsg{height:210px;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;display:flex;align-items:safe center;justify-content:center}}
@@ -1873,6 +1876,7 @@ button{touch-action:manipulation}
         <p class="small">隣り合う2つの行（列）を組み合わせる形です。</p>
         <div class="patrow"><h4 class="pattitle">どの置き方でも隣になるマスは空き</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i class="k c"></i><i></i><i></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">三の行は残り2つで、候補は7三〜4三の4マス続き。隣り合わない置き方は「7三と5三」「7三と4三」「6三と4三」の3通りで、どれも<b>7三・6三のどちらかに1つ、5三・4三のどちらかに1つ</b>石が入る。だから、その上下の<b>7二〜4二と7四〜4四は空き</b>。</p></div>
         <div class="patrow"><h4 class="pattitle">どの2×2にも、石は1つまで</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:10;--c:2"><div class="patcols"><span>8</span><span>7</span></div><div class="pat"><i class="blkf et el"></i><i class="blkf et er"></i><i class="blkf eb el"></i><i class="blkf eb er"></i><i class="blkf et el k"></i><i class="blkf et er k"></i><i class="blkf eb el k"></i><i class="blkf eb er k"></i><i class="blkf et el k"></i><i class="blkf et er k"></i><i class="blkf eb el h"></i><i class="blkf eb er k"></i><i class="blkf et el"></i><i class="blkf et er"></i><i class="blkf eb el"></i><i class="blkf eb er"></i><i class="blkf et el"></i><i class="blkf et er"></i><i class="blkf eb el"></i><i class="blkf eb er"></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>七</span><span>八</span><span>九</span><span>十</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:10;--c:2"><div class="patcols"><span>8</span><span>7</span></div><div class="pat"><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s c"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>七</span><span>八</span><span>九</span><span>十</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">8・7の列には石が2つずつ、計4つ。2×2には石が1つまでなので、全部砂紋の三〜四を除く4つのかたまりに1つずつ入る。五〜六は候補が8六だけなので、<b>8六は石</b>。</p></div>
+        <div class="patrow"><h4 class="pattitle">石を置かないと隣の行が全部ふさがるなら、そこに石</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:2;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="h"></i><i class="k"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="h"></i><i class="k"></i></div><div class="patrows"><span>一</span><span>二</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:2;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="blkf et el"></i><i class="blkf et er"></i><i class="blkf et el eb"></i><i class="blkf et"></i><i class="blkf et er eb"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="c"></i><i class="k"></i><i class="blkf eb el"></i><i class="blkf eb er"></i><i class="k"></i><i class="blkf eb el er"></i><i class="k"></i></div><div class="patrows"><span>一</span><span>二</span></div></div><figcaption>隣の行が全部ふさがる</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:2;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i class="k"></i><i class="s"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="s"></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i class="k"></i></div><div class="patrows"><span>一</span><span>二</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">候補が隣の行（列）のどこをふさぐかを考える。「5二・4二」は必ず5一・4一を、「2二」は3一〜1一をふさぐ。</p><p class="small">二の行は残り2つ。7二に石を置かないと仮定すると、石はこの2か所に入り、一の行が全部ふさがって成り立たない。だから<b>7二が石</b>。</p><p class="small">候補が「残りの石＋1か所」で、どこも1マスか2マス続きのときに使える。</p></div>
         <div class="patrow"><h4 class="pattitle">候補が5マス幅に収まる行は、2番目と4番目の上下が空き</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i class="k c"></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">三の行は残り2つで、候補は8三〜4三の5マス続き。8三〜6三に1つも入らないと、残りの5三・4三に2つ入って隣り合ってしまう。だから<b>8三〜6三に必ず1つ</b>、同じように<b>6三〜4三にも必ず1つ</b>入る。8三〜6三のどれにも隣り合う7二・7四と、6三〜4三のどれにも隣り合う5二・5四は、<b>空き</b>。</p><p class="small">候補が「8三・6三〜4三」や「8三・6三・4三」のように飛び飛びでも、5マス幅に収まっていれば同じ。</p></div>
         <div class="patrow"><h4 class="pattitle">片方に1つしか入らないなら、もう片方に必ず1つ</h4><div class="patpair" aria-hidden="true"><figure><div class="patb patw" style="--r:3;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="k"></i><i class="k"></i><i class="k"></i><i class="h"></i><i class="k"></i><i class="k"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解く前</figcaption></figure><span class="patarrow">→</span><figure><div class="patb patw" style="--r:3;--c:10"><div class="patcols"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div class="pat"><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k"></i><i></i><i></i><i></i><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i class="k"></i><i class="k"></i><i></i><i></i><i class="k c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="patrows"><span>二</span><span>三</span><span>四</span></div></div><figcaption>解いた後</figcaption></figure></div><p class="small">三の行は残り2つ。3三には1つしか入らないので、<b>9三〜7三に必ず1つ</b>入る。3マスのどれにも隣り合う<b>8二・8四は空き</b>。</p></div>
         <h3 class="patgroup">行（列）と苔</h3>
@@ -3259,7 +3263,8 @@ function markPlayed(k){const a=playedList().filter(x=>x!==k);a.push(k);store.set
 function isPlayed(k,v){return solvedSave(v)&&playedList().includes(k);}
 const REPLAY_NOTE='最近遊んだ庭のため、記録には残りません。';
 
-function clearFocus(){clearTimeout(msgTimer);cellEls.forEach(e=>{if(e.classList.contains('hfoc'))e.classList.remove('hint');e.classList.remove('focus','hfoc','h2','h3');});}
+let hintFramed=false;   // a hint's 2×2 frames are on the garden
+function clearFocus(){clearTimeout(msgTimer);if(hintFramed){hintFramed=false;unframe();}cellEls.forEach(e=>{if(e.classList.contains('hfoc'))e.classList.remove('hint');e.classList.remove('focus','hfoc','h2','h3');});}
 document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   const m=/^(intro|faq|tips\/example|rules|tips)\/$/.exec(a.getAttribute('href')||'');if(m)track('read_page_click',{page:m[1]});});
 let visitClears=0;
@@ -3423,7 +3428,7 @@ function phrase(el,t,flat){
   el.replaceChildren(wrap);}
 // On a phone the hint line has room for four lines. A message that does not fit is first packed phrase by
 // phrase instead of sentence by sentence, then its type steps down a little.
-let msgText='',msgNext=null,msgBack=null;
+let msgText='',msgBrief='',msgNext=null,msgBack=null;
 const addNext=box=>{box.classList.toggle('hasnext',!!(msgNext||msgBack));if(!box.firstChild||!(msgNext||msgBack))return;
   const row=document.createElement('div');row.className='msgbtns';
   const add=(cls,label,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;
@@ -3434,13 +3439,16 @@ const addNext=box=>{box.classList.toggle('hasnext',!!(msgNext||msgBack));if(!box
   box.appendChild(row);};
 function fitMsg(){const box=$('hintMsg'),over=()=>box.scrollHeight>box.clientHeight+1;
   const st=box.closest('.stage');if(st)st.classList.remove('tight');
-  box.style.fontSize='';box.classList.toggle('hasnext',!!(msgNext||msgBack));phrase(box,msgText);addNext(box);
+  box.style.fontSize='';box.classList.remove('snug');box.classList.toggle('hasnext',!!(msgNext||msgBack));phrase(box,msgText);addNext(box);
   if(!over())return;phrase(box,msgText,true);addNext(box);
   if(over()&&st)st.classList.add('tight');   // the space above the garden goes to the words
   let f=parseFloat(getComputedStyle(box).fontSize);
-  while(over()&&f>10){f-=.5;box.style.fontSize=f+'px';}}
+  const step=min=>{while(over()&&f>min){f-=.5;box.style.fontSize=f+'px';}};
+  if(msgBrief){step(13);if(over()){box.classList.add('snug');step(12);if(over()){phrase(box,msgBrief,true);step(9);}}return;}
+  step(10);}
 function tw(t){t=String(t);return matchMedia('(min-width:821px) and (hover:hover)').matches?t.replace(/タップ/g,'クリック').replace(/なぞる/g,'ドラッグする'):t;}
-function setMsg(t,next,back){$('hintMsg').classList.remove('err');msgText=tw(t);msgNext=next||null;msgBack=back||null;errShown=false;fitMsg();}
+// brief: a shorter wording, for a screen where t would come out too small
+function setMsg(t,next,back,brief){$('hintMsg').classList.remove('err');msgText=tw(t);msgBrief=brief?tw(brief):'';msgNext=next||null;msgBack=back||null;errShown=false;fitMsg();}
 addEventListener('resize',()=>fitMsg());
 // ms: how long the highlight stays; 0 keeps it until the next move on the board (clearFocus)
 // a hint's veil leaves with its cells' own flash (class hint) too, so a cell it filled does not flash again when the veil goes
@@ -3456,76 +3464,163 @@ function unitLabel(u){
   if(u.kind==='row')return `${rowName(u.id)}の行`;if(u.kind==='col')return `${colName(u.id)}の列`;
   if(u.kind==='toro')return `${cellName(u.id)}の灯籠「${S.clue[u.id]-TORO}」`;
   return `${cellName(u.id)}の苔「${S.clue[u.id]}」`;}
-// Why a hint's cell is decided, worked out from the board as it was before the move (st).
+// ----- 洞察's words -----
+// Three lines: where to look, why, and what follows. The reason is worked out as plain data first (hintReason) and
+// put into words by HINT_TEXT alone, so that the English game only swaps that table.
 const isAdj=(N,a,b)=>a!==b&&Math.abs(((a/N)|0)-((b/N)|0))<=1&&Math.abs(a%N-b%N)<=1;
-function unitReason(w,i,v,st){
-  const e=enumUnit(S.N,w.u,st,4000),L=unitLabel(w.u),n=w.need;if(!e||e.bad)return '';
-  if(v)return e.unk.length===n?(n===1?`${L}は石を置けるマスがここしか残っていないので`:`${L}は残り${n}つの石に対して置けるマスが${n}マスしかないので`)
-    :`${L}の残り${n}つの石は、隣り合わないように置くとどの置き方でもこのマスを使うので`;
-  return `${L}の残り${n}つの石は、このマスに置くと残りを隣り合わないように置けなくなるので`;}
-// Two units: every way of filling one of them, with this cell decided the other way, leaves the other unit
-// no way to be filled. Say which unit runs out, and whether it is because its stones would touch the
-// first unit's stones or because the two disagree on a cell they share.
-function pairReason(w,i,v,st){
-  const N=S.N,A=enumUnit(N,w.a,st,4000),B=enumUnit(N,w.b,st,4000);if(!A||!B||A.bad||B.bad)return '';
-  const inA=A.unk.indexOf(i)>=0,inB=B.unk.indexOf(i)>=0,shared=A.unk.filter(c=>B.unk.indexOf(c)>=0);
-  const lead=v?'ここを空ければ':'ここに石を置けば';
-  if(inA&&inB)return lead+`両方を満たす置き方がなくなるので`;
-  const xa=inA,X=xa?w.a:w.b,Y=xa?w.b:w.a,EX=xa?A:B,EY=xa?B:A;
-  const PX=EX.pl.filter(p=>(p.indexOf(i)>=0)!==!!v);   // ways to fill X with this cell decided the other way
-  let adjN=0,cntN=0;
-  for(const p of PX)for(const q of EY.pl){
-    let cnt=false;for(const c of shared)if((p.indexOf(c)>=0)!==(q.indexOf(c)>=0)){cnt=true;break;}
-    if(cnt){cntN++;continue;}
-    let ad=false;for(const x of p){for(const y of q)if(isAdj(N,x,y)){ad=true;break;}if(ad)break;}
-    if(ad)adjN++;}
-  const LX=unitLabel(X),LY=unitLabel(Y),n=EY.need;
-  if(adjN&&!cntN&&!v){const r=roomReason(N,i,EY,Y,LX,LY,EX.need);if(r)return lead+'、'+r;}
-  if(adjN&&!cntN&&v)return lead+'、'+roomReasonEmpty(N,PX,EY,Y,LX,LY);
-  if(adjN&&!cntN)return v?`${lead}${LX}の石がほかに入り、${LY}の残り${n}つの石がどこに置いてもそれと隣り合うので`
-    :`${lead}${LY}の残り${n}つの石がどこに置いてもこの石と隣り合うので`;
-  if(cntN&&!adjN)return `${v?'ここを空けると、':'ここに石を置くと、'}両方の条件を同時に満たせなくなるので`;
-  return `${lead}${LY}の残り${n}つの石を置ける場所がなくなるので`;}
-// A stone here would leave the other unit (Y) no room for its stones. Say how: Y has too few cells left,
-// the cells left touch each other, or (X takes two or more stones) X's other stone does it, not this one.
-// When Y needs one stone and every cell of it touches this one, the plain sentence (どこに置いても隣り合う) is kept (returns '').
-function roomReason(N,i,EY,Y,LX,LY,needX){
-  const place=Y.kind==='clue'?LY+'のまわりで':Y.kind==='toro'?LY+'の光の中で':LY+'で';
-  const fits=(cells,k)=>{const cur=[];
-    const rec=(s,k)=>{if(!k)return true;for(let a=s;a<=cells.length-k;a++){const c=cells[a];if(cur.some(x=>isAdj(N,x,c)))continue;cur.push(c);if(rec(a+1,k-1))return true;cur.pop();}return false;};
-    return rec(0,k);};
-  const need=EY.need,free=EY.unk.filter(c=>!isAdj(N,i,c));   // Y's cells still open beside a stone here
-  if(fits(free,need))return needX>=2?`${LX}の${needX===2?'もう1つの':'ほかの'}石と合わせて、${place}石を置ける場所がなくなるので`:'';
-  if(need===1)return '';
-  if(free.length<need)return free.length?`${place}石を置けるマスが残り${free.length}つになり、${need}つの石が入りきらないので`:`${place}石を置けるマスがなくなるので`;
-  return `${place}残るマスが隣り合っていて、${need}つの石を離して置けないので`;}
-// The other way round: with this cell left empty, X's stones go elsewhere (PX: every way they can), and then Y has no room.
-// Say where X's stone goes when there is only one way, and how Y runs out, if every way runs out the same way.
-function roomReasonEmpty(N,PX,EY,Y,LX,LY){
-  const place=Y.kind==='clue'?LY+'のまわりで':Y.kind==='toro'?LY+'の光の中で':LY+'で';
-  const where=PX.length===1?`${LX}の石が${PX[0].map(cellName).join('・')}に入り、`:`${LX}の石がほかに入り、`;
-  const ways=PX.map(p=>{const need=EY.need-p.filter(c=>EY.unk.indexOf(c)>=0).length,
-    free=EY.unk.filter(c=>p.indexOf(c)<0&&!p.some(x=>isAdj(N,x,c)));
-    return {kind:need===1&&!free.length?'one':free.length<need?'few':'touch',need,m:free.length};});
-  const w0=ways[0],same=k=>ways.every(w=>w.kind===k&&w.need===w0.need);
-  if(same('one'))return `${where}${LY}の残り1つの石がどこに置いても${PX[0].length>1?'どちらかの石':'その石'}と隣り合うので`;
-  if(same('few'))return ways.every(w=>w.m===w0.m)
-    ?(w0.m?`${where}${place}石を置けるマスが残り${w0.m}つになり、${w0.need}つの石が入りきらないので`:`${where}${place}石を置けるマスがなくなるので`)
-    :`${where}${place}石を置けるマスが足りなくなるので`;
-  if(same('touch'))return `${where}${place}残るマスが隣り合っていて、${w0.need}つの石を離して置けないので`;
-  return `${where}${place}石を置ける場所がなくなるので`;}
-function explain(d,v,st){
-  const w=d.why,what=v?'石が入ります':'石は置けません',i=d.set[0][0];
-  if(w.kind==='adj')return `石のまわりには、ほかの石を置けません。`;
-  if(w.kind==='unit'){
-    if(w.need===0)return w.u.kind==='toro'&&w.u.target===0?`${unitLabel(w.u)}が照らすマスには石がひとつもありません。`
-      :w.u.kind==='clue'&&w.u.target===0?`${unitLabel(w.u)}のまわりには石がひとつもありません。`
-      :`${unitLabel(w.u)}はもう石が揃っています。残りのマスに${what}。`;
-    const r=st?unitReason(w,i,v,st):'';
-    return r?`${r}、このマスには${what}。`:`${unitLabel(w.u)}：残り${w.need}つの石をどう置いても、このマスには${what}。`;}
-  const r=st?pairReason(w,i,v,st):'';
-  return `${unitLabel(w.a)}と${unitLabel(w.b)}を合わせて考えると、${r?r+'、':''}このマスには${what}。`;
-}
+let hintRef=null;   // the units named in a hint's first line (null: no first line, so every name is given in full)
+const HINT_TEXT={
+  ref:u=>unitLabel(u).slice(hintRef&&(u.kind==='clue'||u.kind==='toro')&&hintRef.filter(x=>x.kind===u.kind).length<2?cellName(u.id).length+1:0),   // its cell is already named in the first line
+  at:u=>u.kind==='clue'?HINT_TEXT.ref(u)+'のまわり':u.kind==='toro'?HINT_TEXT.ref(u)+'の光の中':HINT_TEXT.ref(u),
+  look:u=>`${u.map(unitLabel).join('と')}に注目。`,
+  lead:u=>`${u.map(unitLabel).join('と')}：`,   // the first line of the brief wording
+  needOf:(u,n)=>HINT_TEXT.ref(u)+(u.kind==='clue'||u.kind==='toro'?'の':'に')+HINT_TEXT.need(u,n),
+  lookStone:i=>`${cellName(i)}の石に注目。`,
+  adj:()=>'まわりの8マスには、石を置けません。',
+  zero:u=>`「0」なので、${u.kind==='toro'?'光の中':'まわり'}に石はありません。`,
+  full:u=>`${u.kind==='clue'?'まわりに':u.kind==='toro'?'光の中に':''}石が${u.target}つあり、数が揃っています。`,
+  need:(u,n)=>`${u.kind==='clue'?'まわりに':u.kind==='toro'?'光の中に':''}石が${n<u.target?'あと':''}${n}つ必要。`,
+  only:c=>`空きマスは${c.map(cellName).join('・')}だけです。`,
+  ways:(p,v,g)=>`置き方は${p.map(x=>`「${x.map(cellName).join('と')}」`).join('')}だけ${p.length===1?'です。':`で、${p.length===2?'どちらも':'どれも'}${HINT_TEXT.names(g)}を使${v?'います':'いません'}。`}`,
+  names:g=>g.map(cellName).join('・'),
+  any:g=>g.length<4?g.map(cellName).join('か'):g.map(cellName).join('・')+'のどれか',
+  suppose:(g,v)=>`${HINT_TEXT.any(g)}に${v?'置かない':'置く'}と、`,
+  sFull:u=>`${HINT_TEXT.ref(u)}が揃い、`,
+  sForce:(u,c,n,again)=>`${HINT_TEXT.ref(u)}の${again?'残り':c.length<n?'1つ':'石'}は${c.map(cellName).join('と')}に決まり、`,
+  sSplit:(u,p,again)=>`${HINT_TEXT.ref(u)}の${again?'残り':'石'}は${p.map(x=>x.length>1?`「${x.map(cellName).join('と')}」`:cellName(x[0])).join('か')}ですが、${p.length===1?'それでは':p.length===2?'どちらでも':'どれでも'}`,
+  over:u=>`${HINT_TEXT.at(u)}の石が${u.target}つを超えます。`,
+  touchAll:(u,s)=>`${HINT_TEXT.at(u)}（緑の枠）が、すべて${s==null?'その石の':cellName(s)+'の'}隣になります。`,
+  none:u=>`${HINT_TEXT.at(u)}（緑の枠）が、すべてふさがります。`,
+  few:(u,c,n)=>`${HINT_TEXT.at(u)}の空きは${HINT_TEXT.left(c)}だけ。あと${n}つに足りません。`,
+  tight:(u,c,n)=>`${HINT_TEXT.at(u)}の空きは${HINT_TEXT.left(c)}だけ。隣り合うので、${n}つは置けません。`,
+  left:c=>c.length>3?'緑の枠':c.map(cellName).join('・')+'（緑の枠）',
+  noRoom:u=>`${HINT_TEXT.at(u)}の石が足りません。`,
+  count:(a,b,m,all,n)=>`${HINT_TEXT.ref(a)}の石は${all?(m===1?'必ず':m===2?'2つとも':m+'つとも'):`少なくとも${m}つが`}${HINT_TEXT.at(b)}（緑の枠）に入りますが、そこはあと${n}つまでです。`,
+  lock:(y,x,m,all)=>`${all?HINT_TEXT.at(y)+'の空き（緑の枠）は、すべて':HINT_TEXT.ref(y)+`の石は、少なくとも${m}つが`}${HINT_TEXT.at(x)}${all?'にあり':'（緑の枠）に入り'}、その石で${HINT_TEXT.ref(x)}が揃います。`,
+  out:(a,b,g,n)=>`${HINT_TEXT.names(g)}以外（緑の枠）は、すべて${HINT_TEXT.at(b)}にあり、石は${n}つまで。1つ足りません。`,
+  blocks:(m,n)=>`残りは${HINT_TEXT.fit(m)}。石は1つずつまでなので、あと${n}つに足りません。`,
+  fit:m=>`2×2が${m}つ（緑の枠）`,
+  needBoth:(us,n)=>`合わせて石が${n<us[0].target+us[1].target?'あと':''}${n}つ必要。`,
+  rest:(g,m)=>`${HINT_TEXT.names(g)}以外は${HINT_TEXT.fit(m)}。石は1つずつまでなので、1つ足りません。`,
+  both:()=>'両方の数を満たせません。',
+  act:(g,v,rest)=>`→ __${rest?rest==='around'?'まわりのマス':rest==='light'?'光の中のマス':'残りのマス':HINT_TEXT.names(g)}に石${v?'が入ります':'は入りません'}__`,
+  wrongStone:i=>`${cellName(i)}に石は入らないので、取り除きました。`,
+  wrongMark:i=>`${cellName(i)}には石が入るので、砂紋を消しました。`};
+// Suppose cell i is v0, and follow what that does to the units us alone (the stones' neighbours, a unit that is now full,
+// stones with only one way left) until one of them cannot be filled. Returns the steps and how it fails, or null.
+// skip: names of steps not to take (to find out which of them the failure really needs).
+function supposeRun(N,us,i,v0,st,skip){
+  const s=Int8Array.from(st),steps=[];let last=v0?i:null;
+  const put=c=>{s[c]=1;for(let j=0;j<N*N;j++)if(s[j]===-1&&isAdj(N,c,j))s[j]=0;};
+  if(v0)put(i);else s[i]=0;
+  for(let t=0;t<8;t++){
+    const en=us.map(u=>enumUnit(N,u,s,4000));if(en.some(e=>!e))return null;
+    for(let k=0;k<us.length;k++){const e=en[k],u=us[k];if(e.need>=0&&e.pl.length)continue;
+      const kind=e.need<0?'over':!e.unk.length?(last!=null&&u.cells.filter(c=>st[c]===-1&&c!==last).every(c=>isAdj(N,last,c))&&u.cells.some(c=>st[c]===-1)?'touchAll':'none'):e.unk.length<e.need?'few':'tight';
+      return {steps,fail:{kind,u:k,cells:e.unk,need:e.need,by:kind==='touchAll'&&last!==i?last:null}};}
+    const tag=(n,k)=>n+k+'/'+t;let done=false;
+    for(let k=0;k<us.length&&!done;k++)if(en[k].need===0&&en[k].unk.length&&!skip.has('full'+k)){en[k].unk.forEach(c=>s[c]=0);steps.push({k:'full',u:k});done=true;}
+    for(let k=0;k<us.length&&!done;k++){const e=en[k];if(e.need<1||skip.has('force'+k))continue;
+      const f=e.unk.filter(c=>e.pl.every(p=>p.includes(c)));if(!f.length)continue;
+      f.forEach(put);last=f.length===1?f[0]:null;steps.push({k:'force',u:k,cells:f,need:e.need});done=true;}
+    if(!done)return {steps,s,en};}
+  return null;}
+// Two units that cannot both be filled, shown by counting. Either one of them must put more stones into the other than
+// the other can still take, or (no cell in common) their open cells fall into fewer 2×2 blocks, one stone each, than the stones they need.
+function countWhy(N,us,en){
+  for(const k of [0,1]){const A=en[k],B=en[1-k];if(!A.pl.length||B.need<1)continue;
+    const inB=new Set(us[1-k].cells),m=Math.min(...A.pl.map(p=>p.filter(c=>inB.has(c)).length));
+    if(m>B.need)return {kind:'count',u:k,m,all:m===A.need,n:B.need};}
+  const need=en[0].need+en[1].need,b=en[0].unk.some(c=>en[1].unk.includes(c))?null:coverBy(N,en[0].unk.concat(en[1].unk),need-1);
+  return b?{kind:'blocks',b,n:need}:null;}
+// 「どの2×2にも、石は1つまで」: the cells as the fewest 2×2 blocks (at most max of them), or null
+function coverBy(N,cells,max){let best=null;
+  (function rec(left,out){if(!left.length){best=out;return;}if(out.length>=(best?best.length-1:max))return;
+    const a=left[0],r=(a/N)|0,c=a%N;   // the first open cell is in the top row of its block: the block starts at it or one column before
+    for(const c0 of [c,c-1]){const b=left.filter(x=>{const y=(x/N)|0,z=x%N;return y>=r&&y<=r+1&&z>=c0&&z<=c0+1;});
+      rec(left.filter(x=>!b.includes(x)),out.concat([b]));}})(cells.slice().sort((a,b)=>a-b),[]);
+  return best;}
+// the same idea as the whole reason: with cell i decided the other way, the open cells of the units fit in fewer 2×2 blocks than the stones still needed
+function gridWhy(N,us,i,v0,st){
+  const s=Int8Array.from(st);s[i]=v0;if(v0)for(let j=0;j<N*N;j++)if(s[j]===-1&&isAdj(N,i,j))s[j]=0;
+  const en=us.map(u=>{const unk=u.cells.filter(c=>s[c]===-1);return {unk,need:u.target-u.cells.filter(c=>s[c]===1).length};});
+  if(en.some(e=>e.need<1)||(us[1]&&en[0].unk.some(c=>en[1].unk.includes(c))))return null;
+  const cells=[].concat(...en.map(e=>e.unk)),n=en.reduce((a,e)=>a+e.need,0),b=cells.length?coverBy(N,cells,n-1):null;
+  return b?{k:'grid',b,n}:null;}
+// the 2×2 frames to draw round such blocks: inside the garden, not over each other, on the units' own cells where possible
+function blockWindows(N,us,bs){
+  const own=new Set([].concat(...us.map(u=>u.cells))),taken=new Set(),out=[];
+  for(const b of bs){let best=null,sc=1e9;const R=b.map(c=>(c/N)|0),C=b.map(c=>c%N);
+    for(let r=Math.max(0,Math.max(...R)-1);r<=Math.min(N-2,Math.min(...R));r++)for(let c=Math.max(0,Math.max(...C)-1);c<=Math.min(N-2,Math.min(...C));c++){
+      const w=[r*N+c,r*N+c+1,(r+1)*N+c,(r+1)*N+c+1];let x=0;
+      for(const j of w)if(!b.includes(j))x+=(taken.has(j)||bs.some(o=>o.includes(j))?10:0)+(own.has(j)?0:1);
+      if(x<sc){sc=x;best=w;}}
+    best=best.filter(j=>b.includes(j)||!(taken.has(j)||bs.some(o=>o!==b&&o.includes(j))));best.forEach(j=>taken.add(j));out.push(best);}
+  return out;}
+function supposeWhy(N,us,i,v0,st){
+  let r=supposeRun(N,us,i,v0,st,new Set());if(!r)return {steps:[],fail:{kind:'both'}};
+  if(r.fail){   // leave out what the failure does not need
+    for(const x of ['full0','full1','force0','force1']){const skip=new Set(r.skip||[]);skip.add(x);
+      const q=supposeRun(N,us,i,v0,st,skip);if(q&&q.fail&&q.steps.length<r.steps.length){q.skip=skip;r=q;}}
+    if(r.steps.length<4)return {steps:r.steps,fail:r.fail};
+    return {steps:[],fail:{kind:'both'}};}
+  // no single line of reasoning ends it: count the stones instead
+  if(us[1]&&r.steps.length<3){const c=countWhy(N,us,r.en);if(c)return {steps:r.steps,fail:c};}
+  // then try each way (up to 3) of filling one of the units; each must leave the other no room
+  for(const k of [0,1]){const e=r.en[k],o=1-k;if(!e||!us[o]||e.need<1||e.pl.length>3||r.steps.length>1)continue;
+    const bad=e.pl.every(p=>{const s=Int8Array.from(r.s);e.unk.forEach(c=>s[c]=p.includes(c)?1:0);
+      for(let j=0;j<N*N;j++)if(s[j]===-1&&p.some(c=>isAdj(N,c,j)))s[j]=0;
+      const q=enumUnit(N,us[o],s,4000);return q&&(q.need<0||!q.pl.length);});
+    if(bad)return {steps:r.steps.concat({k:'split',u:k,pl:e.pl}),fail:{kind:'noRoom',u:o}};}
+  return {steps:[],fail:{kind:'both'}};}
+// the reason cell i is decided as v, from the board before the move; the same reason for two cells is the same data
+function hintReason(N,d,i,v,st){const w=d.why;
+  if(w.kind==='adj')return {k:'adj'};
+  if(w.kind==='unit'){const u=w.u,e=enumUnit(N,u,st,4000);
+    if(w.need===0)return {k:u.target===0?'zero':'full'};
+    if(e.unk.length===e.need)return {k:'only',c:e.unk};
+    if(e.pl.length<=3)return {k:'ways',p:e.pl};
+    return bestWhy(N,[u],i,v?0:1,st,{k:'suppose',need:e.need});}
+  return bestWhy(N,[w.a,w.b],i,v?0:1,st,{k:'suppose'});}
+// a one-step reason that needs no counting is kept; otherwise the 2×2 blocks explain it when they can
+function bestWhy(N,us,i,v0,st,o){
+  const r=supposeWhy(N,us,i,v0,st),f=r.fail,plain=!r.steps.length&&(/^(touchAll|none|few)$/.test(f.kind)||(f.kind==='tight'&&f.cells.length<3));
+  return (plain?null:gridWhy(N,us,i,v0,st)||lockWhy(N,us,i,v0,st))||Object.assign(o,r);}
+// Two units with cells in common. lock (cell i takes no stone): the stones of unit y must go into unit x and are all that x can take,
+// so x's other cells stay empty. out (cell i takes a stone): all other open cells of unit y lie in unit x, which takes one stone too few.
+function lockWhy(N,us,i,v0,st){if(!us[1])return null;
+  for(const k of [0,1]){const y=us[k],x=us[1-k],Y=enumUnit(N,y,st,4000),X=enumUnit(N,x,st,4000);if(!Y||!X||!Y.pl.length||X.need<1||Y.need<1)continue;
+    const inX=new Set(x.cells);
+    if(v0){if(y.cells.includes(i)||!inX.has(i))continue;
+      const m=Math.min(...Y.pl.map(p=>p.filter(c=>inX.has(c)).length));if(m<X.need)continue;
+      return {k:'lock',y:k,m,all:Y.unk.every(c=>inX.has(c)),c:Y.unk.filter(c=>inX.has(c))};}
+    if(!Y.unk.includes(i)||inX.has(i))continue;
+    const rest=Y.unk.filter(c=>c!==i);if(rest.every(c=>inX.has(c))&&Y.need===X.need+1)return {k:'out',y:k,n:X.need,c:rest};}
+  return null;}
+// the cells to frame on the garden: the ones the words call 緑の枠
+function hintFrames(N,us,r,g,st){const f=r.fail||{};
+  if(r.b||f.b)return blockWindows(N,us,r.b||f.b);
+  if(r.c&&r.k!=='only')return [r.c];
+  if(f.kind==='few'||f.kind==='tight')return [f.cells];
+  const open=u=>u.cells.filter(c=>st[c]===-1&&!g.includes(c));
+  if(f.kind==='touchAll'||f.kind==='none')return [open(us[f.u])];
+  if(f.kind==='count'){const o=new Set(us[1-f.u].cells);return [open(us[f.u]).filter(c=>o.has(c))];}
+  return null;}
+function hintWords(d,r,g,v,brief){
+  const T=HINT_TEXT,w=d.why,seen={},again=k=>{const x=!!seen[k];seen[k]=1;return x;},us=w.kind==='unit'?[w.u]:w.kind==='pair'?[w.a,w.b]:[];
+  const head=us.length?T.look(us):T.lookStone(w.i),act=T.act(g,v,!v&&g.length>3&&(r.k==='adj'?'around':r.k==='zero'?(w.u.kind==='toro'?'light':'around'):r.k==='full'?'left':''));
+  let why='';hintRef=brief?null:us;
+  if(r.k==='adj')why=T.adj();else if(r.k==='zero')why=T.zero(w.u);else if(r.k==='full')why=T.full(w.u);
+  else if(r.k==='only')why=T.need(w.u,w.need)+T.only(r.c);
+  else if(r.k==='lock')why=T.lock(us[r.y],us[1-r.y],r.m,r.all);
+  else if(r.k==='out')why=T.needOf(us[r.y],r.n+1)+T.out(us[r.y],us[1-r.y],g,r.n);
+  else if(r.k==='grid')why=v?(us[1]?T.needBoth(us,r.n):T.need(us[0],r.n))+T.rest(g,r.b.length):(us[1]?'':T.need(us[0],w.need))+T.suppose(g,v)+T.blocks(r.b.length,r.n);
+  else if(r.k==='ways')why=T.need(w.u,w.need)+T.ways(r.p,v,g);
+  else{const f=r.fail,u=us[f.u];
+    why=(r.need?T.need(w.u,r.need):'')+T.suppose(g,v)
+      +r.steps.map(s=>s.k==='full'?T.sFull(us[s.u]):s.k==='force'?T.sForce(us[s.u],s.cells,s.need,again(s.u)):T.sSplit(us[s.u],s.pl,again(s.u))).join('')
+      +(f.kind==='both'?T.both():f.kind==='count'?T.count(u,us[1-f.u],f.m,f.all,f.n):f.kind==='blocks'?T.blocks(f.b.length,f.n):f.kind==='touchAll'?T.touchAll(u,f.by):f.kind==='few'||f.kind==='tight'?T[f.kind](u,f.cells,f.need):T[f.kind](u));}
+  return (!brief||!us.length?head+'\n':us.length>1&&!(r.k==='grid'&&v)?'':T.lead(us))+why+'\n'+act;}
 function flash(i){const el=cellEls[i];el.classList.remove('hint');void el.offsetWidth;el.classList.add('hint');}
 // 教えを乞う: a mistake on the board comes first; otherwise the next deduction, made on the board, with its reason
 // the 洞察 highlight (all cells blink in step): each clue of the reason (a stone, a row/column, the cells round a moss or in a lantern's light;
@@ -3542,28 +3637,20 @@ function hintLight(w,filled){
 function giveHint(){
   if(!S||S.done||!S.started)return;if(!S.tut)track('hint_use',{...gardenParams(),hint_number:(S.hints|0)+1,seconds:Math.floor(S.time||0)});const {N,K,cells,stone,clue}=S;
   for(let i=0;i<N*N;i++){if(clue[i]>=0)continue;
-    if(cells[i]===1&&!stone[i]){S.hints++;chalPenalty();apply([[i,0]]);flash(i);focusCells([]);Sound.play('remove');setMsg(`${cellName(i)}の石は答えと合わないので取り除きました。`);return;}
-    if(cells[i]===2&&stone[i]){S.hints++;chalPenalty();apply([[i,0]]);flash(i);focusCells([]);Sound.play('unmark');setMsg(`${cellName(i)}には石が入るので、砂紋を消しました。`);return;}}
+    if(cells[i]===1&&!stone[i]){S.hints++;chalPenalty();apply([[i,0]]);flash(i);focusCells([]);Sound.play('remove');setMsg(HINT_TEXT.wrongStone(i));return;}
+    if(cells[i]===2&&stone[i]){S.hints++;chalPenalty();apply([[i,0]]);flash(i);focusCells([]);Sound.play('unmark');setMsg(HINT_TEXT.wrongMark(i));return;}}
   const st=new Int8Array(N*N).fill(-1);
   for(let i=0;i<N*N;i++){if(clue[i]>=0)st[i]=0;else if(cells[i]===1)st[i]=1;else if(cells[i]===2)st[i]=0;}
   const nb=geoOf(N);const d=logicStep(N,K,clue,st,3,{nb,units:unitsOf(N,K,clue,nb)});
   if(!d){setMsg('いまの盤面から教えられる一手はありません。');return;}
   // The reason is read off the board before the move is made. Every cell the same step decides
-  // for the very same reason (same value, same sentence) is filled in together.
-  const v=d.set[0][1],one=c=>explain(Object.assign({},d,{set:[[c,v]]}),v,st),msg1=one(d.set[0][0]);
-  const group=d.set.filter(([c,x])=>x===v&&one(c)===msg1).map(([c])=>c);
-  // name the cells (4三・3三) rather than saying これ・ここ・この
-  const nm=group.map(cellName).join('・'),many=group.length>1,any=many?nm+'のどれか':nm;
-  const msg=msg1
-    .replace('置けるマスがここしか',`置けるマスが${nm}しか`)
-    .replace('このマスに置くと',`${any}に置くと`).replace('このマスを使う',`${nm}を使う`)
-    .replace('ここを空ければ',`${any}を空ければ`).replace('ここに石を置けば',`${any}に石を置けば`)
-    .replace('ここを空けると',`${any}を空けると`).replace('ここに石を置くと',`${any}に石を置くと`)
-    .replace('この石と隣り合う',many?'その石と隣り合う':`${nm}の石と隣り合う`)
-    .replace('このマスには',`${nm}には`);
+  // for the very same reason (same value, same reason) is filled in together.
+  const v=d.set[0][1],why=hintReason(N,d,d.set[0][0],v,st),same=JSON.stringify(why);
+  const group=d.set.filter(([c,x])=>x===v&&JSON.stringify(hintReason(N,d,c,v,st))===same).map(([c])=>c),msg=hintWords(d,why,group,v),brief=hintWords(d,why,group,v,true);
   S.hints++;chalPenalty();apply(group.map(c=>[c,v?1:2]));group.forEach(flash);if(!S.done)Sound.play('hint');
   if(!S.done)hintLight(d.why,group);   // stays lit until the next move (blinking at first)
-  setMsg(msg);}
+  const fr=S.done?null:hintFrames(N,d.why.kind==='unit'?[d.why.u]:d.why.kind==='pair'?[d.why.a,d.why.b]:[],why,group,st);if(fr){frameBlocks(fr);hintFramed=true;}
+  setMsg(msg,null,null,brief);}
 // ask before each hint
 const hintAsk=$('hintAsk');
 function closeAsk(){if(hintAsk.open)hintAsk.close();else hintAsk.removeAttribute('open');}
@@ -4017,6 +4104,14 @@ const DRILL10=[
    focus:'8の列と7の列に注目しましょう。この2列には、石が合わせて4つ入ります。',
    why:'2列を上から2行ずつ、枠で囲んだ2×2のかたまり5つに分けます。1つのかたまりに石は1つまでです。三〜四の行のかたまりには石を置けるマスがないので、残る4つのかたまりに1つずつ石が入ります。',
    act:'五〜六の行のかたまりで石を置けるのは8六だけです。8六に石を置きましょう。'},
+  {title:'石を置かないと隣の行が全部ふさがるなら、そこに石',idea:'候補が隣の行（列）のどこをふさぐかを考えます。石を置かないと全部ふさがるなら、そこに石が入ります。',
+   N:10,K:2,st:'xOxxx...../xxx.x..x.x/........../........../........../........../........../........../........../..........',
+   stones:[1,5,13,18,20,26,34,38,40,46,52,54,67,69,71,73,85,89,92,97],
+   want:{'7二':1},lit1:k=>[...k.row(0),...k.row(1)],lit2:k=>[...k.row(0),...k.row(1)],
+   blk:k=>[[5,6,15,16],[7,8,9,18]],
+   focus:'二の行と一の行に注目してみましょう。二の行に置く石は、あと2つです。',
+   why:'「5二・4二」は必ず5一・4一を、「2二」は3一〜1一をふさぎます（緑の枠）。',
+   act:'7二に石を置かないと、一の行・二の行に石を置ききれなくなります。7二に石を置きましょう。'},
   {title:'候補が5マス幅に収まる行は、2番目と4番目の上下が空き',idea:'5マス続きのマスに石を2つ置くなら、どちらの端から数えても、3マスの中に必ず1つ入ります。その3マスすべてと隣り合うマスは空きです。',
    N:10,K:2,st:'........../........../........../........../........../........../........../xx.....xxx/........../..........',
    stones:[2,5,17,19,21,25,33,38,41,46,54,59,60,67,72,74,86,88,90,93],
@@ -4306,9 +4401,10 @@ const DRILL_START='この盤面で、次に決まる一手を探してみまし�
 const DRILL_MORE='\nもっとヒントが欲しい場合はもう一度「洞察」を押してください。';
 function drillMsg(c){const h=tut.hint;return h===0?DRILL_START:h===1?c.focus+DRILL_MORE:h===2?c.focus+c.why+DRILL_MORE:c.why+c.act;}
 // a drill's 2×2 blocks, tinted and framed once the hint explains them
-function drillBlocks(st){cellEls.forEach(e=>e.classList.remove('blk','blkf','et','eb','el','er'));if(!st||!st.blocks||!tut||tut.hint<2)return;
-  const N=S.N;st.blocks.forEach(b=>b.forEach(i=>{const e=cellEls[i];if(!e)return;const has=j=>b.includes(j),c=i%N;
-    e.classList.add('blk','blkf');if(!has(i-N))e.classList.add('et');if(!has(i+N))e.classList.add('eb');
+function drillBlocks(st){unframe();if(!st||!st.blocks||!tut||tut.hint<2)return;frameBlocks(st.blocks,true);}
+function unframe(){cellEls.forEach(e=>e.classList.remove('blk','blkf','et','eb','el','er'));}
+function frameBlocks(list,tint){const N=S.N;list.forEach(b=>b.forEach(i=>{const e=cellEls[i];if(!e)return;const has=j=>b.includes(j),c=i%N;
+    if(tint)e.classList.add('blk');e.classList.add('blkf');if(!has(i-N))e.classList.add('et');if(!has(i+N))e.classList.add('eb');
     if(c===0||!has(i-1))e.classList.add('el');if(c===N-1||!has(i+1))e.classList.add('er');}));}
 // the lantern step: its light is lit up, and the lantern waits to be tapped
 function tapShow(){const t=tut.tap;

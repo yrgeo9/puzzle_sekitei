@@ -5,8 +5,8 @@
   --panel:#ffffff;
   --sand:#f2efe8;        /* white gravel */
   --rake:#e2ddd1;        /* rake lines */
-  --groove:rgba(120,108,86,.22);   /* grid: the shaded side of a pressed line */
-  --ridge:rgba(255,255,255,.6);   /* grid: its lit side */
+  --groove:rgba(120,108,86,.12);   /* grid: the shaded side of a pressed line, faint so that the sand reads as one surface */
+  --ridge:rgba(255,255,255,.28);   /* grid: its lit side */
   --curb:#d3cdc0;        /* stone curb around the garden */
   --curb-dk:#bdb6a7;
   --line:#e2ded4;        /* hairlines */
@@ -89,7 +89,7 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 /* where the grooves cross: a small pressed point, like the pegs of a stretched string */
 .rake .rr{transition:opacity .5s ease}
 .rake .rr path{stroke:color-mix(in srgb,var(--rake) 80%,#b5aa94)}
-.rake circle.knot{transition:opacity .8s;fill:rgba(120,108,86,.28);stroke:var(--ridge);stroke-width:calc(var(--px,.03)*.8)}
+.rake circle.knot{transition:opacity .8s;fill:rgba(120,108,86,.1);stroke:var(--ridge);stroke-width:calc(var(--px,.03)*.8)}
 .cell{position:relative;aspect-ratio:1;border:0;padding:0;margin:0;background:transparent;cursor:pointer;
   box-shadow:inset -1px -1px 0 var(--groove),inset 1px 1px 0 var(--ridge);font:inherit;color:inherit}
 .cell.edgeR{box-shadow:inset 0 -1px 0 var(--groove),inset 1px 1px 0 var(--ridge)}
@@ -113,14 +113,14 @@ main{min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
    smoothed (the rake lines stop), and the ring itself is a groove: shaded inside, lit on its lower lip */
 .cell .dot{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-sizing:border-box;
   background:var(--sand);border:1.5px solid rgba(110,98,76,.58);
-  box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 var(--ridge),0 0 0 3.5px var(--sand);
+  box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 rgba(255,255,255,.6),0 0 0 3.5px var(--sand);
   opacity:0;transform:scale(.55);transition:opacity .12s,transform .16s ease-out}
 .cell.mark .dot{opacity:1;transform:scale(1)}
 .cell{transition:box-shadow .8s}
 .board.solved .cell{box-shadow:none}
 .board.solved .rake .knot{opacity:0}
 .board.solved .cell.mark .dot{opacity:0;transform:scale(.55);transition:opacity .5s,transform .5s}
-.cell.focus .dot{background:transparent;box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 var(--ridge)}
+.cell.focus .dot{background:transparent;box-shadow:inset 0 1px 1.5px rgba(80,70,50,.22),0 1px 0 rgba(255,255,255,.6)}
 /* moss island: an organic mound rather than a square tile */
 .cell.clue{cursor:default}
 .cell.clue::before{content:none}
@@ -992,6 +992,9 @@ header.top.menuopen{z-index:55}
 @media (max-width:820px){.veil .card .vlabel.tuttitle{font-size:17px}}
 /* in a practice garden the message box keeps one height, so 次へ always sits in the same place */
 .hintmsg{position:relative}
+/* a long hint on a small screen: lines a little closer, the full width of the screen, and lines filled to the end */
+.hintmsg.snug{line-height:1.28!important;max-width:none;letter-spacing:0}
+.hintmsg.snug .ph span{display:inline}
 .hintmsg.hasnext{padding-bottom:40px;box-sizing:border-box}
 /* a practice garden on a wide screen: room for a few lines, and more when an explanation runs long (never over the buttons) */
 @media (min-width:821px){body.tutmode .hintmsg{height:210px;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;display:flex;align-items:safe center;justify-content:center}}
